@@ -21,24 +21,25 @@
             --moss: #789b55;
             --leaf: #a8c878;
             
-            /* Earth & Bark Tones */
+            /* Earth & Sand Tones */
             --dirt: #4a3b32;
             --bark: #735f50;
             --bark-dark: #2d231d;
             --clay: #a48b75;
             --sand: #d2c4b4;
+            --sand-text: #1b1612;
             --gold: #d9ad63;
             --cream: #f1edda;
         }
 
         * { box-sizing: border-box; }
 
-        body {
+        /* Global Tiled Background Image with Dark Vignette */
+        html, body {
             margin: 0;
-            /* Seamlessly tiling pattern background with a dark vignette fallback overlay */
             background-color: var(--forest-dark);
             background-image: 
-                radial-gradient(circle at 50% 50%, rgba(7, 27, 20, 0.45) 0%, rgba(7, 27, 20, 0.88) 100%),
+                radial-gradient(circle at 50% 50%, rgba(7, 27, 20, 0.45) 0%, rgba(7, 27, 20, 0.90) 100%),
                 url('reduce-the-blank-space-make-it-a-bit-more-crowded.jpg');
             background-repeat: repeat;
             background-size: 550px auto;
@@ -178,7 +179,7 @@
             letter-spacing: .12em;
         }
 
-        /* Main Grid Layout */
+        /* Layout Grid */
         .layout {
             display: grid;
             grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
@@ -186,33 +187,31 @@
             align-items: start;
         }
 
-        .card {
-            background: rgba(18, 51, 38, 0.88);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--dirt);
+        /* Main Form Entry Card: Textured Sand Surface */
+        .layout .card {
+            background-color: var(--sand) !important;
+            background-image: radial-gradient(rgba(115, 95, 80, 0.12) 1px, transparent 0) !important;
+            background-size: 10px 10px !important;
+            border: 1px solid var(--bark) !important;
             border-radius: 19px;
             padding: 26px;
+            color: var(--sand-text) !important;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .card:hover {
-            border-color: var(--bark);
-        }
-
-        .card h2 {
+        .layout .card h2 {
             font: 600 24px "Playfair Display", serif;
             margin: 0 0 7px;
-            color: var(--cream);
+            color: var(--sand-text) !important;
         }
 
-        .muted {
-            color: var(--sand);
+        .layout .card .muted {
+            color: #4a3b32 !important;
             font-size: 12px;
             line-height: 1.7;
         }
 
-        /* Form Controls */
+        /* Form Inputs: Retained Deep Moss/Dark Green */
         .field {
             margin-top: 19px;
         }
@@ -222,17 +221,19 @@
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 8px;
-            color: var(--sand);
+            color: #2b221b !important;
         }
 
         .field input,
         .field select,
-        .field textarea {
+        .field textarea,
+        .upload-box,
+        .sketchpad {
             width: 100%;
             padding: 13px 14px;
             background-color: var(--moss-dark) !important;
             color: var(--cream) !important;
-            border: 1px solid var(--dirt) !important;
+            border: 1px solid #355c43 !important;
             border-radius: 10px !important;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -245,7 +246,7 @@
 
         input::placeholder,
         textarea::placeholder {
-            color: var(--clay) !important;
+            color: #829887 !important;
         }
 
         .field input:focus,
@@ -253,7 +254,7 @@
         .field textarea:focus {
             outline: none !important;
             border-color: var(--leaf) !important;
-            box-shadow: 0 0 0 3px rgba(168, 200, 120, 0.15) !important;
+            box-shadow: 0 0 0 3px rgba(168, 200, 120, 0.2) !important;
         }
 
         .two-fields {
@@ -280,13 +281,14 @@
         .primary {
             border: 0;
             padding: 13px 18px;
-            background: var(--leaf);
-            color: var(--forest-dark);
+            background: var(--forest-dark);
+            color: var(--leaf);
             font-weight: 700;
         }
 
         .primary:hover {
-            background: #b8d888;
+            background: var(--forest-deep);
+            color: var(--cream);
         }
 
         .primary:disabled {
@@ -349,7 +351,7 @@
         .helper {
             margin-top: 8px;
             font-size: 11px;
-            color: var(--clay);
+            color: #4a3b32 !important;
             line-height: 1.6;
         }
 
@@ -396,6 +398,19 @@
             line-height: 1.8;
         }
 
+        /* Saved Reports Section */
+        .reports-section {
+            background: rgba(18, 51, 38, 0.88) !important;
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--dirt) !important;
+            color: var(--cream) !important;
+            margin-top: 25px;
+        }
+
+        .reports-section h2 {
+            color: var(--cream) !important;
+        }
+
         .section-heading {
             display: flex;
             justify-content: space-between;
@@ -407,10 +422,7 @@
         .section-heading h2 {
             font: 600 25px "Playfair Display", serif;
             margin: 0;
-            color: var(--cream);
         }
-
-        .reports-section { margin-top: 25px; }
 
         .report {
             border: 1px solid var(--dirt);
@@ -470,7 +482,8 @@
             margin-top: 13px;
             text-align: center;
             font-size: 12px;
-            color: var(--leaf);
+            color: var(--forest-dark);
+            font-weight: bold;
         }
 
         .toast {
@@ -509,7 +522,7 @@
             .nav-links a { padding: 8px; font-size: 11px; }
             .container { margin-top: 20px; }
             .intro { padding: 25px; }
-            .card { padding: 19px; }
+            .layout .card { padding: 19px; }
             .two-fields { grid-template-columns: 1fr; }
         }
     </style>
@@ -652,7 +665,7 @@
                             accept="image/*"
                         >
 
-                        <p class="helper">JPG, PNG or WebP. Maximum 10 MB.</p>
+                        <p class="helper" style="color: var(--sand) !important;">JPG, PNG or WebP. Maximum 10 MB.</p>
 
                         <img
                             id="photo-preview"
@@ -682,7 +695,7 @@
                             🎙 Start recording
                         </button>
 
-                        <p class="helper" id="audio-status">
+                        <p class="helper" id="audio-status" style="color: var(--sand) !important;">
                             Microphone permission is required.
                             Maximum recording time: 30 seconds.
                         </p>
@@ -774,7 +787,7 @@
             </button>
         </div>
 
-        <p class="muted">
+        <p class="muted" style="color: var(--sand) !important;">
             Your observations are stored locally in this browser.
             They are not uploaded to a server yet.
         </p>
@@ -944,7 +957,7 @@ $("notes").addEventListener("input", () => {
 });
 
 /* --------------------------------
-   SKETCH CANVAS
+   SKETCH CANVAS (Light Green Stroke)
 -------------------------------- */
 
 ctx.strokeStyle = "#a8c878";
@@ -1251,7 +1264,7 @@ async function renderReports() {
             const sketchImg = item.sketch ? `<img src="${URL.createObjectURL(item.sketch)}" class="preview" alt="Sighting sketch">` : "";
             const audioPlayer = item.audio ? `<audio controls src="${URL.createObjectURL(item.audio)}" style="width:100%; margin-top:10px"></audio>` : "";
             const gpsInfo = (item.coordinates && item.coordinates.lat !== null) 
-                ? `<p class="helper">📍 ${item.coordinates.lat.toFixed(4)}, ${item.coordinates.lng.toFixed(4)}</p>` 
+                ? `<p class="helper" style="color: var(--sand) !important;">📍 ${item.coordinates.lat.toFixed(4)}, ${item.coordinates.lng.toFixed(4)}</p>` 
                 : "";
 
             return `
@@ -1259,11 +1272,11 @@ async function renderReports() {
                     <div class="report-top">
                         <div>
                             <h3>${item.species}</h3>
-                            <p class="muted">${dateStr}</p>
+                            <p class="muted" style="color: var(--sand) !important;">${dateStr}</p>
                         </div>
                         ${habitatTag}
                     </div>
-                    ${item.notes ? `<p style="margin-top:10px;">${item.notes}</p>` : ""}
+                    ${item.notes ? `<p style="margin-top:10px; color: var(--sand);">${item.notes}</p>` : ""}
                     ${gpsInfo}
                     ${photoImg}
                     ${sketchImg}
