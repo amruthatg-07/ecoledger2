@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b14">
+    <title>EcoLedger | Wildlife Field Journal</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Forest Base & Theme Dark Palette */
+            --forest-dark: #071b14;
+            --forest-deep: #0b261b;
+            --forest-card: #123326;
+            --moss-dark: #0a2118;
+            --moss: #789b55;
+            --leaf: #a8c878;
+            
+            /* Earth & Sand Tones */
+            --dirt: #4a3b32;
+            --bark: #735f50;
+            --bark-dark: #2d231d;
+            --clay: #a48b75;
+            --sand: #d2c4b4;
+            --sand-text: #1b1612;
+            --gold: #d9ad63;
+            --cream: #f1edda;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* Global Tiled Background Image with Dark Vignette */
+        html, body {
+            margin: 0;
+            background-color: var(--forest-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(7, 27, 20, 0.45) 0%, rgba(7, 27, 20, 0.90) 100%),
+                url('reduce-the-blank-space-make-it-a-bit-more-crowded.jpg');
+            background-repeat: repeat;
+            background-size: 550px auto;
+            background-attachment: fixed;
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            min-height: 100vh;
+        }
+
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; }
+
+        /* Top Bar Navigation */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(7, 27, 20, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(74, 59, 50, 0.6);
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--forest-dark);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--sand);
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.current {
+            background: var(--leaf);
+            color: var(--forest-dark) !important;
+            font-weight: 600;
+        }
+
+        .network {
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: rgba(49, 88, 68, 0.6);
+            border: 1px solid var(--leaf);
+            color: var(--leaf);
+            white-space: nowrap;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 36px));
+            margin: 36px auto 70px;
+        }
+
+        /* Hero Banner */
+        .intro {
+            padding: 38px;
+            border-radius: 22px;
+            color: white;
+            background:
+                linear-gradient(135deg, rgba(7, 27, 20, 0.92), rgba(45, 35, 29, 0.85)),
+                url("https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1600&q=85")
+                center 50% / cover;
+            border: 1px solid rgba(217, 173, 99, 0.3);
+            margin-bottom: 25px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .intro h1 {
+            font: 600 clamp(32px, 5vw, 46px) "Playfair Display", serif;
+            margin: 12px 0;
+            color: var(--cream);
+        }
+
+        .story-title {
+            color: var(--cream);
+        }
+
+        .intro p {
+            max-width: 600px;
+            color: var(--cream);
+            line-height: 1.75;
+            font-size: 14px;
+        }
+
+        .intro-note {
+            margin-top: 22px;
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: .12em;
+        }
+
+        /* Layout Grid */
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        /* Main Form Entry Card: Textured Sand Surface */
+        .layout .card {
+            background-color: var(--cream) !important;
+            background-image: radial-gradient(rgba(115, 95, 80, 0.12) 1px, transparent 0) !important;
+            background-size: 10px 10px !important;
+            border: 2px solid var(--bark) !important;
+            border-radius: 19px;
+            padding: 26px;
+            color: var(--cream) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .layout .card h2 {
+            font: 600 24px "Playfair Display", serif;
+            margin: 0 0 7px;
+            color: var(--forest-dark) !important;
+        }
+
+        .layout .card .muted {
+            color: #4a3b32 !important;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Form Inputs: Retained Deep Moss/Dark Green */
+        .field {
+            margin-top: 19px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2b221b !important;
+        }
+
+        .field input,
+        .field select,
+        .field textarea,
+        .upload-box,
+        .sketchpad {
+            width: 100%;
+            padding: 13px 14px;
+            background-color: var(--moss-dark) !important;
+            color: var(--cream) !important;
+            border: 1px solid #355c43 !important;
+            border-radius: 10px !important;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #829887 !important;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none !important;
+            border-color: var(--leaf) !important;
+            box-shadow: 0 0 0 3px rgba(168, 200, 120, 0.2) !important;
+        }
+
+        .two-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* Buttons */
+        button {
+            border-radius: 10px !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .primary {
+            border: 0;
+            padding: 13px 18px;
+            background: var(--forest-dark);
+            color: var(--leaf);
+            font-weight: 700;
+        }
+
+        .primary:hover {
+            background: var(--forest-deep);
+            color: var(--cream);
+        }
+
+        .primary:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .secondary {
+            border: 1px solid var(--dirt) !important;
+            padding: 10px 14px;
+            background: var(--bark-dark);
+            color: var(--sand);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .secondary:hover { 
+            background: var(--bark);
+            color: var(--cream);
+        }
+
+        .wide { width: 100%; margin-top: 22px; }
+
+        .sketchpad {
+            display: block;
+            width: 100%;
+            height: 190px;
+            border: 1px dashed var(--dirt);
+            border-radius: 10px;
+            background: var(--moss-dark);
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .upload-box {
+            padding: 15px;
+            background: var(--moss-dark);
+            border: 1px dashed var(--dirt);
+            border-radius: 12px;
+        }
+
+        .upload-box input {
+            border: 0 !important;
+            padding: 0;
+            background: transparent !important;
+        }
+
+        .preview {
+            display: block;
+            max-width: 100%;
+            max-height: 230px;
+            margin-top: 12px;
+            border-radius: 10px;
+        }
+
+        .hidden { display: none !important; }
+
+        .helper {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #4a3b32 !important;
+            line-height: 1.6;
+        }
+
+        /* Aside Cards */
+        .side-card {
+            background: rgba(45, 35, 29, 0.88);
+            backdrop-filter: blur(8px);
+            color: var(--cream);
+            border: 1px solid var(--bark);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 15px;
+        }
+
+        .side-card h3 {
+            font: 600 22px "Playfair Display", serif;
+            margin: 10px 0;
+            color: var(--gold);
+        }
+
+        .side-card p {
+            color: var(--sand);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .side-light {
+            background: rgba(18, 51, 38, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--dirt);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .side-light h3 {
+            font: 600 20px "Playfair Display", serif;
+            margin: 0 0 10px;
+            color: var(--cream);
+        }
+
+        .side-light p {
+            font-size: 12px;
+            color: var(--sand);
+            line-height: 1.8;
+        }
+
+        /* Saved Reports Section */
+        .reports-section {
+            /* background: rgba(18, 51, 38, 0.88) !important; */ background: var(--dirt);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--dirt) !important;
+            color: var(--gold) !important;
+            margin-top: 25px;
+        }
+
+        .reports-section h2 {
+            color: var(--cream) !important;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font: 600 25px "Playfair Display", serif;
+            margin: 0;
+        }
+
+        .report {
+            border: 1px solid var(--dirt);
+            border-radius: 13px;
+            padding: 16px;
+            margin-top: 12px;
+            background: var(--moss-dark);
+        }
+
+        .report-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .report h3 {
+            margin: 0;
+            font: 600 19px "Playfair Display", serif;
+            color: var(--cream);
+        }
+
+        .report p {
+            color: var(--sand);
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .tag {
+            background: var(--bark-dark);
+            border: 1px solid var(--bark);
+            color: var(--gold);
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .empty {
+            padding: 30px 15px;
+            text-align: center;
+            color: var(--clay);
+            font-size: 13px;
+            border: 1px dashed var(--dirt);
+            border-radius: 13px;
+        }
+
+        .status-message {
+            min-height: 20px;
+            margin-top: 13px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--forest-dark);
+            font-weight: bold;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 30;
+            padding: 13px 17px;
+            border-radius: 11px;
+            border: var(--bark-dark);
+            color: var(--cream);
+            border: 1px solid var(--gold);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--clay);
+            font-size: 11px;
+        }
+
+        @media (max-width: 800px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .topbar-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 13px 18px;
+            }
+
+            .nav-links { gap: 3px; }
+            .nav-links a { padding: 8px; font-size: 11px; }
+            .container { margin-top: 20px; }
+            .intro { padding: 25px; }
+            .layout .card { padding: 19px; }
+            .two-fields { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">✳</span>
+            <span>EcoLedger</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html" class="current">New sighting</a>
+            <a href="signup.html">Sign up</a>
+            <a href="login.html">Sign out</a>
+            <span class="network" id="network-badge">Checking connection...</span>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <div class="eyebrow">Your wildlife field journal</div>
+        <h1 class="story-title">Every sighting tells a story</h1>
+        <p>
+            Record the wildlife around you, capture the details and help
+            build a richer picture of the natural world. Every careful
+            observation matters.
+        </p>
+        <div class="intro-note">
+            OBSERVE WITH CARE · RECORD WITH PURPOSE · PROTECT TOGETHER
+        </div>
+    </section>
+
+    <div class="layout">
+
+        <section class="card">
+            <h2>Log a new sighting</h2>
+            <p class="muted">
+                Add the details of your observation. Your report is saved
+                in this browser, even when you are offline.
+            </p>
+
+            <form id="sighting-form">
+
+                <div class="field">
+                    <label for="species">Animal species *</label>
+                    <select id="species" required>
+                        <option value="">Choose an animal</option>
+
+                        <optgroup label="Mammals">
+                            <option>Spotted Deer</option>
+                            <option>Leopard</option>
+                            <option>Wild Boar</option>
+                            <option>Asian Elephant</option>
+                            <option>Bengal Tiger</option>
+                            <option>Gaur</option>
+                            <option>Gray Langur</option>
+                            <option>Indian Giant Squirrel</option>
+                        </optgroup>
+
+                        <optgroup label="Birds and reptiles">
+                            <option>Indian Peafowl</option>
+                            <option>King Cobra</option>
+                            <option>Indian Rock Python</option>
+                            <option>Indian Grey Hornbill</option>
+                            <option>Malabar Pied Hornbill</option>
+                        </optgroup>
+
+                        <option>Other / Unknown</option>
+                    </select>
+                </div>
+
+                <div class="two-fields">
+                    <div class="field">
+                        <label for="observed-at">Date and time</label>
+                        <input type="datetime-local" id="observed-at">
+                    </div>
+
+                    <div class="field">
+                        <label for="habitat">Habitat</label>
+                        <select id="habitat">
+                            <option value="">Select habitat</option>
+                            <option>Forest</option>
+                            <option>Grassland</option>
+                            <option>Wetland</option>
+                            <option>River / lake</option>
+                            <option>Mountain</option>
+                            <option>Coastal</option>
+                            <option>Urban / rural edge</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="notes">Observation notes</label>
+                    <textarea
+                        id="notes"
+                        maxlength="2000"
+                        placeholder="Describe the animal, its behaviour, group size, surroundings or weather..."
+                    ></textarea>
+                    <p class="helper">
+                        <span id="char-count">0</span>/2000 characters
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label>Sketch the animal</label>
+                    <canvas
+                        id="sketchpad"
+                        class="sketchpad"
+                        width="900"
+                        height="420"
+                    ></canvas>
+
+                    <div class="report-actions">
+                        <button type="button" class="secondary" id="clear-btn">
+                            Clear sketch
+                        </button>
+                    </div>
+
+                    <p class="helper">
+                        Draw using your mouse, finger or stylus.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="image-upload">Upload an animal photograph</label>
+
+                    <div class="upload-box">
+                        <input
+                            type="file"
+                            id="image-upload"
+                            accept="image/*"
+                        >
+
+                        <p class="helper" style="color: var(--sand) !important;">JPG, PNG or WebP. Maximum 10 MB.</p>
+
+                        <img
+                            id="photo-preview"
+                            class="preview hidden"
+                            alt="Selected animal photograph"
+                        >
+
+                        <button
+                            type="button"
+                            id="remove-photo"
+                            class="secondary hidden"
+                        >
+                            Remove photo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Record an animal sound or call</label>
+
+                    <div class="upload-box">
+                        <button
+                            type="button"
+                            class="secondary"
+                            id="record-audio-btn"
+                        >
+                            🎙 Start recording
+                        </button>
+
+                        <p class="helper" id="audio-status" style="color: var(--sand) !important;">
+                            Microphone permission is required.
+                            Maximum recording time: 30 seconds.
+                        </p>
+
+                        <audio
+                            id="audio-preview"
+                            class="hidden"
+                            controls
+                            style="width:100%; margin-top:10px"
+                        ></audio>
+
+                        <button
+                            type="button"
+                            id="remove-audio"
+                            class="secondary hidden"
+                        >
+                            Remove recording
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Observation location</label>
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        id="gps-btn"
+                    >
+                        ⌖ Capture my GPS location
+                    </button>
+
+                    <p class="helper" id="gps-display">
+                        GPS is optional. Your location is captured only
+                        when you choose to share it.
+                    </p>
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary wide"
+                    id="submit-btn"
+                >
+                    Save field observation →
+                </button>
+
+                <p
+                    id="form-status"
+                    class="status-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+        </section>
+
+        <aside>
+            <div class="side-card">
+                <div class="eyebrow">A note on ethics</div>
+                <h3>Wildlife first. Always.</h3>
+                <p>
+                    Observe animals from a safe distance. Do not touch,
+                    feed, chase or call wildlife. Avoid sharing the exact
+                    locations of threatened species publicly.
+                </p>
+                <p>✳ Your reports stay on this device for now.</p>
+                <p>⌖ GPS is optional and permission-based.</p>
+            </div>
+
+            <div class="side-light">
+                <h3>Good field notes</h3>
+                <p>
+                    • Approximate group size<br>
+                    • What the animal was doing<br>
+                    • Habitat and weather<br>
+                    • Time and duration<br>
+                    • Distinctive markings or features
+                </p>
+            </div>
+        </aside>
+
+    </div>
+
+    <section class="card reports-section">
+        <div class="section-heading">
+            <h2>My saved reports</h2>
+            <button type="button" class="secondary" id="refresh-btn">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <p class="muted" style="color: var(--cream) !important;">
+            Your observations are stored locally in this browser.
+            They are not uploaded to a server yet.
+        </p>
+
+        <div id="saved-reports">
+            <div class="empty">Loading your field journal...</div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    EcoLedger · Observe with care. Record with purpose. Protect together.
+</footer>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+"use strict";
+
+/* --------------------------------
+   DATABASE
+-------------------------------- */
+
+const DB_NAME = "WildlifeLedgerDB";
+const DB_VERSION = 1;
+
+let dbReady = null;
+
+function openDatabase() {
+    return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+            reject(new Error("IndexedDB is not supported."));
+            return;
+        }
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = event => {
+            const database = event.target.result;
+
+            if (!database.objectStoreNames.contains("sightings")) {
+                database.createObjectStore("sightings", {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+            }
+        };
+
+        request.onsuccess = event => {
+            const database = event.target.result;
+
+            database.onversionchange = () => database.close();
+
+            resolve(database);
+        };
+
+        request.onerror = () => {
+            reject(request.error);
+        };
+    });
+}
+
+dbReady = openDatabase();
+
+function getAllSightings() {
+    return dbReady.then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction("sightings", "readonly");
+        const request = transaction.objectStore("sightings").getAll();
+
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error);
+    }));
+}
+
+function saveSighting(sighting) {
+    return dbReady.then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction("sightings", "readwrite");
+
+        transaction.objectStore("sightings").add(sighting);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+    }));
+}
+
+function deleteSighting(id) {
+    return dbReady.then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction("sightings", "readwrite");
+
+        transaction.objectStore("sightings").delete(Number(id));
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+    }));
+}
+
+/* --------------------------------
+   ELEMENTS AND STATE
+-------------------------------- */
+
+const $ = id => document.getElementById(id);
+
+const form = $("sighting-form");
+const canvas = $("sketchpad");
+const ctx = canvas.getContext("2d");
+
+let photoBlob = null;
+let audioBlob = null;
+let audioUrl = null;
+let audioStream = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let recording = false;
+let autoStopTimer = null;
+
+let coordinates = { lat: null, lng: null };
+let isDrawing = false;
+let lastPoint = null;
+
+function notify(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+
+    window.setTimeout(() => {
+        toast.classList.add("hidden");
+    }, 2800);
+}
+
+/* --------------------------------
+   NETWORK STATUS
+-------------------------------- */
+
+function updateNetworkStatus() {
+    const badge = $("network-badge");
+    const online = navigator.onLine;
+
+    badge.textContent = online ? "● Online" : "● Offline";
+    badge.style.background = online ? "rgba(49, 88, 68, 0.6)" : "#8b642b";
+}
+
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+
+updateNetworkStatus();
+
+/* --------------------------------
+   DATE AND NOTES COUNTER
+-------------------------------- */
+
+function setDefaultDate() {
+    const date = new Date();
+
+    date.setMinutes(
+        date.getMinutes() - date.getTimezoneOffset()
+    );
+
+    $("observed-at").value = date.toISOString().slice(0, 16);
+}
+
+setDefaultDate();
+
+$("notes").addEventListener("input", () => {
+    $("char-count").textContent = $("notes").value.length;
+});
+
+/* --------------------------------
+   SKETCH CANVAS (Light Green Stroke)
+-------------------------------- */
+
+ctx.strokeStyle = "#a8c878";
+ctx.lineWidth = 4;
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
+
+function canvasPoint(event) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: (event.clientX - rect.left) * canvas.width / rect.width,
+        y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+}
+
+canvas.addEventListener("pointerdown", event => {
+    event.preventDefault();
+
+    isDrawing = true;
+    lastPoint = canvasPoint(event);
+
+    canvas.setPointerCapture(event.pointerId);
+
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+});
+
+canvas.addEventListener("pointermove", event => {
+    if (!isDrawing) return;
+
+    event.preventDefault();
+
+    const point = canvasPoint(event);
+
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+    ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+
+    lastPoint = point;
+});
+
+function stopDrawing() {
+    isDrawing = false;
+    lastPoint = null;
+}
+
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+canvas.addEventListener("lostpointercapture", stopDrawing);
+
+$("clear-btn").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+function canvasHasInk() {
+    const pixels = ctx.getImageData(
+        0, 0, canvas.width, canvas.height
+    ).data;
+
+    for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] !== 0) return true;
+    }
+
+    return false;
+}
+
+function canvasToBlob() {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error("Could not save sketch."));
+        }, "image/png");
+    });
+}
+
+/* --------------------------------
+   PHOTO UPLOAD
+-------------------------------- */
+
+$("image-upload").addEventListener("change", () => {
+    const file = $("image-upload").files[0];
+
+    photoBlob = null;
+    $("photo-preview").classList.add("hidden");
+    $("remove-photo").classList.add("hidden");
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        $("image-upload").value = "";
+        notify("Please select a valid image.");
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        $("image-upload").value = "";
+        notify("The photo must be 10 MB or smaller.");
+        return;
+    }
+
+    photoBlob = file;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        $("photo-preview").src = reader.result;
+        $("photo-preview").classList.remove("hidden");
+        $("remove-photo").classList.remove("hidden");
+    };
+
+    reader.onerror = () => notify("Could not preview this photo.");
+
+    reader.readAsDataURL(file);
+});
+
+$("remove-photo").addEventListener("click", () => {
+    photoBlob = null;
+
+    $("image-upload").value = "";
+    $("photo-preview").removeAttribute("src");
+    $("photo-preview").classList.add("hidden");
+    $("remove-photo").classList.add("hidden");
+});
+
+/* --------------------------------
+   AUDIO RECORDING
+-------------------------------- */
+
+function stopAudioTracks() {
+    if (audioStream) {
+        audioStream.getTracks().forEach(track => track.stop());
+        audioStream = null;
+    }
+}
+
+function clearAudioPreview() {
+    if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        audioUrl = null;
+    }
+
+    $("audio-preview").pause();
+    $("audio-preview").removeAttribute("src");
+    $("audio-preview").classList.add("hidden");
+    $("remove-audio").classList.add("hidden");
+}
+
+$("record-audio-btn").addEventListener("click", async () => {
+    if (recording && mediaRecorder) {
+        if (mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+        }
+        return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia ||
+        typeof MediaRecorder === "undefined") {
+        $("audio-status").textContent =
+            "Recording requires a modern browser and HTTPS or localhost.";
+        return;
+    }
+
+    const button = $("record-audio-btn");
+
+    button.disabled = true;
+    $("audio-status").textContent = "Requesting microphone permission...";
+
+    try {
+        audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioChunks = [];
+
+        const options = {};
+
+        if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+            options.mimeType = "audio/webm;codecs=opus";
+        }
+
+        mediaRecorder = new MediaRecorder(audioStream, options);
+
+        mediaRecorder.ondataavailable = event => {
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onstop = () => {
+            recording = false;
+            button.disabled = false;
+            button.textContent = "🎙 Start recording";
+
+            if (autoStopTimer) {
+                clearTimeout(autoStopTimer);
+                autoStopTimer = null;
+            }
+
+            stopAudioTracks();
+
+            if (audioChunks.length > 0) {
+                audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+                clearAudioPreview();
+
+                audioUrl = URL.createObjectURL(audioBlob);
+                $("audio-preview").src = audioUrl;
+                $("audio-preview").classList.remove("hidden");
+                $("remove-audio").classList.remove("hidden");
+                $("audio-status").textContent = "Recording saved locally.";
+            } else {
+                $("audio-status").textContent = "No audio recorded.";
+            }
+        };
+
+        mediaRecorder.onerror = event => {
+            console.error("MediaRecorder error:", event.error);
+            recording = false;
+            button.disabled = false;
+            button.textContent = "🎙 Start recording";
+            stopAudioTracks();
+            $("audio-status").textContent = "Error recording audio.";
+        };
+
+        mediaRecorder.start();
+        recording = true;
+
+        button.disabled = false;
+        button.textContent = "⏹ Stop recording";
+        $("audio-status").textContent = "Recording... (Max 30 seconds)";
+
+        autoStopTimer = setTimeout(() => {
+            if (mediaRecorder && mediaRecorder.state === "recording") {
+                mediaRecorder.stop();
+            }
+        }, 30000);
+
+    } catch (err) {
+        console.error("Audio recording error:", err);
+        button.disabled = false;
+        button.textContent = "🎙 Start recording";
+        stopAudioTracks();
+        $("audio-status").textContent = "Could not access microphone: " + err.message;
+    }
+});
+
+$("remove-audio").addEventListener("click", () => {
+    audioBlob = null;
+    clearAudioPreview();
+    $("audio-status").textContent = "Recording removed.";
+});
+
+/* --------------------------------
+   GPS LOCATION
+-------------------------------- */
+
+$("gps-btn").addEventListener("click", () => {
+    if (!navigator.geolocation) {
+        $("gps-display").textContent = "Geolocation is not supported by your browser.";
+        return;
+    }
+
+    const btn = $("gps-btn");
+    btn.disabled = true;
+    $("gps-display").textContent = "Acquiring location...";
+
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            coordinates.lat = position.coords.latitude;
+            coordinates.lng = position.coords.longitude;
+
+            $("gps-display").textContent =
+                `Lat: ${coordinates.lat.toFixed(5)}, Lng: ${coordinates.lng.toFixed(5)}`;
+            btn.disabled = false;
+        },
+        error => {
+            btn.disabled = false;
+            $("gps-display").textContent = "Unable to get location: " + error.message;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+    );
+});
+
+/* --------------------------------
+   UI RENDER REPORTS
+-------------------------------- */
+
+async function renderReports() {
+    const container = $("saved-reports");
+
+    try {
+        const sightings = await getAllSightings();
+
+        if (!sightings || sightings.length === 0) {
+            container.innerHTML = `<div class="empty">No field observations recorded yet.</div>`;
+            return;
+        }
+
+        container.innerHTML = sightings.reverse().map(item => {
+            const dateStr = item.observedAt ? new Date(item.observedAt).toLocaleString() : "Unknown date";
+            const habitatTag = item.habitat ? `<span class="tag">${item.habitat}</span>` : "";
+            const photoImg = item.photo ? `<img src="${URL.createObjectURL(item.photo)}" class="preview" alt="Sighting photo">` : "";
+            const sketchImg = item.sketch ? `<img src="${URL.createObjectURL(item.sketch)}" class="preview" alt="Sighting sketch">` : "";
+            const audioPlayer = item.audio ? `<audio controls src="${URL.createObjectURL(item.audio)}" style="width:100%; margin-top:10px"></audio>` : "";
+            const gpsInfo = (item.coordinates && item.coordinates.lat !== null) 
+                ? `<p class="helper" style="color: var(--sand) !important;">📍 ${item.coordinates.lat.toFixed(4)}, ${item.coordinates.lng.toFixed(4)}</p>` 
+                : "";
+
+            return `
+                <article class="report" data-id="${item.id}">
+                    <div class="report-top">
+                        <div>
+                            <h3>${item.species}</h3>
+                            <p class="muted" style="color: var(--sand) !important;">${dateStr}</p>
+                        </div>
+                        ${habitatTag}
+                    </div>
+                    ${item.notes ? `<p style="margin-top:10px; color: var(--sand);">${item.notes}</p>` : ""}
+                    ${gpsInfo}
+                    ${photoImg}
+                    ${sketchImg}
+                    ${audioPlayer}
+                    <div class="report-actions">
+                        <button type="button" class="secondary delete-btn" onclick="handleDelete(${item.id})">Delete</button>
+                    </div>
+                </article>
+            `;
+        }).join("");
+
+    } catch (err) {
+        console.error("Failed to render reports:", err);
+        container.innerHTML = `<div class="empty">Failed to load reports from storage.</div>`;
+    }
+}
+
+async function handleDelete(id) {
+    try {
+        await deleteSighting(id);
+        notify("Observation deleted.");
+        renderReports();
+    } catch (err) {
+        notify("Could not delete report.");
+    }
+}
+
+$("refresh-btn").addEventListener("click", () => {
+    renderReports();
+    notify("Journal refreshed.");
+});
+
+/* --------------------------------
+   FORM SUBMISSION
+-------------------------------- */
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const submitBtn = $("submit-btn");
+    const statusMsg = $("form-status");
+
+    submitBtn.disabled = true;
+    statusMsg.textContent = "Saving observation...";
+
+    try {
+        let sketchBlob = null;
+        if (canvasHasInk()) {
+            sketchBlob = await canvasToBlob();
+        }
+
+        const sighting = {
+            species: $("species").value,
+            observedAt: $("observed-at").value,
+            habitat: $("habitat").value,
+            notes: $("notes").value,
+            sketch: sketchBlob,
+            photo: photoBlob,
+            audio: audioBlob,
+            coordinates: { ...coordinates },
+            createdAt: new Date().toISOString()
+        };
+
+        await saveSighting(sighting);
+
+        // Reset Form & State
+        form.reset();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        photoBlob = null;
+        audioBlob = null;
+        coordinates = { lat: null, lng: null };
+
+        $("photo-preview").classList.add("hidden");
+        $("remove-photo").classList.add("hidden");
+        clearAudioPreview();
+
+        $("char-count").textContent = "0";
+        $("gps-display").textContent = "GPS is optional. Your location is captured only when you choose to share it.";
+        $("audio-status").textContent = "Microphone permission is required. Maximum recording time: 30 seconds.";
+
+        setDefaultDate();
+
+        statusMsg.textContent = "";
+        submitBtn.disabled = false;
+
+        notify("Observation saved successfully!");
+        renderReports();
+
+    } catch (err) {
+        console.error("Error saving sighting:", err);
+        statusMsg.textContent = "Failed to save observation. Please try again.";
+        submitBtn.disabled = false;
+    }
+});
+
+// Initial Load
+renderReports();
+</script>
+ 
+</body>
+</html>
