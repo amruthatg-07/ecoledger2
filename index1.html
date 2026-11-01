@@ -141,7 +141,7 @@
             background:
                 linear-gradient(135deg, rgba(7, 27, 20, 0.92), rgba(45, 35, 29, 0.85)),
                 url("https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1600&q=85")
-                center 100% / cover;
+                center 50% / cover;
             border: 1px solid rgba(217, 173, 99, 0.3);
             margin-bottom: 25px;
             box-shadow: 0 12px 32px rgba(0,0,0,0.4);
@@ -167,7 +167,7 @@
 
         .intro p {
             max-width: 600px;
-            color: var(--sand);
+            color: var(--cream);
             line-height: 1.75;
             font-size: 14px;
         }
@@ -189,20 +189,20 @@
 
         /* Main Form Entry Card: Textured Sand Surface */
         .layout .card {
-            background-color: var(--sand) !important;
+            background-color: var(--cream) !important;
             background-image: radial-gradient(rgba(115, 95, 80, 0.12) 1px, transparent 0) !important;
             background-size: 10px 10px !important;
-            border: 1px solid var(--bark) !important;
+            border: 2px solid var(--bark) !important;
             border-radius: 19px;
             padding: 26px;
-            color: var(--sand-text) !important;
+            color: var(--cream) !important;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         .layout .card h2 {
             font: 600 24px "Playfair Display", serif;
             margin: 0 0 7px;
-            color: var(--sand-text) !important;
+            color: var(--forest-dark) !important;
         }
 
         .layout .card .muted {
@@ -319,7 +319,7 @@
             width: 100%;
             height: 190px;
             border: 1px dashed var(--dirt);
-            border-radius: 12px;
+            border-radius: 10px;
             background: var(--moss-dark);
             touch-action: none;
             cursor: crosshair;
@@ -400,10 +400,10 @@
 
         /* Saved Reports Section */
         .reports-section {
-            background: rgba(18, 51, 38, 0.88) !important;
+            /* background: rgba(18, 51, 38, 0.88) !important; */ background: var(--dirt);
             backdrop-filter: blur(8px);
             border: 1px solid var(--dirt) !important;
-            color: var(--cream) !important;
+            color: var(--gold) !important;
             margin-top: 25px;
         }
 
@@ -493,7 +493,7 @@
             z-index: 30;
             padding: 13px 17px;
             border-radius: 11px;
-            background: var(--bark-dark);
+            border: var(--bark-dark);
             color: var(--cream);
             border: 1px solid var(--gold);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
@@ -787,7 +787,7 @@
             </button>
         </div>
 
-        <p class="muted" style="color: var(--sand) !important;">
+        <p class="muted" style="color: var(--cream) !important;">
             Your observations are stored locally in this browser.
             They are not uploaded to a server yet.
         </p>
@@ -1375,5 +1375,6 @@ form.addEventListener("submit", async event => {
 // Initial Load
 renderReports();
 </script>
+ 
 </body>
 </html>
