@@ -24,6 +24,12 @@ const sightingSchema = new mongoose.Schema({
         type: Date,
         required: true
     },
+    habitat: {
+    type: String,
+    required: true,
+    trim: true
+    },
+
 
     location: {
         latitude: {

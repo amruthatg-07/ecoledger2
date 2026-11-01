@@ -1,9 +1,11 @@
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const sightingRoutes = require("./routes/sightingRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -13,6 +15,18 @@ connectDB();
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+
+// Authentication Routes
+app.use("/api/auth", authRoutes);
+
+
+
+// Sighting Routes
+app.use("/api/sightings", sightingRoutes);
+
+// User Routes
+app.use("/api/users", userRoutes);
 
 // Test route
 app.get("/", (req, res) => {
