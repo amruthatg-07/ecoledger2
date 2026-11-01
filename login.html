@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183c2b">
+    <title>EcoLedger | Welcome Back</title>
+
+    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-box">
+
+            <a href="index.html" class="brand">
+                <span class="brand-icon">🌿</span>
+                <span>EcoLedger</span>
+            </a>
+
+            <div class="heading">
+                <p class="eyebrow">PROTECT • OBSERVE • PRESERVE</p>
+                <h1>Welcome Back</h1>
+                <p class="subtitle">
+                    Every observation makes a difference.
+                    Continue your journey with nature.
+                </p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Log In <span>→</span>
+                </button>
+
+                <p id="message" class="message" role="status"></p>
+
+            </form>
+
+            <div class="divider">
+                <span></span>
+                <p>YOUR JOURNEY WITH NATURE</p>
+                <span></span>
+            </div>
+
+            <p class="signup-text">
+                New to EcoLedger?
+                <a href="signup.html">Create an account</a>
+            </p>
+
+            <p class="footer-text">
+                Together, we make every sighting count.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>
