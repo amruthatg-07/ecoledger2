@@ -1,217 +1,882 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoLedger - Wildlife Field Contributor</title>
+    <meta name="theme-color" content="#173b2d">
+    <title>EcoLedger | Wildlife Field Journal</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+
     <style>
-        #sketchpad {
-            touch-action: none;
-            display: block;
+        :root {
+            --forest: #173b2d;
+            --forest-light: #285640;
+            --sage: #e9efe5;
+            --cream: #f7f6f0;
+            --paper: #fffefa;
+            --ink: #202a23;
+            --muted: #788078;
+            --line: #e5e8df;
+            --gold: #d9ad63;
         }
+
+        * { box-sizing: border-box; }
+
         body {
-            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
         }
+
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--forest);
+            color: white;
+            box-shadow: 0 4px 18px #10271d20;
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #dce8d5;
+            color: var(--forest);
+            font-size: 21px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e6eee3;
+            font-size: 13px;
+            padding: 9px 13px;
+            border-radius: 9px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.current {
+            background: #315844;
+            color: white;
+        }
+
+        .network {
+            font-size: 11px;
+            padding: 7px 11px;
+            border-radius: 30px;
+            background: #315844;
+            white-space: nowrap;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 36px));
+            margin: 38px auto 70px;
+        }
+
+        .intro {
+            padding: 35px;
+            border-radius: 22px;
+            color: white;
+            background:
+                linear-gradient(90deg, #153a2feF, #153a2f88),
+                url("https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1600&q=85")
+                center 48% / cover;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: #c3d8b9;
+            font-size: 11px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .intro h1 {
+            font: 600 clamp(32px, 5vw, 48px) "Playfair Display", serif;
+            margin: 12px 0;
+        }
+
+        .intro p {
+            max-width: 580px;
+            color: #e0e9dc;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .intro-note {
+            margin-top: 20px;
+            color: #d7e4d1;
+            font-size: 11px;
+            letter-spacing: .08em;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            padding: 25px;
+            box-shadow: 0 8px 28px #20342508;
+        }
+
+        .card h2 {
+            font: 600 25px "Playfair Display", serif;
+            margin: 0 0 7px;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-top: 19px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 115px;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: #779875;
+            box-shadow: 0 0 0 3px #e7efe3;
+        }
+
+        .two-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .primary {
+            border: 0;
+            border-radius: 11px;
+            padding: 13px 18px;
+            background: var(--forest);
+            color: white;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .primary:hover {
+            background: var(--forest-light);
+            transform: translateY(-1px);
+        }
+
+        .primary:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .secondary {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 14px;
+            background: white;
+            color: var(--forest);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .secondary:hover { background: var(--sage); }
+
+        .wide { width: 100%; margin-top: 22px; }
+
+        .sketchpad {
+            display: block;
+            width: 100%;
+            height: 190px;
+            border: 1px dashed #aebfa7;
+            border-radius: 12px;
+            background: white;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .upload-box {
+            padding: 15px;
+            background: #fafbf7;
+            border: 1px dashed #b8c7b2;
+            border-radius: 12px;
+        }
+
+        .upload-box input {
+            border: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+        .preview {
+            display: block;
+            max-width: 100%;
+            max-height: 230px;
+            margin-top: 12px;
+            border-radius: 10px;
+        }
+
+        .hidden { display: none !important; }
+
+        .helper {
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .side-card {
+            background: var(--forest);
+            color: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 15px;
+        }
+
+        .side-card h3 {
+            font: 600 23px "Playfair Display", serif;
+            margin: 12px 0;
+        }
+
+        .side-card p {
+            color: #d1dfce;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .side-light {
+            background: #edf2e8;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .side-light h3 {
+            font: 600 20px "Playfair Display", serif;
+            margin: 0 0 10px;
+        }
+
+        .side-light p {
+            font-size: 12px;
+            color: #61715f;
+            line-height: 1.8;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font: 600 25px "Playfair Display", serif;
+            margin: 0;
+        }
+
+        .reports-section { margin-top: 25px; }
+
+        .report {
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 16px;
+            margin-top: 12px;
+            background: #fff;
+        }
+
+        .report-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .report h3 {
+            margin: 0;
+            font: 600 19px "Playfair Display", serif;
+        }
+
+        .report p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .tag {
+            background: #edf3e9;
+            color: #52714e;
+            padding: 6px 9px;
+            border-radius: 30px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .empty {
+            padding: 30px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            border: 1px dashed var(--line);
+            border-radius: 13px;
+        }
+
+        .status-message {
+            min-height: 20px;
+            margin-top: 13px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 30;
+            padding: 13px 17px;
+            border-radius: 11px;
+            background: var(--forest);
+            color: white;
+            box-shadow: 0 8px 25px #0002;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 800px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 560px) {
+            .topbar-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 13px 18px;
+            }
+
+            .nav-links { gap: 3px; }
+            .nav-links a { padding: 8px; font-size: 11px; }
+            .container { margin-top: 20px; }
+            .intro { padding: 25px; }
+            .card { padding: 19px; }
+            .two-fields { grid-template-columns: 1fr; }
+        }
+        
+/* =================================
+   ECOLEDGER — DEEP FOREST THEME
+================================= */
+
+:root {
+    --forest-dark: #071b14;
+    --forest-deep: #0b261b;
+    --forest-card: #123326;
+    --forest-light: #1d4934;
+    --moss: #789b55;
+    --leaf: #a8c878;
+    --cream: #f1edda;
+    --muted: #b6c6b5;
+}
+
+/* Main background */
+body {
+    background:
+        radial-gradient(ellipse at 15% 10%, #244b32 0%, transparent 38%),
+        radial-gradient(ellipse at 90% 85%, #173e2c 0%, transparent 35%),
+        linear-gradient(145deg, #061810, #0b261b 55%, #102e20) !important;
+    color: var(--cream) !important;
+    min-height: 100vh;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    color: #183d2b !important;
+    letter-spacing: -0.4px;
+}
+
+p, label {
+    color: #526b59;
+}
+
+/* Cards and content panels */
+section,
+article,
+[class*="card"] {
+    border-color: rgba(168, 200, 120, 0.16) !important;
+}
+
+section {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+section:hover {
+    border-color: rgba(168, 200, 120, 0.35) !important;
+}
+
+/* Form fields */
+input,
+select,
+textarea {
+    background-color: #0a2118 !important;
+    color: var(--cream) !important;
+    border: 1px solid #355c43 !important;
+    border-radius: 10px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #829887 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--leaf) !important;
+    box-shadow: 0 0 0 3px rgba(168, 200, 120, 0.15) !important;
+}
+
+/* Buttons */
+button {
+    border-radius: 10px !important;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                filter 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.22);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Links */
+a {
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--leaf) !important;
+}
+
+/* Dividers and borders */
+hr {
+    border-color: rgba(168, 200, 120, 0.18) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #071b14;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #355c43;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #789b55;
+}
+
+/* Selection colour */
+::selection {
+    background: #789b55;
+    color: #071b14;
+}
+
+/* Mobile spacing */
+@media (max-width: 640px) {
+    body {
+        background: linear-gradient(160deg, #071b14, #102e20) !important;
+    }
+
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}
+header h1 {
+    color: #f1edda !important;
+}
+.story-title {
+    color: #dce8c8 !important;
+}
+
     </style>
 </head>
 
-<body class="bg-gray-50 text-gray-800 font-sans min-h-screen pb-12">
+<body>
 
-<header class="bg-emerald-600 text-white shadow-md p-4 sticky top-0 z-50">
-    <div class="max-w-md mx-auto flex justify-between items-center">
-        <h1 class="font-bold text-xl">🐾 EcoLedger</h1>
-        <span id="network-badge"
-              class="text-xs bg-emerald-700 px-3 py-1 rounded-full border border-emerald-500">
-            Checking...
-        </span>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">✳</span>
+            <span>EcoLedger</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html" class="current">New sighting</a>
+            <a href="signup.html">Sign up</a>
+            <a href="login.html">Sign out</a>
+            <span class="network" id="network-badge">Checking connection...</span>
+        </nav>
     </div>
 </header>
 
-<main class="max-w-md mx-auto mt-6 px-4 space-y-6">
+<main class="container">
 
-<form id="sighting-form"
-      class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6">
-
-    <div class="border-b border-gray-100 pb-3 flex justify-between items-center gap-2">
-        <div>
-            <h2 class="text-lg font-semibold text-gray-900">Log New Sighting</h2>
-            <p class="text-xs text-gray-500">
-                Reports are saved on this device, including offline.
-            </p>
+    <section class="intro">
+        <div class="eyebrow">Your wildlife field journal</div>
+        <h1 class="story-title">Every sighting tells a story</h1>
+        <p>
+            Record the wildlife around you, capture the details and help
+            build a richer picture of the natural world. Every careful
+            observation matters.
+        </p>
+        <div class="intro-note">
+            OBSERVE WITH CARE · RECORD WITH PURPOSE · PROTECT TOGETHER
         </div>
-        <span id="sync-count"
-              class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-md font-bold whitespace-nowrap">
-            0 Unsynced
-        </span>
+    </section>
+
+    <div class="layout">
+
+        <section class="card">
+            <h2>Log a new sighting</h2>
+            <p class="muted">
+                Add the details of your observation. Your report is saved
+                in this browser, even when you are offline.
+            </p>
+
+            <form id="sighting-form">
+
+                <div class="field">
+                    <label for="species">Animal species *</label>
+                    <select id="species" required>
+                        <option value="">Choose an animal</option>
+
+                        <optgroup label="Mammals">
+                            <option>Spotted Deer</option>
+                            <option>Leopard</option>
+                            <option>Wild Boar</option>
+                            <option>Asian Elephant</option>
+                            <option>Bengal Tiger</option>
+                            <option>Gaur</option>
+                            <option>Gray Langur</option>
+                            <option>Indian Giant Squirrel</option>
+                        </optgroup>
+
+                        <optgroup label="Birds and reptiles">
+                            <option>Indian Peafowl</option>
+                            <option>King Cobra</option>
+                            <option>Indian Rock Python</option>
+                            <option>Indian Grey Hornbill</option>
+                            <option>Malabar Pied Hornbill</option>
+                        </optgroup>
+
+                        <option>Other / Unknown</option>
+                    </select>
+                </div>
+
+                <div class="two-fields">
+                    <div class="field">
+                        <label for="observed-at">Date and time</label>
+                        <input type="datetime-local" id="observed-at">
+                    </div>
+
+                    <div class="field">
+                        <label for="habitat">Habitat</label>
+                        <select id="habitat">
+                            <option value="">Select habitat</option>
+                            <option>Forest</option>
+                            <option>Grassland</option>
+                            <option>Wetland</option>
+                            <option>River / lake</option>
+                            <option>Mountain</option>
+                            <option>Coastal</option>
+                            <option>Urban / rural edge</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="notes">Observation notes</label>
+                    <textarea
+                        id="notes"
+                        maxlength="2000"
+                        placeholder="Describe the animal, its behaviour, group size, surroundings or weather..."
+                    ></textarea>
+                    <p class="helper">
+                        <span id="char-count">0</span>/2000 characters
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label>Sketch the animal</label>
+                    <canvas
+                        id="sketchpad"
+                        class="sketchpad"
+                        width="900"
+                        height="420"
+                    ></canvas>
+
+                    <div class="report-actions">
+                        <button type="button" class="secondary" id="clear-btn">
+                            Clear sketch
+                        </button>
+                    </div>
+
+                    <p class="helper">
+                        Draw using your mouse, finger or stylus.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label for="image-upload">Upload an animal photograph</label>
+
+                    <div class="upload-box">
+                        <input
+                            type="file"
+                            id="image-upload"
+                            accept="image/*"
+                        >
+
+                        <p class="helper">JPG, PNG or WebP. Maximum 10 MB.</p>
+
+                        <img
+                            id="photo-preview"
+                            class="preview hidden"
+                            alt="Selected animal photograph"
+                        >
+
+                        <button
+                            type="button"
+                            id="remove-photo"
+                            class="secondary hidden"
+                        >
+                            Remove photo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Record an animal sound or call</label>
+
+                    <div class="upload-box">
+                        <button
+                            type="button"
+                            class="secondary"
+                            id="record-audio-btn"
+                        >
+                            🎙 Start recording
+                        </button>
+
+                        <p class="helper" id="audio-status">
+                            Microphone permission is required.
+                            Maximum recording time: 30 seconds.
+                        </p>
+
+                        <audio
+                            id="audio-preview"
+                            class="hidden"
+                            controls
+                            style="width:100%; margin-top:10px"
+                        ></audio>
+
+                        <button
+                            type="button"
+                            id="remove-audio"
+                            class="secondary hidden"
+                        >
+                            Remove recording
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Observation location</label>
+
+                    <button
+                        type="button"
+                        class="secondary"
+                        id="gps-btn"
+                    >
+                        ⌖ Capture my GPS location
+                    </button>
+
+                    <p class="helper" id="gps-display">
+                        GPS is optional. Your location is captured only
+                        when you choose to share it.
+                    </p>
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary wide"
+                    id="submit-btn"
+                >
+                    Save field observation →
+                </button>
+
+                <p
+                    id="form-status"
+                    class="status-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+        </section>
+
+        <aside>
+            <div class="side-card">
+                <div class="eyebrow">A note on ethics</div>
+                <h3>Wildlife first. Always.</h3>
+                <p>
+                    Observe animals from a safe distance. Do not touch,
+                    feed, chase or call wildlife. Avoid sharing the exact
+                    locations of threatened species publicly.
+                </p>
+                <p>✳ Your reports stay on this device for now.</p>
+                <p>⌖ GPS is optional and permission-based.</p>
+            </div>
+
+            <div class="side-light">
+                <h3>Good field notes</h3>
+                <p>
+                    • Approximate group size<br>
+                    • What the animal was doing<br>
+                    • Habitat and weather<br>
+                    • Time and duration<br>
+                    • Distinctive markings or features
+                </p>
+            </div>
+        </aside>
+
     </div>
 
-    <div>
-        <label for="species" class="block text-sm font-medium mb-1">
-            Select Animal Species *
-        </label>
-        <select id="species" required
-                class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-emerald-500">
-            <option value="">-- Choose an animal --</option>
-            <optgroup label="Mammals">
-                <option>Spotted Deer</option>
-                <option>Leopard</option>
-                <option>Wild Boar</option>
-                <option>Asian Elephant</option>
-                <option>Bengal Tiger</option>
-                <option>Gaur</option>
-                <option>Gray Langur</option>
-            </optgroup>
-            <optgroup label="Birds & Reptiles">
-                <option>Indian Peafowl</option>
-                <option>King Cobra</option>
-                <option>Indian Rock Python</option>
-                <option>Indian Grey Hornbill</option>
-            </optgroup>
-            <optgroup label="Other">
-                <option>Other / Unknown</option>
-            </optgroup>
-        </select>
-    </div>
-
-    <div>
-        <label for="notes" class="block text-sm font-medium mb-1">
-            Observation Notes
-        </label>
-        <textarea id="notes" rows="3" maxlength="2000"
-                  placeholder="Describe the animal, behavior, or habitat..."
-                  class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-emerald-500"></textarea>
-    </div>
-
-    <div>
-        <div class="flex justify-between items-center mb-2">
-            <label class="text-sm font-medium">Sketch the Animal</label>
-            <button type="button" id="clear-btn"
-                    class="text-xs text-red-500 font-medium">
-                Clear Canvas
+    <section class="card reports-section">
+        <div class="section-heading">
+            <h2>My saved reports</h2>
+            <button type="button" class="secondary" id="refresh-btn">
+                ↻ Refresh
             </button>
         </div>
-        <canvas id="sketchpad" width="700" height="400"
-                class="w-full bg-white border-2 border-dashed border-gray-300 rounded-xl h-[200px] cursor-crosshair"></canvas>
-        <p class="text-xs text-gray-500 mt-1">
-            Draw with your finger, stylus, or mouse.
+
+        <p class="muted">
+            Your observations are stored locally in this browser.
+            They are not uploaded to a server yet.
         </p>
-    </div>
 
-    <div>
-        <label for="image-upload" class="block text-sm font-medium mb-1">
-            Upload Animal Photo
-        </label>
-        <input type="file" id="image-upload" accept="image/*"
-               class="w-full text-sm border border-gray-200 rounded-xl p-2 bg-gray-50">
-        <img id="photo-preview" alt="Selected animal photo preview"
-             class="hidden mt-3 w-full max-h-64 object-contain rounded-xl border border-gray-200">
-        <button type="button" id="remove-photo"
-                class="hidden mt-2 text-sm text-red-600">
-            Remove Photo
-        </button>
-    </div>
-
-    <div>
-        <label class="block text-sm font-medium mb-2">
-            Record Animal Sound / Call
-        </label>
-        <button type="button" id="record-audio-btn"
-                class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-3 px-4 rounded-xl border">
-            🎤 Start Recording
-        </button>
-        <p id="audio-status" class="text-xs text-gray-500 mt-2">
-            Microphone permission is required.
-        </p>
-        <audio id="audio-preview" controls
-               class="hidden w-full mt-3"></audio>
-        <button type="button" id="remove-audio"
-                class="hidden mt-2 text-sm text-red-600">
-            Remove Recording
-        </button>
-    </div>
-
-    <div>
-        <button type="button" id="gps-btn"
-                class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-3 px-4 rounded-xl text-sm">
-            📍 Capture My GPS Location
-        </button>
-        <p id="gps-display"
-           class="hidden text-xs text-emerald-700 mt-2 text-center break-words"></p>
-        <p class="text-xs text-gray-500 mt-2">
-            GPS is optional and requires permission.
-        </p>
-    </div>
-
-    <button type="submit" id="submit-btn"
-            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md">
-        Save Sighting Report
-    </button>
-
-    <p id="form-status" role="status" aria-live="polite"
-       class="text-sm text-center"></p>
-</form>
-
-<section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-    <div class="flex justify-between items-center gap-2 mb-3">
-        <h2 class="text-lg font-semibold">Saved Reports</h2>
-        <button id="refresh-btn" type="button"
-                class="text-sm text-emerald-700 font-medium">
-            Refresh
-        </button>
-    </div>
-    <p class="text-xs text-gray-500 mb-3">
-        Reports are stored in this browser on this device.
-    </p>
-    <div id="saved-reports" class="space-y-3">
-        <p class="text-sm text-gray-500">Loading reports...</p>
-    </div>
-</section>
+        <div id="saved-reports">
+            <div class="empty">Loading your field journal...</div>
+        </div>
+    </section>
 
 </main>
 
-<script>
+<footer>
+    EcoLedger · Observe with care. Record with purpose. Protect together.
+</footer>
 
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
 "use strict";
+
+/* --------------------------------
+   DATABASE
+-------------------------------- */
 
 const DB_NAME = "WildlifeLedgerDB";
 const DB_VERSION = 1;
 
-let db = null;
 let dbReady = null;
-
-const form = document.getElementById("sighting-form");
-const canvas = document.getElementById("sketchpad");
-const ctx = canvas.getContext("2d");
-
-const networkBadge = document.getElementById("network-badge");
-const syncCount = document.getElementById("sync-count");
-const formStatus = document.getElementById("form-status");
-const savedReports = document.getElementById("saved-reports");
-const submitBtn = document.getElementById("submit-btn");
-
-const imageInput = document.getElementById("image-upload");
-const photoPreview = document.getElementById("photo-preview");
-const removePhotoBtn = document.getElementById("remove-photo");
-
-const recordBtn = document.getElementById("record-audio-btn");
-const audioStatus = document.getElementById("audio-status");
-const audioPreview = document.getElementById("audio-preview");
-const removeAudioBtn = document.getElementById("remove-audio");
-
-const gpsBtn = document.getElementById("gps-btn");
-const gpsDisplay = document.getElementById("gps-display");
-
-let photoBlob = null;
-let audioBlob = null;
-let audioUrl = null;
-let mediaRecorder = null;
-let audioStream = null;
-let audioChunks = [];
-let recording = false;
-let coordinates = { lat: null, lng: null };
-let isDrawing = false;
-let lastPoint = null;
 
 function openDatabase() {
     return new Promise((resolve, reject) => {
@@ -222,7 +887,7 @@ function openDatabase() {
 
         const request = indexedDB.open(DB_NAME, DB_VERSION);
 
-        request.onupgradeneeded = (event) => {
+        request.onupgradeneeded = event => {
             const database = event.target.result;
 
             if (!database.objectStoreNames.contains("sightings")) {
@@ -233,47 +898,129 @@ function openDatabase() {
             }
         };
 
-        request.onsuccess = (event) => {
-            db = event.target.result;
+        request.onsuccess = event => {
+            const database = event.target.result;
 
-            db.onversionchange = () => {
-                db.close();
-                db = null;
-            };
+            database.onversionchange = () => database.close();
 
-            resolve(db);
+            resolve(database);
         };
 
         request.onerror = () => {
-            reject(request.error || new Error("Unable to open database."));
-        };
-
-        request.onblocked = () => {
-            console.warn("Database upgrade is blocked by another tab.");
+            reject(request.error);
         };
     });
 }
 
 dbReady = openDatabase();
 
+function getAllSightings() {
+    return dbReady.then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction("sightings", "readonly");
+        const request = transaction.objectStore("sightings").getAll();
+
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error);
+    }));
+}
+
+function saveSighting(sighting) {
+    return dbReady.then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction("sightings", "readwrite");
+
+        transaction.objectStore("sightings").add(sighting);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+        transaction.onabort = () => reject(transaction.error);
+    }));
+}
+
+function deleteSighting(id) {
+    return dbReady.then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction("sightings", "readwrite");
+
+        transaction.objectStore("sightings").delete(Number(id));
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+    }));
+}
+
+/* --------------------------------
+   ELEMENTS AND STATE
+-------------------------------- */
+
+const $ = id => document.getElementById(id);
+
+const form = $("sighting-form");
+const canvas = $("sketchpad");
+const ctx = canvas.getContext("2d");
+
+let photoBlob = null;
+let audioBlob = null;
+let audioUrl = null;
+let audioStream = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let recording = false;
+
+let coordinates = { lat: null, lng: null };
+let isDrawing = false;
+let lastPoint = null;
+
+function notify(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+
+    window.setTimeout(() => {
+        toast.classList.add("hidden");
+    }, 2800);
+}
+
+/* --------------------------------
+   NETWORK STATUS
+-------------------------------- */
+
 function updateNetworkStatus() {
+    const badge = $("network-badge");
     const online = navigator.onLine;
 
-    networkBadge.textContent = online ? "Online Mode" : "Offline Mode";
-    networkBadge.className =
-        "text-xs px-3 py-1 rounded-full border font-medium " +
-        (online
-            ? "bg-emerald-700 text-white border-emerald-500"
-            : "bg-amber-100 text-amber-900 border-amber-300");
+    badge.textContent = online ? "● Online" : "● Offline";
+    badge.style.background = online ? "#315844" : "#8b642b";
 }
 
 window.addEventListener("online", updateNetworkStatus);
 window.addEventListener("offline", updateNetworkStatus);
+
 updateNetworkStatus();
 
-/* Drawing canvas */
+/* --------------------------------
+   DATE AND NOTES COUNTER
+-------------------------------- */
 
-ctx.strokeStyle = "#1f2937";
+function setDefaultDate() {
+    const date = new Date();
+
+    date.setMinutes(
+        date.getMinutes() - date.getTimezoneOffset()
+    );
+
+    $("observed-at").value = date.toISOString().slice(0, 16);
+}
+
+setDefaultDate();
+
+$("notes").addEventListener("input", () => {
+    $("char-count").textContent = $("notes").value.length;
+});
+
+/* --------------------------------
+   SKETCH CANVAS
+-------------------------------- */
+
+ctx.strokeStyle = "#254d38";
 ctx.lineWidth = 6;
 ctx.lineCap = "round";
 ctx.lineJoin = "round";
@@ -287,23 +1034,23 @@ function canvasPoint(event) {
     };
 }
 
-canvas.addEventListener("pointerdown", (event) => {
+canvas.addEventListener("pointerdown", event => {
     event.preventDefault();
 
     isDrawing = true;
     lastPoint = canvasPoint(event);
+
     canvas.setPointerCapture(event.pointerId);
 
     ctx.beginPath();
     ctx.moveTo(lastPoint.x, lastPoint.y);
-    ctx.lineTo(lastPoint.x + 0.1, lastPoint.y + 0.1);
-    ctx.stroke();
 });
 
-canvas.addEventListener("pointermove", (event) => {
+canvas.addEventListener("pointermove", event => {
     if (!isDrawing) return;
 
     event.preventDefault();
+
     const point = canvasPoint(event);
 
     ctx.beginPath();
@@ -323,43 +1070,53 @@ canvas.addEventListener("pointerup", stopDrawing);
 canvas.addEventListener("pointercancel", stopDrawing);
 canvas.addEventListener("lostpointercapture", stopDrawing);
 
-document.getElementById("clear-btn").addEventListener("click", () => {
+$("clear-btn").addEventListener("click", () => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 });
 
+function canvasHasInk() {
+    const pixels = ctx.getImageData(
+        0, 0, canvas.width, canvas.height
+    ).data;
+
+    for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] !== 0) return true;
+    }
+
+    return false;
+}
+
 function canvasToBlob() {
     return new Promise((resolve, reject) => {
-        canvas.toBlob((blob) => {
-            if (!blob) {
-                reject(new Error("Unable to save sketch."));
-                return;
-            }
-            resolve(blob);
+        canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error("Could not save sketch."));
         }, "image/png");
     });
 }
 
-/* Photo upload */
+/* --------------------------------
+   PHOTO UPLOAD
+-------------------------------- */
 
-imageInput.addEventListener("change", () => {
-    const file = imageInput.files && imageInput.files[0];
+$("image-upload").addEventListener("change", () => {
+    const file = $("image-upload").files[0];
 
     photoBlob = null;
-    photoPreview.classList.add("hidden");
-    removePhotoBtn.classList.add("hidden");
-    photoPreview.removeAttribute("src");
+    $("photo-preview").classList.add("hidden");
+    $("remove-photo").classList.add("hidden");
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-        imageInput.value = "";
-        formStatus.textContent = "Please select a valid image.";
+        $("image-upload").value = "";
+        notify("Please select a valid image.");
         return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
-        imageInput.value = "";
-        formStatus.textContent = "Photo must be 10 MB or smaller.";
+        $("image-upload").value = "";
+        notify("The photo must be 10 MB or smaller.");
         return;
     }
 
@@ -368,27 +1125,28 @@ imageInput.addEventListener("change", () => {
     const reader = new FileReader();
 
     reader.onload = () => {
-        photoPreview.src = reader.result;
-        photoPreview.classList.remove("hidden");
-        removePhotoBtn.classList.remove("hidden");
+        $("photo-preview").src = reader.result;
+        $("photo-preview").classList.remove("hidden");
+        $("remove-photo").classList.remove("hidden");
     };
 
-    reader.onerror = () => {
-        formStatus.textContent = "Unable to preview this photo.";
-    };
+    reader.onerror = () => notify("Could not preview this photo.");
 
     reader.readAsDataURL(file);
 });
 
-removePhotoBtn.addEventListener("click", () => {
-    imageInput.value = "";
+$("remove-photo").addEventListener("click", () => {
     photoBlob = null;
-    photoPreview.removeAttribute("src");
-    photoPreview.classList.add("hidden");
-    removePhotoBtn.classList.add("hidden");
+
+    $("image-upload").value = "";
+    $("photo-preview").removeAttribute("src");
+    $("photo-preview").classList.add("hidden");
+    $("remove-photo").classList.add("hidden");
 });
 
-/* Audio recording */
+/* --------------------------------
+   AUDIO RECORDING
+-------------------------------- */
 
 function stopAudioTracks() {
     if (audioStream) {
@@ -403,13 +1161,13 @@ function clearAudioPreview() {
         audioUrl = null;
     }
 
-    audioPreview.pause();
-    audioPreview.removeAttribute("src");
-    audioPreview.classList.add("hidden");
-    removeAudioBtn.classList.add("hidden");
+    $("audio-preview").pause();
+    $("audio-preview").removeAttribute("src");
+    $("audio-preview").classList.add("hidden");
+    $("remove-audio").classList.add("hidden");
 }
 
-recordBtn.addEventListener("click", async () => {
+$("record-audio-btn").addEventListener("click", async () => {
     if (recording && mediaRecorder) {
         if (mediaRecorder.state === "recording") {
             mediaRecorder.stop();
@@ -419,13 +1177,15 @@ recordBtn.addEventListener("click", async () => {
 
     if (!navigator.mediaDevices?.getUserMedia ||
         typeof MediaRecorder === "undefined") {
-        audioStatus.textContent =
-            "Recording is unsupported. Use HTTPS or localhost in a modern browser.";
+        $("audio-status").textContent =
+            "Recording requires a modern browser and HTTPS or localhost.";
         return;
     }
 
-    recordBtn.disabled = true;
-    audioStatus.textContent = "Requesting microphone permission...";
+    const button = $("record-audio-btn");
+
+    button.disabled = true;
+    $("audio-status").textContent = "Requesting microphone permission...";
 
     try {
         audioStream = await navigator.mediaDevices.getUserMedia({
@@ -438,20 +1198,14 @@ recordBtn.addEventListener("click", async () => {
 
         if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
             options.mimeType = "audio/webm;codecs=opus";
-        } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
-            options.mimeType = "audio/mp4";
         }
 
         mediaRecorder = new MediaRecorder(audioStream, options);
 
-        mediaRecorder.ondataavailable = (event) => {
+        mediaRecorder.ondataavailable = event => {
             if (event.data && event.data.size > 0) {
                 audioChunks.push(event.data);
             }
-        };
-
-        mediaRecorder.onerror = () => {
-            audioStatus.textContent = "An audio recording error occurred.";
         };
 
         mediaRecorder.onstop = () => {
@@ -459,109 +1213,117 @@ recordBtn.addEventListener("click", async () => {
 
             audioBlob = audioChunks.length
                 ? new Blob(audioChunks, {
-                    type: mediaRecorder.mimeType ||
-                          "application/octet-stream"
+                    type: mediaRecorder.mimeType || "audio/webm"
                 })
                 : null;
 
             stopAudioTracks();
 
-            recordBtn.textContent = "🎤 Record Again";
-            recordBtn.disabled = false;
+            button.disabled = false;
+            button.textContent = "🎙 Record again";
 
-            if (audioBlob && audioBlob.size > 0) {
+            if (audioBlob) {
                 clearAudioPreview();
+
                 audioUrl = URL.createObjectURL(audioBlob);
-                audioPreview.src = audioUrl;
-                audioPreview.classList.remove("hidden");
-                removeAudioBtn.classList.remove("hidden");
-                audioStatus.textContent = "Recording captured.";
+                $("audio-preview").src = audioUrl;
+                $("audio-preview").classList.remove("hidden");
+                $("remove-audio").classList.remove("hidden");
+
+                $("audio-status").textContent = "Recording captured.";
             } else {
-                audioStatus.textContent = "No audio captured. Try again.";
+                $("audio-status").textContent = "No audio captured. Try again.";
             }
         };
 
         mediaRecorder.start();
         recording = true;
 
-        recordBtn.textContent = "⏹ Stop Recording";
-        recordBtn.disabled = false;
-        audioStatus.textContent =
-            "Recording... Automatically stops after 30 seconds.";
+        button.disabled = false;
+        button.textContent = "■ Stop recording";
+
+        $("audio-status").textContent =
+            "Recording... It will stop automatically after 30 seconds.";
 
         window.setTimeout(() => {
-            if (recording && mediaRecorder &&
-                mediaRecorder.state === "recording") {
+            if (recording && mediaRecorder?.state === "recording") {
                 mediaRecorder.stop();
             }
         }, 30000);
 
     } catch (error) {
         stopAudioTracks();
-        recording = false;
-        recordBtn.disabled = false;
-        recordBtn.textContent = "🎤 Start Recording";
 
-        audioStatus.textContent =
+        recording = false;
+        button.disabled = false;
+        button.textContent = "🎙 Start recording";
+
+        $("audio-status").textContent =
             "Could not record audio. Check microphone permissions.";
 
-        console.error("Audio recording error:", error);
+        console.error(error);
     }
 });
 
-removeAudioBtn.addEventListener("click", () => {
-    if (recording && mediaRecorder &&
-        mediaRecorder.state === "recording") {
+$("remove-audio").addEventListener("click", () => {
+    if (recording && mediaRecorder?.state === "recording") {
         mediaRecorder.stop();
     }
 
     audioBlob = null;
     audioChunks = [];
+
     clearAudioPreview();
 
-    recordBtn.textContent = "🎤 Start Recording";
-    audioStatus.textContent = "Recording removed.";
+    $("record-audio-btn").textContent = "🎙 Start recording";
+    $("audio-status").textContent = "Recording removed.";
 });
 
-/* GPS location */
+/* --------------------------------
+   GPS LOCATION
+-------------------------------- */
 
-gpsBtn.addEventListener("click", () => {
+$("gps-btn").addEventListener("click", () => {
     if (!navigator.geolocation) {
-        gpsDisplay.textContent = "Geolocation is not supported.";
-        gpsDisplay.classList.remove("hidden");
+        $("gps-display").textContent =
+            "Geolocation is not supported by this browser.";
         return;
     }
 
-    gpsBtn.disabled = true;
-    gpsBtn.textContent = "📍 Acquiring Location...";
+    const button = $("gps-btn");
+
+    button.disabled = true;
+    button.textContent = "Acquiring location...";
 
     navigator.geolocation.getCurrentPosition(
-        (position) => {
-            coordinates.lat = position.coords.latitude;
-            coordinates.lng = position.coords.longitude;
-
-            gpsDisplay.textContent =
-                `Latitude: ${coordinates.lat.toFixed(5)}, ` +
-                `Longitude: ${coordinates.lng.toFixed(5)}`;
-
-            gpsDisplay.classList.remove("hidden");
-            gpsBtn.textContent = "📍 Location Captured";
-            gpsBtn.disabled = false;
-        },
-        (error) => {
-            const messages = {
-                1: "Location permission was denied.",
-                2: "Unable to determine location.",
-                3: "Location request timed out."
+        position => {
+            coordinates = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
             };
 
-            gpsDisplay.textContent =
+            $("gps-display").textContent =
+                `Captured: ${coordinates.lat.toFixed(5)}, ` +
+                `${coordinates.lng.toFixed(5)}`;
+
+            button.textContent = "✓ Location captured";
+            button.disabled = false;
+        },
+
+        error => {
+            const messages = {
+                1: "Location permission was denied.",
+                2: "Unable to determine your location.",
+                3: "The location request timed out."
+            };
+
+            $("gps-display").textContent =
                 messages[error.code] || "Unable to retrieve location.";
 
-            gpsDisplay.classList.remove("hidden");
-            gpsBtn.textContent = "📍 Try GPS Again";
-            gpsBtn.disabled = false;
+            button.textContent = "⌖ Try GPS again";
+            button.disabled = false;
         },
+
         {
             enableHighAccuracy: true,
             timeout: 15000,
@@ -570,34 +1332,273 @@ gpsBtn.addEventListener("click", () => {
     );
 });
 
-/* IndexedDB helpers */
+/* --------------------------------
+   DISPLAY SAVED REPORTS
+-------------------------------- */
 
-function getAllSightings() {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const database = await dbReady;
-            const transaction = database.transaction(
-                "sightings", "readonly"
-            );
-            const request = transaction
-                .objectStore("sightings")
-                .getAll();
-
-            request.onsuccess = () => resolve(request.result || []);
-            request.onerror = () => reject(request.error);
-        } catch (error) {
-            reject(error);
-        }
-    });
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
 }
 
-function saveSighting(sighting) {
-    return new Promise(async (resolve, reject) => {
-        try {
-            const database = await dbReady;
-            const transaction = database.transaction(
-                "sightings", "readwrite"
-            );
+function formatDate(value) {
+    const date = new Date(value);
 
-            transaction.objectStore("sightings").add(sighting);
+    if (isNaN(date)) return "Date not recorded";
 
+    return date.toLocaleString();
+}
+
+async function updateSavedReports() {
+    const target = $("saved-reports");
+
+    try {
+        const sightings = await getAllSightings();
+
+        sightings.sort((a, b) => b.id - a.id);
+
+        target.replaceChildren();
+
+        if (!sightings.length) {
+            target.innerHTML =
+                '<div class="empty">🌿 Your field journal is waiting for its first entry.</div>';
+            return;
+        }
+
+        sightings.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "report";
+
+            const attachments = [];
+
+            if (item.sketch) attachments.push("Sketch");
+            if (item.photo) attachments.push("Photo");
+            if (item.audio) attachments.push("Audio");
+
+            card.innerHTML = `
+                <div class="report-top">
+                    <div>
+                        <h3>${escapeHTML(item.species)}</h3>
+                        <p>${escapeHTML(formatDate(item.observedAt || item.createdAt))}</p>
+                    </div>
+                    <span class="tag">
+                        ${item.synced ? "Synced" : "Saved locally"}
+                    </span>
+                </div>
+
+                ${item.habitat
+                    ? `<p>Habitat: ${escapeHTML(item.habitat)}</p>`
+                    : ""}
+
+                <p>${escapeHTML(item.notes || "No notes added.")}</p>
+
+                ${item.latitude != null && item.longitude != null
+                    ? `<p>GPS: ${Number(item.latitude).toFixed(5)},
+                        ${Number(item.longitude).toFixed(5)}</p>`
+                    : ""}
+
+                ${attachments.length
+                    ? `<p>Attachments: ${escapeHTML(attachments.join(", "))}</p>`
+                    : ""}
+
+                <div class="report-actions">
+                    <button class="secondary" data-view="${item.id}">
+                        View details
+                    </button>
+                    <button class="secondary" data-delete="${item.id}">
+                        Delete
+                    </button>
+                </div>
+            `;
+
+            target.appendChild(card);
+        });
+
+        target.querySelectorAll("[data-view]").forEach(button => {
+            button.addEventListener("click", () => {
+                const item = sightings.find(
+                    sighting => sighting.id === Number(button.dataset.view)
+                );
+
+                if (item) viewReport(item);
+            });
+        });
+
+        target.querySelectorAll("[data-delete]").forEach(button => {
+            button.addEventListener("click", async () => {
+                const confirmed = confirm(
+                    "Delete this observation from this browser?"
+                );
+
+                if (!confirmed) return;
+
+                await deleteSighting(button.dataset.delete);
+
+                notify("Observation deleted.");
+                updateSavedReports();
+            });
+        });
+
+    } catch (error) {
+        console.error("Could not load reports:", error);
+
+        target.innerHTML =
+            '<div class="empty">Unable to load saved reports.</div>';
+    }
+}
+
+/* --------------------------------
+   VIEW REPORT DETAILS
+-------------------------------- */
+
+function viewReport(item) {
+    const details = [
+        `Species: ${item.species}`,
+        `Date: ${formatDate(item.observedAt || item.createdAt)}`,
+        `Habitat: ${item.habitat || "Not recorded"}`,
+        `Notes: ${item.notes || "No notes added."}`,
+        item.latitude != null
+            ? `GPS: ${item.latitude}, ${item.longitude}`
+            : "GPS: Not recorded"
+    ];
+
+    alert(details.join("\n\n"));
+}
+
+$("refresh-btn").addEventListener("click", updateSavedReports);
+
+/* --------------------------------
+   SAVE A NEW SIGHTING
+-------------------------------- */
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (recording) {
+        notify("Stop the audio recording before saving.");
+        return;
+    }
+
+    const species = $("species").value;
+
+    if (!species) {
+        notify("Please select an animal species.");
+        return;
+    }
+
+    const button = $("submit-btn");
+
+    button.disabled = true;
+    button.textContent = "Saving observation...";
+
+    $("form-status").textContent = "Saving your report on this device...";
+
+    try {
+        await dbReady;
+
+        const sketch = canvasHasInk()
+            ? await canvasToBlob()
+            : null;
+
+        const sighting = {
+            species: species,
+            notes: $("notes").value.trim(),
+            habitat: $("habitat").value,
+            observedAt: $("observed-at").value || new Date().toISOString(),
+
+            latitude: coordinates.lat,
+            longitude: coordinates.lng,
+
+            sketch: sketch,
+            photo: photoBlob,
+            audio: audioBlob,
+
+            createdAt: new Date().toISOString(),
+            synced: false
+        };
+
+        await saveSighting(sighting);
+
+        $("form-status").textContent =
+            "✓ Your observation has been saved successfully.";
+
+        $("form-status").style.color = "#426344";
+
+        form.reset();
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        photoBlob = null;
+        audioBlob = null;
+
+        $("photo-preview").removeAttribute("src");
+        $("photo-preview").classList.add("hidden");
+        $("remove-photo").classList.add("hidden");
+
+        clearAudioPreview();
+
+        $("record-audio-btn").textContent = "🎙 Start recording";
+        $("audio-status").textContent =
+            "Microphone permission is required. Maximum recording time: 30 seconds.";
+
+        coordinates = { lat: null, lng: null };
+
+        $("gps-display").textContent =
+            "GPS is optional. Your location is captured only when you choose to share it.";
+
+        $("gps-btn").textContent = "⌖ Capture my GPS location";
+
+        $("char-count").textContent = "0";
+
+        setDefaultDate();
+
+        await updateSavedReports();
+
+        notify("Observation saved to your field journal.");
+
+    } catch (error) {
+        console.error("Could not save observation:", error);
+
+        $("form-status").textContent =
+            "Unable to save. Check browser storage and try again.";
+
+        $("form-status").style.color = "#b84c42";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save field observation →";
+    }
+});
+
+/* --------------------------------
+   INITIALIZE APP
+-------------------------------- */
+
+dbReady
+    .then(updateSavedReports)
+    .catch(error => {
+        console.error("Database initialization failed:", error);
+
+        $("form-status").textContent =
+            "Browser storage could not be initialized. Reports cannot be saved.";
+
+        $("form-status").style.color = "#b84c42";
+        $("submit-btn").disabled = true;
+    });
+
+window.addEventListener("beforeunload", () => {
+    stopAudioTracks();
+
+    if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+    }
+});
+</script>
+
+</body>
+</html>
