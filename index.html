@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLedger - Wildlife Field Contributor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #sketchpad {
+            touch-action: none;
+            display: block;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen pb-12">
+
+<header class="bg-emerald-600 text-white shadow-md p-4 sticky top-0 z-50">
+    <div class="max-w-md mx-auto flex justify-between items-center">
+        <h1 class="font-bold text-xl">🐾 EcoLedger</h1>
+        <span id="network-badge"
+              class="text-xs bg-emerald-700 px-3 py-1 rounded-full border border-emerald-500">
+            Checking...
+        </span>
+    </div>
+</header>
+
+<main class="max-w-md mx-auto mt-6 px-4 space-y-6">
+
+<form id="sighting-form"
+      class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-6">
+
+    <div class="border-b border-gray-100 pb-3 flex justify-between items-center gap-2">
+        <div>
+            <h2 class="text-lg font-semibold text-gray-900">Log New Sighting</h2>
+            <p class="text-xs text-gray-500">
+                Reports are saved on this device, including offline.
+            </p>
+        </div>
+        <span id="sync-count"
+              class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-md font-bold whitespace-nowrap">
+            0 Unsynced
+        </span>
+    </div>
+
+    <div>
+        <label for="species" class="block text-sm font-medium mb-1">
+            Select Animal Species *
+        </label>
+        <select id="species" required
+                class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-emerald-500">
+            <option value="">-- Choose an animal --</option>
+            <optgroup label="Mammals">
+                <option>Spotted Deer</option>
+                <option>Leopard</option>
+                <option>Wild Boar</option>
+                <option>Asian Elephant</option>
+                <option>Bengal Tiger</option>
+                <option>Gaur</option>
+                <option>Gray Langur</option>
+            </optgroup>
+            <optgroup label="Birds & Reptiles">
+                <option>Indian Peafowl</option>
+                <option>King Cobra</option>
+                <option>Indian Rock Python</option>
+                <option>Indian Grey Hornbill</option>
+            </optgroup>
+            <optgroup label="Other">
+                <option>Other / Unknown</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <div>
+        <label for="notes" class="block text-sm font-medium mb-1">
+            Observation Notes
+        </label>
+        <textarea id="notes" rows="3" maxlength="2000"
+                  placeholder="Describe the animal, behavior, or habitat..."
+                  class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 focus:ring-2 focus:ring-emerald-500"></textarea>
+    </div>
+
+    <div>
+        <div class="flex justify-between items-center mb-2">
+            <label class="text-sm font-medium">Sketch the Animal</label>
+            <button type="button" id="clear-btn"
+                    class="text-xs text-red-500 font-medium">
+                Clear Canvas
+            </button>
+        </div>
+        <canvas id="sketchpad" width="700" height="400"
+                class="w-full bg-white border-2 border-dashed border-gray-300 rounded-xl h-[200px] cursor-crosshair"></canvas>
+        <p class="text-xs text-gray-500 mt-1">
+            Draw with your finger, stylus, or mouse.
+        </p>
+    </div>
+
+    <div>
+        <label for="image-upload" class="block text-sm font-medium mb-1">
+            Upload Animal Photo
+        </label>
+        <input type="file" id="image-upload" accept="image/*"
+               class="w-full text-sm border border-gray-200 rounded-xl p-2 bg-gray-50">
+        <img id="photo-preview" alt="Selected animal photo preview"
+             class="hidden mt-3 w-full max-h-64 object-contain rounded-xl border border-gray-200">
+        <button type="button" id="remove-photo"
+                class="hidden mt-2 text-sm text-red-600">
+            Remove Photo
+        </button>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium mb-2">
+            Record Animal Sound / Call
+        </label>
+        <button type="button" id="record-audio-btn"
+                class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-3 px-4 rounded-xl border">
+            🎤 Start Recording
+        </button>
+        <p id="audio-status" class="text-xs text-gray-500 mt-2">
+            Microphone permission is required.
+        </p>
+        <audio id="audio-preview" controls
+               class="hidden w-full mt-3"></audio>
+        <button type="button" id="remove-audio"
+                class="hidden mt-2 text-sm text-red-600">
+            Remove Recording
+        </button>
+    </div>
+
+    <div>
+        <button type="button" id="gps-btn"
+                class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-3 px-4 rounded-xl text-sm">
+            📍 Capture My GPS Location
+        </button>
+        <p id="gps-display"
+           class="hidden text-xs text-emerald-700 mt-2 text-center break-words"></p>
+        <p class="text-xs text-gray-500 mt-2">
+            GPS is optional and requires permission.
+        </p>
+    </div>
+
+    <button type="submit" id="submit-btn"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md">
+        Save Sighting Report
+    </button>
+
+    <p id="form-status" role="status" aria-live="polite"
+       class="text-sm text-center"></p>
+</form>
+
+<section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+    <div class="flex justify-between items-center gap-2 mb-3">
+        <h2 class="text-lg font-semibold">Saved Reports</h2>
+        <button id="refresh-btn" type="button"
+                class="text-sm text-emerald-700 font-medium">
+            Refresh
+        </button>
+    </div>
+    <p class="text-xs text-gray-500 mb-3">
+        Reports are stored in this browser on this device.
+    </p>
+    <div id="saved-reports" class="space-y-3">
+        <p class="text-sm text-gray-500">Loading reports...</p>
+    </div>
+</section>
+
+</main>
+
+<script>
+
+"use strict";
+
+const DB_NAME = "WildlifeLedgerDB";
+const DB_VERSION = 1;
+
+let db = null;
+let dbReady = null;
+
+const form = document.getElementById("sighting-form");
+const canvas = document.getElementById("sketchpad");
+const ctx = canvas.getContext("2d");
+
+const networkBadge = document.getElementById("network-badge");
+const syncCount = document.getElementById("sync-count");
+const formStatus = document.getElementById("form-status");
+const savedReports = document.getElementById("saved-reports");
+const submitBtn = document.getElementById("submit-btn");
+
+const imageInput = document.getElementById("image-upload");
+const photoPreview = document.getElementById("photo-preview");
+const removePhotoBtn = document.getElementById("remove-photo");
+
+const recordBtn = document.getElementById("record-audio-btn");
+const audioStatus = document.getElementById("audio-status");
+const audioPreview = document.getElementById("audio-preview");
+const removeAudioBtn = document.getElementById("remove-audio");
+
+const gpsBtn = document.getElementById("gps-btn");
+const gpsDisplay = document.getElementById("gps-display");
+
+let photoBlob = null;
+let audioBlob = null;
+let audioUrl = null;
+let mediaRecorder = null;
+let audioStream = null;
+let audioChunks = [];
+let recording = false;
+let coordinates = { lat: null, lng: null };
+let isDrawing = false;
+let lastPoint = null;
+
+function openDatabase() {
+    return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+            reject(new Error("IndexedDB is not supported."));
+            return;
+        }
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+            const database = event.target.result;
+
+            if (!database.objectStoreNames.contains("sightings")) {
+                database.createObjectStore("sightings", {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+            }
+        };
+
+        request.onsuccess = (event) => {
+            db = event.target.result;
+
+            db.onversionchange = () => {
+                db.close();
+                db = null;
+            };
+
+            resolve(db);
+        };
+
+        request.onerror = () => {
+            reject(request.error || new Error("Unable to open database."));
+        };
+
+        request.onblocked = () => {
+            console.warn("Database upgrade is blocked by another tab.");
+        };
+    });
+}
+
+dbReady = openDatabase();
+
+function updateNetworkStatus() {
+    const online = navigator.onLine;
+
+    networkBadge.textContent = online ? "Online Mode" : "Offline Mode";
+    networkBadge.className =
+        "text-xs px-3 py-1 rounded-full border font-medium " +
+        (online
+            ? "bg-emerald-700 text-white border-emerald-500"
+            : "bg-amber-100 text-amber-900 border-amber-300");
+}
+
+window.addEventListener("online", updateNetworkStatus);
+window.addEventListener("offline", updateNetworkStatus);
+updateNetworkStatus();
+
+/* Drawing canvas */
+
+ctx.strokeStyle = "#1f2937";
+ctx.lineWidth = 6;
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
+
+function canvasPoint(event) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: (event.clientX - rect.left) * canvas.width / rect.width,
+        y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+
+    isDrawing = true;
+    lastPoint = canvasPoint(event);
+    canvas.setPointerCapture(event.pointerId);
+
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+    ctx.lineTo(lastPoint.x + 0.1, lastPoint.y + 0.1);
+    ctx.stroke();
+});
+
+canvas.addEventListener("pointermove", (event) => {
+    if (!isDrawing) return;
+
+    event.preventDefault();
+    const point = canvasPoint(event);
+
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+    ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+
+    lastPoint = point;
+});
+
+function stopDrawing() {
+    isDrawing = false;
+    lastPoint = null;
+}
+
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+canvas.addEventListener("lostpointercapture", stopDrawing);
+
+document.getElementById("clear-btn").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+function canvasToBlob() {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+            if (!blob) {
+                reject(new Error("Unable to save sketch."));
+                return;
+            }
+            resolve(blob);
+        }, "image/png");
+    });
+}
+
+/* Photo upload */
+
+imageInput.addEventListener("change", () => {
+    const file = imageInput.files && imageInput.files[0];
+
+    photoBlob = null;
+    photoPreview.classList.add("hidden");
+    removePhotoBtn.classList.add("hidden");
+    photoPreview.removeAttribute("src");
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        imageInput.value = "";
+        formStatus.textContent = "Please select a valid image.";
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        imageInput.value = "";
+        formStatus.textContent = "Photo must be 10 MB or smaller.";
+        return;
+    }
+
+    photoBlob = file;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        photoPreview.src = reader.result;
+        photoPreview.classList.remove("hidden");
+        removePhotoBtn.classList.remove("hidden");
+    };
+
+    reader.onerror = () => {
+        formStatus.textContent = "Unable to preview this photo.";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+removePhotoBtn.addEventListener("click", () => {
+    imageInput.value = "";
+    photoBlob = null;
+    photoPreview.removeAttribute("src");
+    photoPreview.classList.add("hidden");
+    removePhotoBtn.classList.add("hidden");
+});
+
+/* Audio recording */
+
+function stopAudioTracks() {
+    if (audioStream) {
+        audioStream.getTracks().forEach(track => track.stop());
+        audioStream = null;
+    }
+}
+
+function clearAudioPreview() {
+    if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        audioUrl = null;
+    }
+
+    audioPreview.pause();
+    audioPreview.removeAttribute("src");
+    audioPreview.classList.add("hidden");
+    removeAudioBtn.classList.add("hidden");
+}
+
+recordBtn.addEventListener("click", async () => {
+    if (recording && mediaRecorder) {
+        if (mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+        }
+        return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia ||
+        typeof MediaRecorder === "undefined") {
+        audioStatus.textContent =
+            "Recording is unsupported. Use HTTPS or localhost in a modern browser.";
+        return;
+    }
+
+    recordBtn.disabled = true;
+    audioStatus.textContent = "Requesting microphone permission...";
+
+    try {
+        audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioChunks = [];
+
+        const options = {};
+
+        if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+            options.mimeType = "audio/webm;codecs=opus";
+        } else if (MediaRecorder.isTypeSupported("audio/mp4")) {
+            options.mimeType = "audio/mp4";
+        }
+
+        mediaRecorder = new MediaRecorder(audioStream, options);
+
+        mediaRecorder.ondataavailable = (event) => {
+            if (event.data && event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.onerror = () => {
+            audioStatus.textContent = "An audio recording error occurred.";
+        };
+
+        mediaRecorder.onstop = () => {
+            recording = false;
+
+            audioBlob = audioChunks.length
+                ? new Blob(audioChunks, {
+                    type: mediaRecorder.mimeType ||
+                          "application/octet-stream"
+                })
+                : null;
+
+            stopAudioTracks();
+
+            recordBtn.textContent = "🎤 Record Again";
+            recordBtn.disabled = false;
+
+            if (audioBlob && audioBlob.size > 0) {
+                clearAudioPreview();
+                audioUrl = URL.createObjectURL(audioBlob);
+                audioPreview.src = audioUrl;
+                audioPreview.classList.remove("hidden");
+                removeAudioBtn.classList.remove("hidden");
+                audioStatus.textContent = "Recording captured.";
+            } else {
+                audioStatus.textContent = "No audio captured. Try again.";
+            }
+        };
+
+        mediaRecorder.start();
+        recording = true;
+
+        recordBtn.textContent = "⏹ Stop Recording";
+        recordBtn.disabled = false;
+        audioStatus.textContent =
+            "Recording... Automatically stops after 30 seconds.";
+
+        window.setTimeout(() => {
+            if (recording && mediaRecorder &&
+                mediaRecorder.state === "recording") {
+                mediaRecorder.stop();
+            }
+        }, 30000);
+
+    } catch (error) {
+        stopAudioTracks();
+        recording = false;
+        recordBtn.disabled = false;
+        recordBtn.textContent = "🎤 Start Recording";
+
+        audioStatus.textContent =
+            "Could not record audio. Check microphone permissions.";
+
+        console.error("Audio recording error:", error);
+    }
+});
+
+removeAudioBtn.addEventListener("click", () => {
+    if (recording && mediaRecorder &&
+        mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+    }
+
+    audioBlob = null;
+    audioChunks = [];
+    clearAudioPreview();
+
+    recordBtn.textContent = "🎤 Start Recording";
+    audioStatus.textContent = "Recording removed.";
+});
+
+/* GPS location */
+
+gpsBtn.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+        gpsDisplay.textContent = "Geolocation is not supported.";
+        gpsDisplay.classList.remove("hidden");
+        return;
+    }
+
+    gpsBtn.disabled = true;
+    gpsBtn.textContent = "📍 Acquiring Location...";
+
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            coordinates.lat = position.coords.latitude;
+            coordinates.lng = position.coords.longitude;
+
+            gpsDisplay.textContent =
+                `Latitude: ${coordinates.lat.toFixed(5)}, ` +
+                `Longitude: ${coordinates.lng.toFixed(5)}`;
+
+            gpsDisplay.classList.remove("hidden");
+            gpsBtn.textContent = "📍 Location Captured";
+            gpsBtn.disabled = false;
+        },
+        (error) => {
+            const messages = {
+                1: "Location permission was denied.",
+                2: "Unable to determine location.",
+                3: "Location request timed out."
+            };
+
+            gpsDisplay.textContent =
+                messages[error.code] || "Unable to retrieve location.";
+
+            gpsDisplay.classList.remove("hidden");
+            gpsBtn.textContent = "📍 Try GPS Again";
+            gpsBtn.disabled = false;
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+});
+
+/* IndexedDB helpers */
+
+function getAllSightings() {
+    return new Promise(async (resolve, reject) => {
+        try {
+            const database = await dbReady;
+            const transaction = database.transaction(
+                "sightings", "readonly"
+            );
+            const request = transaction
+                .objectStore("sightings")
+                .getAll();
+
+            request.onsuccess = () => resolve(request.result || []);
+            request.onerror = () => reject(request.error);
+        } catch (error) {
+            reject(error);
+        }
+    });
+}
+
+function saveSighting(sighting) {
+    return new Promise(async (resolve, reject) => {
+        try {
+            const database = await dbReady;
+            const transaction = database.transaction(
+                "sightings", "readwrite"
+            );
+
+            transaction.objectStore("sightings").add(sighting);
+
