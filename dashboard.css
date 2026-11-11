@@ -1,4 +1,6 @@
 
+/* GENERAL RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -276,6 +278,7 @@ footer .copyright {
 /* RESPONSIVE */
 
 @media (max-width: 800px) {
+
     .navbar {
         padding: 20px 5%;
         flex-wrap: wrap;
@@ -307,6 +310,7 @@ footer .copyright {
 }
 
 @media (max-width: 480px) {
+
     .navbar nav {
         gap: 13px;
     }
