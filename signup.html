@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183c2b">
+
+    <title>EcoLedger | Create Account</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-box">
+
+            <a href="index3.html" class="brand">
+                <span class="brand-icon">🌿</span>
+                <span>EcoLedger</span>
+            </a>
+
+            <div class="heading">
+                <p class="eyebrow">JOIN THE CONSERVATION COMMUNITY</p>
+
+                <h1>Create Account</h1>
+
+                <p class="subtitle">
+                    Start documenting wildlife and making
+                    a difference for our planet.
+                </p>
+            </div>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="At least 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter your password again"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    Create Account →
+                </button>
+
+                <p id="signupMessage" class="message" role="status"></p>
+
+            </form>
+
+            <div class="divider">
+                <span></span>
+                <p>TOGETHER FOR WILDLIFE</p>
+                <span></span>
+            </div>
+
+            <p class="signup-text">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </p>
+
+            <p class="footer-text">
+                Every small observation matters.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="signup.js"></script>
+
+</body>
+</html>
