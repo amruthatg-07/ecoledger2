@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b14">
+    <title>EcoLedger | Naturalist Leaderboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Forest Base & Theme Dark Palette */
+            --forest-dark: #071b14;
+            --forest-deep: #0b261b;
+            --forest-card: #123326;
+            --moss-dark: #0a2118;
+            --moss: #789b55;
+            --leaf: #a8c878;
+            --forest-light: #285640;
+
+            /* Earth & Sand Tones */
+            --dirt: #4a3b32;
+            --bark: #735f50;
+            --bark-dark: #2d231d;
+            --clay: #a48b75;
+            --sand: #d2c4b4;
+            --sand-text: #1b1612;
+            --gold: #d9ad63;
+            --cream: #f1edda;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            background-color: var(--forest-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(7, 27, 20, 0.45) 0%, rgba(7, 27, 20, 0.90) 100%),
+                url('reduce-the-blank-space-make-it-a-bit-more-crowded.jpg');
+            background-repeat: repeat;
+            background-size: 550px auto;
+            background-attachment: fixed;
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            min-height: 100vh;
+        }
+
+        button, select { font: inherit; cursor: pointer; }
+        a { text-decoration: none; }
+
+        /* Top Bar Navigation */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(7, 27, 20, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--dirt);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--forest-dark);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--sand);
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--forest-light);
+            color: var(--cream);
+        }
+
+        .nav-links a.current {
+            background: var(--leaf);
+            color: var(--forest-dark) !important;
+            font-weight: 600;
+        }
+
+        .network {
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: var(--forest-deep);
+            border: 1px solid var(--forest-light);
+            color: var(--leaf);
+            white-space: nowrap;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 36px));
+            margin: 36px auto 70px;
+        }
+
+        /* Hero Banner */
+        .intro {
+            padding: 36px;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(7, 27, 20, 0.94), rgba(11, 38, 27, 0.88)),
+                url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=85")
+                center 45% / cover;
+            border: 1px solid var(--forest-light);
+            margin-bottom: 26px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .intro h1 {
+            font: 600 clamp(30px, 4.5vw, 44px) "Playfair Display", serif;
+            margin: 10px 0;
+            color: var(--cream);
+        }
+
+        .intro p {
+            max-width: 560px;
+            color: var(--sand);
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            gap: 6px;
+            background: var(--moss-dark);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--forest-light);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 0;
+            color: var(--sand);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--forest-light);
+            color: var(--cream);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .filter-btn:hover:not(.active) {
+            color: var(--leaf);
+            background: var(--forest-deep);
+        }
+
+        /* Top 3 Podium (Textured Sand Cards) */
+        .podium-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 26px;
+            align-items: end;
+        }
+
+        .podium-card {
+            background-color: var(--sand);
+            background-image: radial-gradient(rgba(115, 95, 80, 0.14) 1px, transparent 0);
+            background-size: 10px 10px;
+            border: 1px solid var(--bark);
+            border-radius: 18px;
+            padding: 22px;
+            color: var(--sand-text);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .podium-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .podium-card.rank-1 {
+            border: 2px solid var(--gold);
+            padding-top: 28px;
+            padding-bottom: 28px;
+            box-shadow: 0 14px 36px rgba(217, 173, 99, 0.18);
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+        }
+
+        .rank-1 .rank-badge {
+            background: var(--forest-dark);
+            color: var(--gold);
+        }
+
+        .rank-2 .rank-badge,
+        .rank-3 .rank-badge {
+            background: var(--bark-dark);
+            color: var(--sand);
+        }
+
+        .podium-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--forest-card);
+            color: var(--leaf);
+            display: grid;
+            place-items: center;
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            font-size: 18px;
+            border: 1px solid var(--forest-light);
+            flex-shrink: 0;
+        }
+
+        .rank-1 .avatar {
+            width: 56px;
+            height: 56px;
+            background: var(--forest-dark);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 21px;
+        }
+
+        .podium-name {
+            font: 700 19px "Playfair Display", serif;
+            color: var(--sand-text);
+            margin: 0;
+        }
+
+        .podium-region {
+            font-size: 12px;
+            color: var(--dirt);
+            margin-top: 2px;
+        }
+
+        .podium-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--moss-dark);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--forest-light);
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--leaf);
+        }
+
+        .rank-1 .stat-val {
+            color: var(--gold);
+        }
+
+        .stat-lbl {
+            font-size: 10px;
+            color: var(--sand);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-top: 2px;
+        }
+
+        /* Main Two-Column Content Area */
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(270px, .55fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .card {
+            background: rgba(18, 51, 38, 0.90);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--forest-light);
+            border-radius: 19px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card h2 {
+            font: 600 23px "Playfair Display", serif;
+            margin: 0;
+            color: var(--cream);
+        }
+
+        .habitat-select {
+            background: var(--moss-dark);
+            color: var(--cream);
+            border: 1px solid var(--forest-light);
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .habitat-select:focus {
+            border-color: var(--leaf);
+        }
+
+        /* Leaderboard Rows */
+        .rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rank-row {
+            display: grid;
+            grid-template-columns: 42px 1fr auto auto;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 16px;
+            background: var(--forest-deep);
+            border: 1px solid var(--forest-light);
+            border-radius: 13px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .rank-row:hover {
+            background: var(--forest-card);
+            border-color: var(--moss);
+            transform: translateX(3px);
+        }
+
+        .rank-row.current-user {
+            background: var(--bark-dark);
+            border: 1px solid var(--gold);
+        }
+
+        .row-pos {
+            font: 700 16px "Playfair Display", serif;
+            color: var(--clay);
+            text-align: center;
+        }
+
+        .current-user .row-pos {
+            color: var(--gold);
+        }
+
+        .row-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .row-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--moss-dark);
+            border: 1px solid var(--forest-light);
+            color: var(--sand);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .row-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .you-pill {
+            background: var(--gold);
+            color: var(--forest-dark);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+
+        .row-meta {
+            font-size: 11px;
+            color: var(--clay);
+            margin-top: 2px;
+        }
+
+        .row-badges {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-badge {
+            background: var(--moss-dark);
+            border: 1px solid var(--forest-light);
+            color: var(--sand);
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .row-score {
+            text-align: right;
+        }
+
+        .score-num {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--leaf);
+        }
+
+        .current-user .score-num {
+            color: var(--gold);
+        }
+
+        .score-sub {
+            font-size: 10px;
+            color: var(--clay);
+        }
+
+        /* Sidebar Cards */
+        .side-card {
+            background: rgba(45, 35, 29, 0.90);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--bark);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .side-card h3 {
+            font: 600 20px "Playfair Display", serif;
+            margin: 8px 0 12px;
+            color: var(--gold);
+        }
+
+        .points-rule {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(164, 139, 117, 0.18);
+            font-size: 12px;
+            color: var(--sand);
+        }
+
+        .points-rule:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .pts-tag {
+            background: var(--forest-deep);
+            color: var(--leaf);
+            border: 1px solid var(--forest-light);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .field-badge {
+            background: var(--forest-deep);
+            border: 1px solid var(--forest-light);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            transition: border-color 0.2s ease;
+        }
+
+        .field-badge:hover:not(.locked) {
+            border-color: var(--moss);
+        }
+
+        .field-badge.locked {
+            background: var(--moss-dark);
+            opacity: 0.5;
+            border-style: dashed;
+        }
+
+        .badge-icon {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .badge-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .badge-desc {
+            font-size: 10px;
+            color: var(--clay);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--clay);
+            font-size: 11px;
+        }
+
+        @media (max-width: 860px) {
+            .podium-grid { grid-template-columns: 1fr; }
+            .podium-card.rank-1 { order: -1; }
+            .main-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .topbar-inner { flex-direction: column; align-items: flex-start; padding: 13px 18px; }
+            .rank-row { grid-template-columns: 32px 1fr auto; }
+            .row-badges { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">✳</span>
+            <span>EcoLedger</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html">New sighting</a>
+            <a href="leaderboard.html" class="current">Leaderboard</a>
+            <a href="signup.html">Sign up</a>
+            <a href="login.html">Sign out</a>
+            <span class="network" id="network-badge">● Online</span>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <div>
+            <div class="eyebrow">Community Field Rankings</div>
+            <h1>Naturalist Leaderboard</h1>
+            <p>
+                Recognizing careful observers documenting biodiversity across India. 
+                Points reward verified species records, field sketches, and acoustic calls.
+            </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Leaderboard timeframe">
+            <button class="filter-btn active" data-period="month">This Month</button>
+            <button class="filter-btn" data-period="season">Monsoon BioBlitz</button>
+            <button class="filter-btn" data-period="all">All-Time</button>
+        </div>
+    </section>
+
+    <section class="podium-grid" id="podium-container"></section>
+
+    <div class="main-grid">
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Field Journal Standings</h2>
+                <select id="habitat-filter" class="habitat-select" aria-label="Filter by habitat">
+                    <option value="all">All Habitats</option>
+                    <option value="Forest">Forest</option>
+                    <option value="Wetland">Wetland</option>
+                    <option value="Grassland">Grassland</option>
+                    <option value="Mountain">Mountain</option>
+                </select>
+            </div>
+
+            <div class="rank-list" id="leaderboard-list"></div>
+        </section>
+
+        <aside>
+            <div class="side-card">
+                <div class="eyebrow">Field Scoring</div>
+                <h3>How points are earned</h3>
+                <div class="points-rule">
+                    <span>Verified wildlife sighting</span>
+                    <span class="pts-tag">+50 pts</span>
+                </div>
+                <div class="points-rule">
+                    <span>Photograph evidence attached</span>
+                    <span class="pts-tag">+30 pts</span>
+                </div>
+                <div class="points-rule">
+                    <span>Animal call / audio recording</span>
+                    <span class="pts-tag">+40 pts</span>
+                </div>
+                <div class="points-rule">
+                    <span>Hand-drawn field sketch</span>
+                    <span class="pts-tag">+25 pts</span>
+                </div>
+                <div class="points-rule">
+                    <span>New unique species logged</span>
+                    <span class="pts-tag">+75 pts</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="eyebrow">Your Milestones</div>
+                <h2 style="font-size: 20px; margin-top: 8px;">Field Badges</h2>
+                <div class="badge-grid">
+                    <div class="field-badge">
+                        <div class="badge-icon">🦉</div>
+                        <div class="badge-title">Night Listener</div>
+                        <div class="badge-desc">5+ audio calls recorded</div>
+                    </div>
+                    <div class="field-badge">
+                        <div class="badge-icon">✒️</div>
+                        <div class="badge-title">Field Sketcher</div>
+                        <div class="badge-desc">10+ species sketched</div>
+                    </div>
+                    <div class="field-badge locked">
+                        <div class="badge-icon">🐾</div>
+                        <div class="badge-title">Track Master</div>
+                        <div class="badge-desc">Log 25 mammal sightings</div>
+                    </div>
+                    <div class="field-badge locked">
+                        <div class="badge-icon">🌿</div>
+                        <div class="badge-title">Canopy Guardian</div>
+                        <div class="badge-desc">50 verified forest logs</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    Eco
