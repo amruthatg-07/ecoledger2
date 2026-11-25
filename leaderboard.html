@@ -383,123 +383,49 @@
             border-color: var(--leaf);
         }
 
-        /* Leaderboard Rows */
-        .rank-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .rank-row {
-            display: grid;
-            grid-template-columns: 42px 1fr auto auto;
-            align-items: center;
-            gap: 14px;
-            padding: 13px 16px;
-            background: var(--forest-deep);
-            border: 1px solid var(--forest-light);
-            border-radius: 13px;
-            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-        }
-
-        .rank-row:hover {
-            background: var(--forest-card);
-            border-color: var(--moss);
-            transform: translateX(3px);
-        }
-
-        .rank-row.current-user {
-            background: var(--bark-dark);
-            border: 1px solid var(--gold);
-        }
-
-        .row-pos {
-            font: 700 16px "Playfair Display", serif;
-            color: var(--clay);
+        /* Empty Standings State */
+        .empty-standings {
+            padding: 48px 20px;
             text-align: center;
+            background: var(--moss-dark);
+            border: 1px dashed var(--forest-light);
+            border-radius: 14px;
+            color: var(--sand);
         }
 
-        .current-user .row-pos {
+        .empty-standings-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
             color: var(--gold);
         }
 
-        .row-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .row-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--moss-dark);
-            border: 1px solid var(--forest-light);
-            color: var(--sand);
-            display: grid;
-            place-items: center;
-            font-weight: 700;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-
-        .row-name {
-            font-weight: 600;
-            font-size: 14px;
+        .empty-standings h3 {
+            font: 600 18px "Playfair Display", serif;
             color: var(--cream);
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            margin: 0 0 6px;
         }
 
-        .you-pill {
-            background: var(--gold);
+        .empty-standings p {
+            font-size: 12px;
+            color: var(--clay);
+            max-width: 380px;
+            margin: 0 auto 16px;
+            line-height: 1.6;
+        }
+
+        .cta-link {
+            display: inline-block;
+            background: var(--leaf);
             color: var(--forest-dark);
-            font-size: 10px;
             font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 20px;
+            font-size: 12px;
+            padding: 10px 16px;
+            border-radius: 9px;
+            transition: background-color 0.2s ease;
         }
 
-        .row-meta {
-            font-size: 11px;
-            color: var(--clay);
-            margin-top: 2px;
-        }
-
-        .row-badges {
-            display: flex;
-            gap: 6px;
-        }
-
-        .mini-badge {
-            background: var(--moss-dark);
-            border: 1px solid var(--forest-light);
-            color: var(--sand);
-            font-size: 11px;
-            padding: 4px 9px;
-            border-radius: 8px;
-            white-space: nowrap;
-        }
-
-        .row-score {
-            text-align: right;
-        }
-
-        .score-num {
-            font-weight: 700;
-            font-size: 15px;
-            color: var(--leaf);
-        }
-
-        .current-user .score-num {
-            color: var(--gold);
-        }
-
-        .score-sub {
-            font-size: 10px;
-            color: var(--clay);
+        .cta-link:hover {
+            background: var(--cream);
         }
 
         /* Sidebar Cards */
@@ -543,6 +469,7 @@
             font-size: 11px;
         }
 
+        /* Field Badges — All 5 Badges with Uniform Brightness & Color Combination */
         .badge-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -556,17 +483,16 @@
             border-radius: 12px;
             padding: 12px;
             text-align: center;
-            transition: border-color 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        .field-badge:hover:not(.locked) {
+        .field-badge.full-span {
+            grid-column: 1 / -1;
+        }
+
+        .field-badge:hover {
+            background: var(--forest-card);
             border-color: var(--moss);
-        }
-
-        .field-badge.locked {
-            background: var(--moss-dark);
-            opacity: 0.5;
-            border-style: dashed;
         }
 
         .badge-icon {
@@ -582,7 +508,7 @@
 
         .badge-desc {
             font-size: 10px;
-            color: var(--clay);
+            color: var(--sand);
             margin-top: 3px;
             line-height: 1.4;
         }
@@ -602,8 +528,6 @@
 
         @media (max-width: 600px) {
             .topbar-inner { flex-direction: column; align-items: flex-start; padding: 13px 18px; }
-            .rank-row { grid-template-columns: 32px 1fr auto; }
-            .row-badges { display: none; }
         }
     </style>
 </head>
@@ -618,7 +542,7 @@
 
         <nav class="nav-links">
             <a href="dashboard.html">Dashboard</a>
-            <a href="index.html">New sighting</a>
+            <a href="index3.html">New sighting</a>
             <a href="leaderboard.html" class="current">Leaderboard</a>
             <a href="signup.html">Sign up</a>
             <a href="login.html">Sign out</a>
@@ -639,14 +563,90 @@
             </p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Leaderboard timeframe">
-            <button class="filter-btn active" data-period="month">This Month</button>
-            <button class="filter-btn" data-period="season">Monsoon BioBlitz</button>
-            <button class="filter-btn" data-period="all">All-Time</button>
+        <div class="filter-bar" id="period-filters" role="tablist" aria-label="Leaderboard timeframe">
+            <button type="button" class="filter-btn active" data-period="month">This Month</button>
+            <button type="button" class="filter-btn" data-period="season">Monsoon BioBlitz</button>
+            <button type="button" class="filter-btn" data-period="all">All-Time</button>
         </div>
     </section>
 
-    <section class="podium-grid" id="podium-container"></section>
+    <!-- Blank Top 3 Podium Slots -->
+    <section class="podium-grid" id="podium-container">
+        <article class="podium-card rank-2">
+            <div class="rank-badge">#2 Field Observer</div>
+            <div class="podium-user">
+                <div class="avatar">—</div>
+                <div>
+                    <h3 class="podium-name">Unclaimed</h3>
+                    <div class="podium-region">Awaiting field logs</div>
+                </div>
+            </div>
+            <div class="podium-stats">
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Points</div>
+                </div>
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Sightings</div>
+                </div>
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Species</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="podium-card rank-1">
+            <div class="rank-badge">👑 #1 Lead Naturalist</div>
+            <div class="podium-user">
+                <div class="avatar">—</div>
+                <div>
+                    <h3 class="podium-name">Unclaimed</h3>
+                    <div class="podium-region">Awaiting field logs</div>
+                </div>
+            </div>
+            <div class="podium-stats">
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Points</div>
+                </div>
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Sightings</div>
+                </div>
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Species</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="podium-card rank-3">
+            <div class="rank-badge">#3 Field Observer</div>
+            <div class="podium-user">
+                <div class="avatar">—</div>
+                <div>
+                    <h3 class="podium-name">Unclaimed</h3>
+                    <div class="podium-region">Awaiting field logs</div>
+                </div>
+            </div>
+            <div class="podium-stats">
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Points</div>
+                </div>
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Sightings</div>
+                </div>
+                <div>
+                    <div class="stat-val">0</div>
+                    <div class="stat-lbl">Species</div>
+                </div>
+            </div>
+        </article>
+    </section>
 
     <div class="main-grid">
 
@@ -662,7 +662,16 @@
                 </select>
             </div>
 
-            <div class="rank-list" id="leaderboard-list"></div>
+            <div id="leaderboard-list">
+                <div class="empty-standings">
+                    <div class="empty-standings-icon">✳</div>
+                    <h3>No standings recorded yet</h3>
+                    <p id="empty-subtitle">
+                        Rankings for This Month will appear here once field observations are logged and verified.
+                    </p>
+                    <a href="index3.html" class="cta-link">Log a new sighting →</a>
+                </div>
+            </div>
         </section>
 
         <aside>
@@ -692,8 +701,8 @@
             </div>
 
             <div class="card">
-                <div class="eyebrow">Your Milestones</div>
-                <h2 style="font-size: 20px; margin-top: 8px;">Field Badges</h2>
+                <div class="eyebrow">Field Milestones</div>
+                <h2 style="font-size: 20px; margin-top: 8px;">Available Badges (5)</h2>
                 <div class="badge-grid">
                     <div class="field-badge">
                         <div class="badge-icon">🦉</div>
@@ -705,15 +714,20 @@
                         <div class="badge-title">Field Sketcher</div>
                         <div class="badge-desc">10+ species sketched</div>
                     </div>
-                    <div class="field-badge locked">
+                    <div class="field-badge">
                         <div class="badge-icon">🐾</div>
                         <div class="badge-title">Track Master</div>
                         <div class="badge-desc">Log 25 mammal sightings</div>
                     </div>
-                    <div class="field-badge locked">
+                    <div class="field-badge">
                         <div class="badge-icon">🌿</div>
                         <div class="badge-title">Canopy Guardian</div>
                         <div class="badge-desc">50 verified forest logs</div>
+                    </div>
+                    <div class="field-badge full-span">
+                        <div class="badge-icon">🔭</div>
+                        <div class="badge-title">First Discoverer</div>
+                        <div class="badge-desc">Log 5+ new unique species</div>
                     </div>
                 </div>
             </div>
@@ -724,4 +738,54 @@
 </main>
 
 <footer>
-    Eco
+    EcoLedger · Observe with care. Record with purpose. Protect together.
+</footer>
+
+<script>
+"use strict";
+
+const periodLabels = {
+    month: "This Month",
+    season: "Monsoon BioBlitz",
+    all: "All-Time"
+};
+
+let currentPeriod = "month";
+let currentHabitat = "all";
+
+function updateEmptyState() {
+    const subtitle = document.getElementById("empty-subtitle");
+    const habitatText = currentHabitat === "all" ? "" : ` in ${currentHabitat} habitats`;
+    subtitle.textContent = `Rankings for ${periodLabels[currentPeriod]}${habitatText} will appear here once field observations are logged and verified.`;
+}
+
+document.getElementById("period-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+
+    document.querySelectorAll("#period-filters .filter-btn").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+    currentPeriod = btn.dataset.period;
+    updateEmptyState();
+});
+
+document.getElementById("habitat-filter").addEventListener("change", (e) => {
+    currentHabitat = e.target.value;
+    updateEmptyState();
+});
+
+function updateNetwork() {
+    const badge = document.getElementById("network-badge");
+    badge.textContent = navigator.onLine ? "● Online" : "● Offline";
+    badge.style.borderColor = navigator.onLine ? "var(--forest-light)" : "var(--gold)";
+    badge.style.color = navigator.onLine ? "var(--leaf)" : "var(--gold)";
+}
+window.addEventListener("online", updateNetwork);
+window.addEventListener("offline", updateNetwork);
+updateNetwork();
+</script>
+</body>
+</html>
