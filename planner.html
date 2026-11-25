@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b14">
+    <title>EcoLedger | Field Expedition Planner</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Forest Base & Theme Dark Palette */
+            --forest-dark: #071b14;
+            --forest-deep: #0b261b;
+            --forest-card: #123326;
+            --moss-dark: #0a2118;
+            --moss: #789b55;
+            --leaf: #a8c878;
+            --forest-light: #285640;
+
+            /* Earth & Sand Tones */
+            --dirt: #4a3b32;
+            --bark: #735f50;
+            --bark-dark: #2d231d;
+            --clay: #a48b75;
+            --sand: #d2c4b4;
+            --sand-text: #1b1612;
+            --gold: #d9ad63;
+            --cream: #f1edda;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            background-color: var(--forest-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(7, 27, 20, 0.45) 0%, rgba(7, 27, 20, 0.90) 100%),
+                url('reduce-the-blank-space-make-it-a-bit-more-crowded.jpg');
+            background-repeat: repeat;
+            background-size: 550px auto;
+            background-attachment: fixed;
+            color: var(--cream);
+            font-family: "DM Sans", sans-serif;
+            min-height: 100vh;
+        }
+
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        a { text-decoration: none; }
+
+        /* Top Bar Navigation */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(7, 27, 20, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--dirt);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--forest-dark);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--sand);
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--forest-light);
+            color: var(--cream);
+        }
+
+        .nav-links a.current {
+            background: var(--leaf);
+            color: var(--forest-dark) !important;
+            font-weight: 600;
+        }
+
+        .network {
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: var(--forest-deep);
+            border: 1px solid var(--forest-light);
+            color: var(--leaf);
+            white-space: nowrap;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 36px));
+            margin: 36px auto 70px;
+        }
+
+        /* Hero Banner */
+        .intro {
+            padding: 36px;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(7, 27, 20, 0.94), rgba(11, 38, 27, 0.88)),
+                url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=85")
+                center 45% / cover;
+            border: 1px solid var(--forest-light);
+            margin-bottom: 26px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .intro h1 {
+            font: 600 clamp(30px, 4.5vw, 44px) "Playfair Display", serif;
+            margin: 10px 0;
+            color: var(--cream);
+        }
+
+        .intro p {
+            max-width: 580px;
+            color: var(--sand);
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .summary-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .summary-pill {
+            background: var(--moss-dark);
+            border: 1px solid var(--forest-light);
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 92px;
+        }
+
+        .summary-pill .val {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--leaf);
+        }
+
+        .summary-pill .lbl {
+            font-size: 10px;
+            color: var(--sand);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 2px;
+        }
+
+        /* Main Layout Grid */
+        .planner-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.65fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .card {
+            background: rgba(18, 51, 38, 0.90);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--forest-light);
+            border-radius: 19px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 22px;
+        }
+
+        /* Textured Sand Card for Adding New Plan */
+        .sand-card {
+            background-color: var(--sand);
+            background-image: radial-gradient(rgba(115, 95, 80, 0.14) 1px, transparent 0);
+            background-size: 10px 10px;
+            border: 1px solid var(--bark);
+            border-radius: 19px;
+            padding: 24px;
+            color: var(--sand-text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            margin-bottom: 22px;
+        }
+
+        .sand-card h2 {
+            font: 600 22px "Playfair Display", serif;
+            margin: 0 0 6px;
+            color: var(--sand-text);
+        }
+
+        .sand-card .sub {
+            font-size: 12px;
+            color: var(--dirt);
+            margin-bottom: 16px;
+        }
+
+        /* Form Controls inside Sand Card (Dark Moss Inputs) */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sand-text);
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 11px 13px;
+            background-color: var(--moss-dark);
+            color: var(--cream);
+            border: 1px solid var(--forest-light);
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #829887;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--leaf);
+            box-shadow: 0 0 0 3px rgba(168, 200, 120, 0.2);
+        }
+
+        .primary-btn {
+            background: var(--forest-dark);
+            color: var(--leaf);
+            border: 1px solid var(--forest-light);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            width: 100%;
+            margin-top: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .primary-btn:hover {
+            background: var(--forest-deep);
+            color: var(--cream);
+            transform: translateY(-1px);
+        }
+
+        /* Sorting & Filtering Toolbar */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--forest-light);
+        }
+
+        .toolbar-title h2 {
+            font: 600 23px "Playfair Display", serif;
+            margin: 0;
+            color: var(--cream);
+        }
+
+        .controls-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box,
+        .sort-select {
+            background: var(--moss-dark);
+            color: var(--cream);
+            border: 1px solid var(--forest-light);
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .search-box::placeholder {
+            color: var(--clay);
+        }
+
+        .search-box:focus,
+        .sort-select:focus {
+            border-color: var(--leaf);
+        }
+
+        .status-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--moss-dark);
+            border: 1px solid var(--forest-light);
+            color: var(--sand);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--leaf);
+            color: var(--forest-dark);
+            border-color: var(--leaf);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: var(--forest-light);
+            color: var(--cream);
+        }
+
+        /* Expedition Plan Cards */
+        .plan-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .plan-item {
+            background: var(--forest-deep);
+            border: 1px solid var(--forest-light);
+            border-radius: 14px;
+            padding: 16px 18px;
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .plan-item:hover {
+            border-color: var(--moss);
+            transform: translateY(-2px);
+        }
+
+        .plan-item.completed {
+            opacity: 0.72;
+            border-style: dashed;
+        }
+
+        .plan-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .plan-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .plan-title {
+            font: 600 18px "Playfair Display", serif;
+            color: var(--cream);
+            margin: 0;
+        }
+
+        .plan-item.completed .plan-title {
+            text-decoration: line-through;
+            color: var(--clay);
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .priority-high {
+            background: rgba(217, 173, 99, 0.18);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+        }
+
+        .priority-medium {
+            background: rgba(168, 200, 120, 0.15);
+            color: var(--leaf);
+            border: 1px solid var(--moss);
+        }
+
+        .priority-low {
+            background: var(--moss-dark);
+            color: var(--sand);
+            border: 1px solid var(--forest-light);
+        }
+
+        .habitat-pill {
+            background: var(--bark-dark);
+            border: 1px solid var(--bark);
+            color: var(--sand);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .plan-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--clay);
+        }
+
+        .plan-meta span strong {
+            color: var(--sand);
+        }
+
+        .plan-notes {
+            margin: 10px 0 0;
+            font-size: 12.5px;
+            color: var(--sand);
+            line-height: 1.6;
+            background: var(--moss-dark);
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(40, 86, 64, 0.6);
+        }
+
+        .plan-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .action-btn {
+            background: var(--moss-dark);
+            border: 1px solid var(--forest-light);
+            color: var(--sand);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--forest-light);
+            color: var(--cream);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--bark-dark);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Sidebar Checklist & Season Guide */
+        .side-card {
+            background: rgba(45, 35, 29, 0.90);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--bark);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .side-card h3 {
+            font: 600 20px "Playfair Display", serif;
+            margin: 8px 0 12px;
+            color: var(--gold);
+        }
+
+        .gear-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gear-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 11px;
+            background: var(--moss-dark);
+            border: 1px solid var(--forest-light);
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--cream);
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .gear-item:hover {
+            border-color: var(--moss);
+        }
+
+        .gear-item input[type="checkbox"] {
+            accent-color: var(--leaf);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .gear-item.checked span {
+            text-decoration: line-through;
+            color: var(--clay);
+        }
+
+        .window-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(164, 139, 117, 0.18);
+            font-size: 12px;
+            color: var(--sand);
+        }
+
+        .window-row:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .time-tag {
+            background: var(--forest-deep);
+            color: var(--leaf);
+            border: 1px solid var(--forest-light);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .empty-box {
+            padding: 36px 16px;
+            text-align: center;
+            background: var(--moss-dark);
+            border: 1px dashed var(--forest-light);
+            border-radius: 13px;
+            color: var(--clay);
+            font-size: 13px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 30;
+            padding: 12px 16px;
+            border-radius: 11px;
+            background: var(--bark-dark);
+            color: var(--cream);
+            border: 1px solid var(--gold);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            font-size: 12px;
+        }
+
+        .hidden { display: none !important; }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--clay);
+            font-size: 11px;
+        }
+
+        @media (max-width: 880px) {
+            .planner-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .topbar-inner { flex-direction: column; align-items: flex-start; padding: 13px 18px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-mark">✳</span>
+            <span>EcoLedger</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html">New sighting</a>
+            <a href="planner.html" class="current">Planner</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="login.html">Sign out</a>
+            <span class="network" id="network-badge">● Online</span>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Header & Quick Metrics -->
+    <section class="intro">
+        <div>
+            <div class="eyebrow">Field Survey & Route Preparation</div>
+            <h1>Field Expedition Planner</h1>
+            <p>
+                Organize upcoming transect walks, sort target species surveys by date, priority, 
+                or habitat, and prepare your offline field kit before heading out.
+            </p>
+        </div>
+
+        <div class="summary-pills">
+            <div class="summary-pill">
+                <div class="val" id="stat-upcoming">0</div>
+                <div class="lbl">Planned</div>
+            </div>
+            <div class="summary-pill">
+                <div class="val" id="stat-high">0</div>
+                <div class="lbl">High Priority</div>
+            </div>
+            <div class="summary-pill">
+                <div class="val" id="stat-done">0</div>
+                <div class="lbl">Completed</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="planner-grid">
+
+        <!-- Left Column: Sorted & Filterable Expeditions -->
+        <div>
+            <section class="card">
+                <div class="toolbar">
+                    <div class="toolbar-title">
+                        <h2>Scheduled Field Surveys</h2>
+                    </div>
+
+                    <div class="controls-group">
+                        <input
+                            type="text"
+                            id="search-input"
+                            class="search-box"
+                            placeholder="Search site or species..."
+                            aria-label="Search expeditions"
+                        >
+
+                        <select id="habitat-filter" class="sort-select" aria-label="Filter by habitat">
+                            <option value="all">All Habitats</option>
+                            <option value="Forest">Forest</option>
+                            <option value="Wetland">Wetland</option>
+                            <option value="Grassland">Grassland</option>
+                            <option value="Mountain">Mountain</option>
+                            <option value="Coastal">Coastal</option>
+                        </select>
+
+                        <select id="sort-select" class="sort-select" aria-label="Sort expeditions">
+                            <option value="date-asc">Sort: Earliest Date</option>
+                            <option value="date-desc">Sort: Latest Date</option>
+                            <option value="priority">Sort: Highest Priority</option>
+                            <option value="habitat">Sort: Habitat (A–Z)</option>
+                            <option value="title">Sort: Location (A–Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Status Filter Pills -->
+                <div class="status-tabs" id="status-tabs">
+                    <button type="button" class="tab-btn active" data-status="all">All Plans</button>
+                    <button type="button" class="tab-btn" data-status="planned">Upcoming</button>
+                    <button type="button" class="tab-btn" data-status="completed">Completed</button>
+                </div>
+
+                <div class="plan-list" id="plan-list">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Add New Survey (Sand Card) & Field Gear Checklist -->
+        <aside>
+            <section class="sand-card">
+                <h2>Schedule New Survey</h2>
+                <p class="sub">Saved locally in your browser for offline field access.</p>
+
+                <form id="planner-form">
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="plan-title">Site / Trail Name *</label>
+                            <input type="text" id="plan-title" required placeholder="e.g., Bannerghatta Scrub Trail">
+                        </div>
+
+                        <div class="field">
+                            <label for="plan-date">Survey Date *</label>
+                            <input type="date" id="plan-date" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="plan-window">Time Window</label>
+                            <select id="plan-window">
+                                <option value="Dawn (05:30 – 08:30)">Dawn (05:30 – 08:30)</option>
+                                <option value="Morning (08:30 – 11:30)">Morning (08:30 – 11:30)</option>
+                                <option value="Dusk (16:30 – 19:00)">Dusk (16:30 – 19:00)</option>
+                                <option value="Night Acoustic (20:00 – 23:00)">Night Acoustic</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="plan-habitat">Habitat</label>
+                            <select id="plan-habitat">
+                                <option value="Forest">Forest</option>
+                                <option value="Wetland">Wetland</option>
+                                <option value="Grassland">Grassland</option>
+                                <option value="Mountain">Mountain</option>
+                                <option value="Coastal">Coastal</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="plan-priority">Priority Level</label>
+                            <select id="plan-priority">
+                                <option value="high">High Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="low">Routine Check</option>
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <label for="plan-target">Target Species / Focus</label>
+                            <input type="text" id="plan-target" placeholder="e.g., Indian Grey Hornbill, Leopard pugmarks">
+                        </div>
+
+                        <div class="field full">
+                            <label for="plan-notes">Logistics & Safety Notes</label>
+                            <textarea id="plan-notes" rows="2" placeholder="Permits, terrain conditions, weather alerts..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">+ Add to Field Schedule</button>
+                </form>
+            </section>
+
+            <!-- Interactive Field Kit Checklist -->
+            <div class="side-card">
+                <div class="eyebrow">Pre-Departure</div>
+                <h3>Field Kit Checklist</h3>
+                <div class="gear-list" id="gear-list">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Optimal Survey Windows -->
+            <div class="card" style="margin-bottom: 0;">
+                <div class="eyebrow">Activity Peaks</div>
+                <h2 style="font-size: 19px; margin: 6px 0 12px;">Survey Windows</h2>
+                <div class="window-row">
+                    <span>Forest Birds & Primates</span>
+                    <span class="time-tag">05:45 – 08:30</span>
+                </div>
+                <div class="window-row">
+                    <span>Wetland Waders & Raptors</span>
+                    <span class="time-tag">06:30 – 09:30</span>
+                </div>
+                <div class="window-row">
+                    <span>Large Mammals & Crepuscular</span>
+                    <span class="time-tag">16:30 – 18:45</span>
+                </div>
+                <div class="window-row">
+                    <span>Amphibians & Nightjars</span>
+                    <span class="time-tag">19:30 – 22:00</span>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    EcoLedger · Observe with care. Record with purpose. Protect together.
+</footer>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "ecoledger_field_plans_v1";
+const GEAR_KEY = "ecoledger_field_gear_v1";
+
+const defaultPlans = [
+    {
+        id: 101,
+        title: "Ranganathittu Riverbank Transect",
+        date: "2026-11-28",
+        window: "Dawn (05:30 – 08:30)",
+        habitat: "Wetland",
+        priority: "high",
+        target: "Painted Stork, River Tern, Marsh Crocodile",
+        notes: "Carry telephoto lens and directional mic. Check water level advisories at east gate.",
+        status: "planned"
+    },
+    {
+        id: 102,
+        title: "Turahalli Dry Deciduous Ridge",
+        date: "2026-12-02",
+        window: "Morning (08:30 – 11:30)",
+        habitat: "Forest",
+        priority: "medium",
+        target: "Spotted Deer, Indian Peafowl, Raptors",
+        notes: "Stay on marked forest firelines; log scat and pugmark GPS waypoints.",
+        status: "planned"
+    },
+    {
+        id: 103,
+        title: "Hessarghatta Lakebed Grasslands",
+        date: "2026-12-06",
+        window: "Dusk (16:30 – 19:00)",
+        habitat: "Grassland",
+        priority: "high",
+        target: "Pallid Harrier, Indian Hare, Larks",
+        notes: "Low wind forecast. Ideal for acoustic recording before sunset.",
+        status: "planned"
+    },
+    {
+        id: 104,
+        title: "Nandi Hills Cloud Forest Loop",
+        date: "2026-11-18",
+        window: "Dawn (05:30 – 08:30)",
+        habitat: "Mountain",
+        priority: "low",
+        target: "Nilgiri Wood Pigeon, Malabar Whistling Thrush",
+        notes: "Completed 3.2 km canopy transect; 14 species logged offline.",
+        status: "completed"
+    }
+];
+
+const defaultGear = [
+    { id: "g1", label: "Offline maps & GPS battery charged (100%)", checked: true },
+    { id: "g2", label: "Binoculars (8x42) & lens cloth", checked: true },
+    { id: "g3", label: "Neutral earth-toned field clothing", checked: false },
+    { id: "g4", label: "First-aid kit, whistle & emergency contact card", checked: false },
+    { id: "g5", label: "Reusable water bottle (2L) & waterproof pouch", checked: false }
+];
+
+let plans = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultPlans;
+let gear = JSON.parse(localStorage.getItem(GEAR_KEY)) || defaultGear;
+
+let currentStatus = "all";
+let currentHabitat = "all";
+let currentSort = "date-asc";
+let searchQuery = "";
+
+const priorityRank = { high: 1, medium: 2, low: 3 };
+
+function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+    localStorage.setItem(GEAR_KEY, JSON.stringify(gear));
+}
+
+function notify(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+}
+
+function updateStats() {
+    const plannedCount = plans.filter(p => p.status === "planned").length;
+    const highCount = plans.filter(p => p.status === "planned" && p.priority === "high").length;
+    const doneCount = plans.filter(p => p.status === "completed").length;
+
+    document.getElementById("stat-upcoming").textContent = plannedCount;
+    document.getElementById("stat-high").textContent = highCount;
+    document.getElementById("stat-done").textContent = doneCount;
+}
+
+function renderPlans() {
+    updateStats();
+
+    // 1. Filter
+    let filtered = plans.filter(plan => {
+        const matchesStatus = currentStatus === "all" || plan.status === currentStatus;
+        const matchesHabitat = currentHabitat === "all" || plan.habitat === currentHabitat;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch = !q ||
+            plan.title.toLowerCase().includes(q) ||
+            plan.target.toLowerCase().includes(q) ||
+            plan.notes.toLowerCase().includes(q);
+        return matchesStatus && matchesHabitat && matchesSearch;
+    });
+
+    // 2. Sort
+    filtered.sort((a, b) => {
+        if (currentSort === "date-asc") return a.date.localeCompare(b.date);
+        if (currentSort === "date-desc") return b.date.localeCompare(a.date);
+        if (currentSort === "priority") {
+            return (priorityRank[a.priority] - priorityRank[b.priority]) || a.date.localeCompare(b.date);
+        }
+        if (currentSort === "habitat") return a.habitat.localeCompare(b.habitat);
+        if (currentSort === "title") return a.title.localeCompare(b.title);
+        return 0;
+    });
+
+    const container = document.getElementById("plan-list");
+    if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-box">No field surveys match your current filter or search criteria.</div>`;
+        return;
+    }
+
+    container.innerHTML = filtered.map(plan => {
+        const formattedDate = new Date(plan.date + "T00:00:00").toLocaleDateString("en-IN", {
+            day: "numeric", month: "short", year: "numeric"
+        });
+        const priorityLabel = plan.priority === "high" ? "High Priority" : plan.priority === "medium" ? "Medium" : "Routine";
+
+        return `
+            <article class="plan-item ${plan.status === "completed" ? "completed" : ""}">
+                <div class="plan-top">
+                    <div class="plan-title-row">
+                        <h3 class="plan-title">${plan.title}</h3>
+                        <span class="badge priority-${plan.priority}">${priorityLabel}</span>
+                    </div>
+                    <span class="habitat-pill">${plan.habitat}</span>
+                </div>
+
+                <div class="plan-meta">
+                    <span>📅 <strong>${formattedDate}</strong></span>
+                    <span>🕒 <strong>${plan.window}</strong></span>
+                    ${plan.target ? `<span>🐾 Target: <strong>${plan.target}</strong></span>` : ""}
+                </div>
+
+                ${plan.notes ? `<p class="plan-notes">${plan.notes}</p>` : ""}
+
+                <div class="plan-actions">
+                    <button type="button" class="action-btn" onclick="togglePlanStatus(${plan.id})">
+                        ${plan.status === "completed" ? "↺ Reopen Survey" : "✓ Mark Completed"}
+                    </button>
+                    <button type="button" class="action-btn delete" onclick="deletePlan(${plan.id})">
+                        Remove
+                    </button>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function renderGear() {
+    const list = document.getElementById("gear-list");
+    list.innerHTML = gear.map(item => `
+        <label class="gear-item ${item.checked ? "checked" : ""}">
+            <input type="checkbox" ${item.checked ? "checked" : ""} onchange="toggleGear('${item.id}')">
+            <span>${item.label}</span>
+        </label>
+    `).join("");
+}
+
+window.togglePlanStatus = function(id) {
+    const plan = plans.find(p => p.id === id);
+    if (!plan) return;
+    plan.status = plan.status === "completed" ? "planned" : "completed";
+    saveState();
+    renderPlans();
+    notify(plan.status === "completed" ? "Survey marked as completed." : "Survey reopened.");
+};
+
+window.deletePlan = function(id) {
+    plans = plans.filter(p => p.id !== id);
+    saveState();
+    renderPlans();
+    notify("Survey removed from planner.");
+};
+
+window.toggleGear = function(id) {
+    const item = gear.find(g => g.id === id);
+    if (!item) return;
+    item.checked = !item.checked;
+    saveState();
+    renderGear();
+};
+
+// Form Submission
+document.getElementById("planner-form").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const newPlan = {
+        id: Date.now(),
+        title: document.getElementById("plan-title").value.trim(),
+        date: document.getElementById("plan-date").value,
+        window: document.getElementById("plan-window").value,
+        habitat: document.getElementById("plan-habitat").value,
+        priority: document.getElementById("plan-priority").value,
+        target: document.getElementById("plan-target").value.trim(),
+        notes: document.getElementById("plan-notes").value.trim(),
+        status: "planned"
+    };
+
+    plans.push(newPlan);
+    saveState();
+    e.target.reset();
+    setDefaultDate();
+    renderPlans();
+    notify("Field survey added to schedule!");
+});
+
+// Event Listeners for Sorting, Filtering & Search
+document.getElementById("sort-select").addEventListener("change", e => {
+    currentSort = e.target.value;
+    renderPlans();
+});
+
+document.getElementById("habitat-filter").addEventListener("change", e => {
+    currentHabitat = e.target.value;
+    renderPlans();
+});
+
+document.getElementById("search-input").addEventListener("input", e => {
+    searchQuery = e.target.value;
+    renderPlans();
+});
+
+document.getElementById("status-tabs").addEventListener("click", e => {
+    const btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    document.querySelectorAll("#status-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentStatus = btn.dataset.status;
+    renderPlans();
+});
+
+// Set Tomorrow as Default Date
+function setDefaultDate() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById("plan-date").value = tomorrow.toISOString().split("T")[0];
+}
+
+// Network Status
+function updateNetwork() {
+    const badge = document.getElementById("network-badge");
+    badge.textContent = navigator.onLine ? "● Online" : "● Offline";
+    badge.style.borderColor = navigator.onLine ? "var(--forest-light)" : "var(--gold)";
+    badge.style.color = navigator.onLine ? "var(--leaf)" : "var(--gold)";
+}
+window.addEventListener("online", updateNetwork);
+window.addEventListener("offline", updateNetwork);
+updateNetwork();
+
+// Initialize
+setDefaultDate();
+renderPlans();
+renderGear();
+</script>
+</body>
+</html>
