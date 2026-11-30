@@ -6,7 +6,7 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const sightingRoutes = require("./routes/sightingRoutes");
 const userRoutes = require("./routes/userRoutes");
-
+const aiRoutes = require("./routes/aiRoutes");
 const app = express();
 
 // Connect to MongoDB
@@ -27,6 +27,7 @@ app.use("/api/sightings", sightingRoutes);
 
 // User Routes
 app.use("/api/users", userRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Test route
 app.get("/", (req, res) => {
