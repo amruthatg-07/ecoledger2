@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c24">
+<title>Sign in | EcoLedger</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest:#153c30;
+  --deep:#102c24;
+  --leaf:#a8c78a;
+  --lime:#d6e8bd;
+  --cream:#f5f4ec;
+  --ink:#17251f;
+  --muted:#78847b;
+  --line:#e5e8df;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+}
+
+.page {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:minmax(360px,1.02fr) minmax(420px,.98fr);
+  padding:18px;
+  gap:18px;
+}
+
+.visual {
+  position:relative;
+  overflow:hidden;
+  border-radius:26px;
+  min-height:680px;
+  background:
+    linear-gradient(180deg,rgba(7,29,21,.06) 10%,rgba(7,29,21,.78) 100%),
+    url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85") center/cover;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:34px 38px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+  letter-spacing:-.04em;
+  font-size:22px;
+}
+
+.brand-mark {
+  width:40px;
+  height:40px;
+  border:1px solid #ffffff70;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:#ffffff18;
+  backdrop-filter:blur(10px);
+}
+
+.brand-mark svg { width:23px;height:23px; }
+
+.visual-copy {
+  max-width:520px;
+  margin-bottom:25px;
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:#d6e8bd;
+  margin-bottom:17px;
+}
+
+.visual h1 {
+  font:600 clamp(38px,4.2vw,62px)/1.05 Manrope,sans-serif;
+  letter-spacing:-.055em;
+  margin:0 0 18px;
+}
+
+.visual-copy p {
+  max-width:420px;
+  color:#e2e9df;
+  font-size:15px;
+  line-height:1.75;
+  margin:0;
+}
+
+.visual-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#e1e9dfb8;
+  font-size:12px;
+}
+
+.live-dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#b6d795;
+  margin-right:8px;
+  box-shadow:0 0 0 4px #b6d79525;
+}
+
+.panel {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:42px 7%;
+}
+
+.form-wrap { width:100%;max-width:420px; }
+
+.welcome { margin-bottom:34px; }
+
+.welcome .eyebrow {
+  color:#688454;
+  margin-bottom:12px;
+}
+
+.welcome h2 {
+  font:700 34px/1.15 Manrope,sans-serif;
+  letter-spacing:-.045em;
+  margin:0 0 10px;
+}
+
+.welcome p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+
+.field { margin-bottom:19px; }
+
+.field-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.field label {
+  font-size:12px;
+  font-weight:700;
+  color:#34443b;
+}
+
+.field input {
+  width:100%;
+  height:52px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:0 15px;
+  background:#fff;
+  font:14px "DM Sans",sans-serif;
+  color:var(--ink);
+  outline:none;
+  transition:.2s;
+}
+
+.field input:focus {
+  border-color:#789c69;
+  box-shadow:0 0 0 4px #789c691c;
+}
+
+.field input::placeholder { color:#a4ada5; }
+
+.role-select {
+  width:100%;
+  height:52px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:0 15px;
+  background:#fff;
+  font-family:"DM Sans",sans-serif;
+  font-size:14px;
+  font-weight:500;
+  color:var(--ink);
+  outline:none;
+  cursor:pointer;
+}
+
+.role-select:focus {
+  border-color:#789c69;
+  box-shadow:0 0 0 4px #789c691c;
+}
+
+.password-wrap { position:relative; }
+
+.password-wrap input { padding-right:52px; }
+
+.toggle {
+  position:absolute;
+  right:8px;
+  top:7px;
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#77847a;
+  cursor:pointer;
+}
+
+.toggle:hover { background:#f1f4ed; }
+
+.toggle svg { width:18px;height:18px; }
+
+.forgot {
+  border:0;
+  background:none;
+  padding:0;
+  color:#537b48;
+  font:600 12px "DM Sans",sans-serif;
+  cursor:pointer;
+}
+
+.forgot:hover { text-decoration:underline; }
+
+.options {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:4px 0 24px;
+}
+
+.remember {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#68756c;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.remember input {
+  accent-color:var(--forest);
+  width:15px;
+  height:15px;
+}
+
+.submit {
+  height:53px;
+  width:100%;
+  border:0;
+  border-radius:12px;
+  background:var(--forest);
+  color:#fff;
+  font:700 14px "DM Sans",sans-serif;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  transition:transform .18s,background .18s,box-shadow .18s;
+}
+
+.submit:hover {
+  background:#204d3c;
+  transform:translateY(-1px);
+  box-shadow:0 10px 22px #153c3026;
+}
+
+.submit:disabled {
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.submit svg { width:17px;height:17px; }
+
+.notice {
+  display:none;
+  margin-top:14px;
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.notice.show { display:block; }
+.notice.info { background:#edf3e7;color:#365b32; }
+.notice.error { background:#fff0ed;color:#9b3c2d; }
+
+.divider {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:25px 0;
+  color:#a0aaa1;
+  font-size:11px;
+}
+
+.divider:before,.divider:after {
+  content:"";
+  height:1px;
+  background:var(--line);
+  flex:1;
+}
+
+.signup {
+  text-align:center;
+  color:#7c877e;
+  font-size:13px;
+}
+
+.signup a {
+  color:#315d43;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.signup a:hover { text-decoration:underline; }
+
+.terms {
+  margin-top:35px;
+  text-align:center;
+  color:#a0aaa1;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.terms a { color:#72836e;text-decoration:none; }
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#0b1e17a8;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:5;
+}
+
+.modal-backdrop.open { display:flex; }
+
+.modal {
+  background:#fbfbf6;
+  border-radius:18px;
+  padding:28px;
+  max-width:390px;
+  width:100%;
+  box-shadow:0 24px 80px #0003;
+}
+
+.modal h3 {
+  font:700 22px Manrope,sans-serif;
+  margin:0 0 8px;
+}
+
+.modal p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+  margin:0 0 20px;
+}
+
+.modal .field { margin-bottom:15px; }
+
+.modal-actions { display:flex;gap:10px; }
+
+.modal-actions button {
+  flex:1;
+  height:44px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.modal-actions .primary {
+  background:var(--forest);
+  color:#fff;
+  border-color:var(--forest);
+}
+
+@media(max-width:900px) {
+  .page { grid-template-columns:1fr;padding:12px; }
+  .visual { min-height:320px;padding:24px;border-radius:20px; }
+  .visual h1 { font-size:40px; }
+  .visual-copy { margin:35px 0 0; }
+  .visual-foot { margin-top:25px; }
+  .panel { padding:45px 22px 28px; }
+  .form-wrap { max-width:470px; }
+}
+
+@media(max-width:520px) {
+  .page { padding:0;gap:0; }
+  .visual { min-height:270px;border-radius:0 0 22px 22px;padding:22px; }
+  .brand { font-size:19px; }
+  .brand-mark { width:36px;height:36px; }
+  .visual h1 { font-size:34px; }
+  .visual-copy p { font-size:13px; }
+  .visual-foot { font-size:10px; }
+  .panel { padding:34px 23px 26px; }
+  .welcome { margin-bottom:27px; }
+  .welcome h2 { font-size:30px; }
+  .terms { margin-top:27px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <section class="visual" aria-label="EcoLedger introduction">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 3.5C12 3.5 5 6.5 5 13.2c0 3.1 2.2 5.3 5.2 5.3 6.6 0 10.3-7.1 10.3-15Z"/>
+          <path d="M3 21c2.7-5.4 6.4-8.6 12-11.3"/>
+        </svg>
+      </span>
+      EcoLedger
+    </div>
+
+    <div class="visual-copy">
+      <div class="eyebrow">Observe · Record · Protect</div>
+      <h1>Every sighting<br>tells a story.</h1>
+      <p>A living record of the wild around us. Capture moments in nature, keep observations close, and help make every encounter count.</p>
+    </div>
+
+    <div class="visual-foot">
+      <span><i class="live-dot"></i>Made for people who care about the wild</span>
+      <span>EST. 2026</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="form-wrap">
+
+      <div class="welcome">
+        <div class="eyebrow">Welcome back</div>
+        <h2>Sign in to EcoLedger</h2>
+        <p>Your field notes and wildlife observations are waiting.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="email">Email address</label>
+          </div>
+          <input id="email" name="email" type="email"
+            placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="password">Password</label>
+            <button class="forgot" type="button" id="forgotBtn">Forgot password?</button>
+          </div>
+
+          <div class="password-wrap">
+            <input id="password" name="password" type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password" required minlength="6">
+
+            <button class="toggle" type="button" id="togglePassword"
+              aria-label="Show password">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:4px">
+          <div class="field-head">
+            <label for="userRole">I am using EcoLedger as</label>
+          </div>
+
+          <select id="userRole" name="role" class="role-select" required>
+            <option value="contributor">Contributor — record wildlife sightings</option>
+            <option value="planner">End user / Planner — explore recorded data</option>
+          </select>
+        </div>
+
+        <div class="options">
+          <label class="remember">
+            <input type="checkbox" id="remember"> Remember me
+          </label>
+          <span style="font-size:11px;color:#a0aaa1">Secure field access</span>
+        </div>
+
+        <button class="submit" id="loginButton" type="submit">
+          Sign in
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+
+        <div class="notice" id="loginNotice" role="status"></div>
+      </form>
+
+      <div class="divider">NEW TO ECOLEDGER?</div>
+
+      <div class="signup">
+        Don't have an account?
+        <a href="signup.html" id="signupLink">Create an account</a>
+      </div>
+
+      <div class="terms">
+        By continuing, you agree to EcoLedger's
+        <a href="#">Terms of Use</a> and
+        <a href="#">Privacy Policy</a>.
+        <br>© 2026 EcoLedger. Made for the wild.
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="resetModal"
+  role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+
+  <div class="modal">
+    <h3 id="resetTitle">Reset your password</h3>
+    <p>Password recovery is not connected yet. Please contact your administrator if you need help accessing your account.</p>
+
+    <div class="field">
+      <label for="resetEmail">Email address</label>
+      <input id="resetEmail" type="email" placeholder="you@example.com">
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" id="closeModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const form = $('loginForm');
+const notice = $('loginNotice');
+const loginButton = $('loginButton');
+
+// Show or hide password
+$('togglePassword').addEventListener('click', () => {
+  const field = $('password');
+  const showing = field.type === 'text';
+
+  field.type = showing ? 'password' : 'text';
+
+  $('togglePassword').setAttribute(
+    'aria-label',
+    showing ? 'Show password' : 'Hide password'
+  );
+});
+
+// Real backend login
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  const selectedRole = $('userRole').value;
+
+  if (!email || !password) {
+    notice.className = 'notice show error';
+    notice.textContent = 'Please enter your email and password.';
+    return;
+  }
+
+  notice.className = 'notice show info';
+  notice.textContent = 'Signing in...';
+  loginButton.disabled = true;
+
+  try {
+    const response = await fetch(
+      'http://localhost:5000/api/auth/login',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email: email,
+          password: password
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Login failed.');
+    }
+
+    if (!data.token || !data.user) {
+      throw new Error('Invalid response from server.');
+    }
+
+    if (data.user.role !== selectedRole) {
+      throw new Error(
+        'Your account is registered as ' +
+        data.user.role +
+        '. Please select the correct role.'
+      );
+    }
+
+    // Save authenticated session
+    localStorage.setItem('ecoledger_token', data.token);
+    localStorage.setItem('ecoledger_user', JSON.stringify(data.user));
+    localStorage.setItem('ecoledger_user_email', data.user.email);
+    localStorage.setItem('ecoledger_user_role', data.user.role);
+
+    if ($('remember').checked) {
+      localStorage.setItem('ecoledger_remember_email', email);
+    } else {
+      localStorage.removeItem('ecoledger_remember_email');
+    }
+
+    notice.className = 'notice show info';
+    notice.textContent = 'Login successful! Opening EcoLedger...';
+
+    // Redirect according to account role
+    window.location.href =
+      data.user.role === 'contributor'
+        ? 'index3.html'
+        : 'explore.html';
+
+  } catch (error) {
+    notice.className = 'notice show error';
+
+    if (error instanceof TypeError) {
+      notice.textContent =
+        'Cannot connect to the backend. Please make sure your server is running on port 5000.';
+    } else {
+      notice.textContent = error.message;
+    }
+
+    loginButton.disabled = false;
+  }
+});
+
+// Forgot password modal
+$('forgotBtn').addEventListener('click', () => {
+  $('resetModal').classList.add('open');
+  $('resetEmail').value = $('email').value;
+});
+
+$('closeModal').addEventListener('click', () => {
+  $('resetModal').classList.remove('open');
+});
+
+$('resetModal').addEventListener('click', event => {
+  if (event.target === $('resetModal')) {
+    $('resetModal').classList.remove('open');
+  }
+});
+
+// Signup navigation
+$('signupLink').addEventListener('click', event => {
+  event.preventDefault();
+  window.location.href = 'signup.html';
+});
+
+// Close modal with Escape
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    $('resetModal').classList.remove('open');
+  }
+});
+
+// Restore remembered email
+const rememberedEmail = localStorage.getItem('ecoledger_remember_email');
+
+if (rememberedEmail) {
+  $('email').value = rememberedEmail;
+  $('remember').checked = true;
+}
+</script>
+
+</body>
+</html>

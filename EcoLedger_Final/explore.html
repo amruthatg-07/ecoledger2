@@ -1,0 +1,1607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c24">
+<title>EcoLedger | Regional Wildlife Analytics</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+:root {
+  --forest:#153c30;
+  --deep:#102c24;
+  --leaf:#a8c78a;
+  --cream:#f5f4ec;
+  --ink:#17251f;
+  --muted:#718078;
+  --line:#e3e8df;
+  --gold:#b58b45;
+  --red:#a84f43;
+  --blue:#577d9b;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+.top {
+  background:var(--deep);
+  color:white;
+  padding:18px max(22px,calc((100% - 1180px)/2));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  font:800 22px Manrope,sans-serif;
+  color:white;
+  text-decoration:none;
+}
+
+.nav {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.nav a {
+  color:#e3eddf;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.nav a:hover { color:var(--leaf); }
+
+.wrap {
+  max-width:1180px;
+  margin:34px auto;
+  padding:0 22px;
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:#668354;
+  font-weight:800;
+}
+
+.heading {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:end;
+  flex-wrap:wrap;
+}
+
+.heading h1 {
+  font:800 clamp(30px,4vw,44px) Manrope;
+  margin:8px 0;
+}
+
+.heading p {
+  color:var(--muted);
+  margin:0;
+  line-height:1.6;
+}
+
+.welcome {
+  background:var(--forest);
+  color:white;
+  padding:24px;
+  border-radius:17px;
+  margin:24px 0;
+}
+
+.welcome h2 {
+  font:700 21px Manrope;
+  margin:0 0 9px;
+}
+
+.welcome p {
+  color:#dce8dc;
+  font-size:13px;
+  line-height:1.7;
+  margin:0;
+  max-width:780px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:22px 0;
+}
+
+.stat,.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:19px;
+}
+
+.stat span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.stat strong {
+  display:block;
+  font:800 28px Manrope;
+  margin-top:7px;
+}
+
+.stat small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:20px 0;
+}
+
+.panel h2 {
+  font:700 19px Manrope;
+  margin:0 0 14px;
+}
+
+.panel-intro {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin:-7px 0 14px;
+}
+
+.insight-list {
+  display:grid;
+  gap:10px;
+}
+
+.insight-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:11px 12px;
+  background:#f7f9f5;
+  border-radius:9px;
+  font-size:13px;
+}
+
+.insight-item strong {
+  color:var(--forest);
+  font:700 14px Manrope;
+}
+
+/* Analytics */
+
+.analytics-section {
+  margin:28px 0;
+}
+
+.section-heading {
+  margin-bottom:15px;
+}
+
+.section-heading h2 {
+  font:800 25px Manrope;
+  margin:7px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+.analytics-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.chart-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:21px;
+  min-width:0;
+}
+
+.chart-panel h3 {
+  font:700 16px Manrope;
+  margin:0 0 5px;
+}
+
+.chart-description {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.5;
+  margin:0 0 18px;
+}
+
+.bar-chart {
+  display:grid;
+  gap:14px;
+}
+
+.bar-row {
+  display:grid;
+  gap:6px;
+}
+
+.bar-labels {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+}
+
+.bar-labels span:first-child {
+  overflow-wrap:anywhere;
+}
+
+.bar-labels strong {
+  color:var(--forest);
+  font:700 12px Manrope;
+  white-space:nowrap;
+}
+
+.bar-track {
+  width:100%;
+  height:9px;
+  border-radius:20px;
+  background:#edf1e9;
+  overflow:hidden;
+}
+
+.bar-fill {
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:var(--forest);
+  transition:width .45s ease;
+}
+
+.bar-fill.habitat { background:#78985c; }
+.bar-fill.verified { background:#4e8a5b; }
+.bar-fill.pending { background:#c19a4f; }
+.bar-fill.rejected { background:#b66a5e; }
+
+.analytics-empty {
+  background:#f7f9f5;
+  border-radius:10px;
+  padding:18px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.hotspot-list {
+  display:grid;
+  gap:10px;
+}
+
+.hotspot-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  background:#f7f9f5;
+  padding:12px;
+  border-radius:10px;
+}
+
+.hotspot-item strong {
+  display:block;
+  font-size:13px;
+  color:var(--forest);
+}
+
+.hotspot-item small {
+  display:block;
+  margin-top:4px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.hotspot-count {
+  background:#e8f0e4;
+  color:var(--forest);
+  padding:7px 10px;
+  border-radius:8px;
+  font:800 13px Manrope;
+  white-space:nowrap;
+}
+
+.insight-cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.conservation-insight {
+  background:#f7f9f5;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+}
+
+.conservation-insight .icon {
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.conservation-insight strong {
+  display:block;
+  font:700 13px Manrope;
+  margin-bottom:6px;
+}
+
+.conservation-insight p {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.analytics-note {
+  margin-top:14px;
+  padding:12px;
+  background:#f7f9f5;
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.filters {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:12px;
+  margin:18px 0;
+}
+
+.filters input,.filters select {
+  height:45px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:0 12px;
+  background:white;
+  font:14px 'DM Sans',sans-serif;
+  min-width:0;
+  color:var(--ink);
+}
+
+.map {
+  height:420px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:18px;
+  margin-top:18px;
+}
+
+.records {
+  display:grid;
+  gap:12px;
+  max-height:680px;
+  overflow:auto;
+}
+
+.record {
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+}
+
+.record h3 {
+  margin:0 0 6px;
+  font-size:16px;
+}
+
+.record p {
+  margin:5px 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.record img {
+  max-width:100%;
+  max-height:180px;
+  object-fit:cover;
+  border-radius:9px;
+  margin-top:8px;
+}
+
+.status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#f3ead2;
+  color:#80621d;
+  font-size:11px;
+  font-weight:700;
+  text-transform:capitalize;
+  margin-top:8px;
+}
+
+.status.verified {
+  background:#e2f1e3;
+  color:#27643b;
+}
+
+.status.rejected {
+  background:#f8e4e1;
+  color:#963e32;
+}
+
+.actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+
+.action-btn {
+  border:0;
+  border-radius:8px;
+  padding:10px 15px;
+  font:600 13px 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:opacity .2s;
+}
+
+.action-btn:hover { opacity:.85; }
+
+.action-btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.verify-btn {
+  background:#e2f1e3;
+  color:#27643b;
+}
+
+.reject-btn {
+  background:#f8e4e1;
+  color:#963e32;
+}
+
+.action-message {
+  font-size:12px;
+  margin-top:9px;
+  color:var(--muted);
+}
+
+.empty {
+  padding:24px;
+  text-align:center;
+  color:var(--muted);
+  background:#f8faf6;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.error {
+  color:#a33131;
+  background:#fff0ef;
+  border:1px solid #f1cfca;
+  border-radius:10px;
+  padding:13px;
+  margin-bottom:15px;
+  font-size:13px;
+}
+
+.instructions {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0 24px;
+}
+
+.instruction {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+}
+
+.instruction strong {
+  display:block;
+  font:700 13px Manrope;
+  margin-bottom:6px;
+}
+
+.instruction p {
+  margin:0;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.foot {
+  padding:28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:800px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .layout,.dashboard-grid,.analytics-grid { grid-template-columns:1fr; }
+  .filters { grid-template-columns:1fr 1fr; }
+  .instructions { grid-template-columns:1fr 1fr; }
+  .map { height:340px; }
+}
+
+@media(max-width:500px) {
+  .stats,.filters,.instructions,.insight-cards { grid-template-columns:1fr; }
+  .wrap { padding:0 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+(function() {
+  const role = localStorage.getItem('ecoledger_user_role');
+  const token = localStorage.getItem('ecoledger_token');
+
+  if (!token || role !== 'planner') {
+    window.location.replace('login.html');
+  }
+})();
+</script>
+
+<header class="top">
+  <a class="brand" href="explore.html">🌿 EcoLedger</a>
+
+  <nav class="nav">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#insights">Insights</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#map-section">Wildlife Map</a>
+    <a href="#records-section">Sightings</a>
+    <a href="planner.html">Regional Planner</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="login.html" id="logout">Sign out</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section id="dashboard">
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Regional biodiversity intelligence</div>
+        <h1>Planner Dashboard</h1>
+        <p>Monitor wildlife observations, review contributor reports and explore biodiversity patterns.</p>
+      </div>
+    </div>
+
+    <div class="welcome">
+      <h2>Welcome, EcoLedger Planner 🌿</h2>
+      <p>
+        Use this dashboard to review wildlife sightings submitted by contributors.
+        Verify reliable observations, reject unsuitable reports and explore the
+        mapped locations, species and habitats represented in your regional ledger.
+      </p>
+    </div>
+
+    <div id="errorMessage" class="error" hidden></div>
+
+    <section class="stats">
+      <div class="stat">
+        <span>Total sightings</span>
+        <strong id="total">—</strong>
+        <small>All submitted records</small>
+      </div>
+
+      <div class="stat">
+        <span>Pending review</span>
+        <strong id="pending">—</strong>
+        <small>Awaiting planner verification</small>
+      </div>
+
+      <div class="stat">
+        <span>Verified sightings</span>
+        <strong id="verified">—</strong>
+        <small>Approved observations</small>
+      </div>
+
+      <div class="stat">
+        <span>Rejected sightings</span>
+        <strong id="rejected">—</strong>
+        <small>Reports not approved</small>
+      </div>
+
+      <div class="stat">
+        <span>Species recorded</span>
+        <strong id="speciesCount">—</strong>
+        <small>Distinct species entries</small>
+      </div>
+
+      <div class="stat">
+        <span>Mapped locations</span>
+        <strong id="mapped">—</strong>
+        <small>Records with GPS coordinates</small>
+      </div>
+    </section>
+  </section>
+
+  <section class="instructions">
+    <div class="instruction">
+      <strong>01 · Review reports</strong>
+      <p>Read the species, habitat, date and description submitted by contributors.</p>
+    </div>
+
+    <div class="instruction">
+      <strong>02 · Verify observations</strong>
+      <p>Approve credible reports using the Verify button. Verified contributors receive 10 points.</p>
+    </div>
+
+    <div class="instruction">
+      <strong>03 · Reject unsuitable reports</strong>
+      <p>Reject reports that should not be included in the verified wildlife ledger.</p>
+    </div>
+  </section>
+
+  <section id="insights" class="dashboard-grid">
+
+    <div class="panel">
+      <h2>Species overview</h2>
+      <p class="panel-intro">Most frequently recorded species in the current database.</p>
+      <div id="speciesInsights" class="insight-list">
+        <div class="empty">Loading species insights...</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Habitat overview</h2>
+      <p class="panel-intro">Distribution of submitted observations across habitats.</p>
+      <div id="habitatInsights" class="insight-list">
+        <div class="empty">Loading habitat insights...</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- NEW REGIONAL ANALYTICS SECTION -->
+  <section id="analytics" class="analytics-section">
+
+    <div class="section-heading">
+      <div class="eyebrow">Conservation intelligence</div>
+      <h2>Regional Wildlife Analytics</h2>
+      <p>
+        Explore species distribution, habitat patterns, verification progress
+        and areas with concentrated wildlife observations.
+      </p>
+    </div>
+
+    <div class="analytics-grid">
+
+      <div class="chart-panel">
+        <h3>Species distribution</h3>
+        <p class="chart-description">
+          Number of submitted sightings for each recorded species. Showing the top 7.
+        </p>
+        <div id="speciesChart" class="bar-chart">
+          <div class="analytics-empty">Loading species distribution...</div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Habitat comparison</h3>
+        <p class="chart-description">
+          Compare the number of observations recorded in different habitat types.
+        </p>
+        <div id="habitatChart" class="bar-chart">
+          <div class="analytics-empty">Loading habitat comparison...</div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Verification breakdown</h3>
+        <p class="chart-description">
+          Current review status of all submitted wildlife observations.
+        </p>
+        <div id="verificationChart" class="bar-chart">
+          <div class="analytics-empty">Loading verification data...</div>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Regional sighting hotspots</h3>
+        <p class="chart-description">
+          Approximate GPS clusters with the greatest number of recorded sightings.
+        </p>
+        <div id="hotspotList" class="hotspot-list">
+          <div class="analytics-empty">Loading regional hotspots...</div>
+        </div>
+        <div class="analytics-note">
+          Hotspots represent clusters of submitted reports, not confirmed wildlife
+          population density. Coordinates are grouped approximately for this summary.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="chart-panel" style="margin-top:16px">
+      <h3>Conservation planning insights</h3>
+      <p class="chart-description">
+        Automatically generated observations from the current wildlife ledger.
+      </p>
+      <div id="conservationInsights" class="insight-cards">
+        <div class="analytics-empty">Preparing conservation insights...</div>
+      </div>
+    </div>
+
+  </section>
+  <!-- END REGIONAL ANALYTICS -->
+
+  <section id="map-section" class="panel">
+    <h2>Wildlife sightings map</h2>
+    <p class="panel-intro">
+      Explore the geographical distribution of contributor-submitted observations.
+      Map pins use submitted GPS coordinates.
+    </p>
+    <div id="map" class="map"></div>
+    <p style="font-size:12px;color:var(--muted)">
+      © OpenStreetMap contributors.
+    </p>
+  </section>
+
+  <section id="records-section" style="margin-top:25px">
+    <div class="heading">
+      <div>
+        <div class="eyebrow">Observation management</div>
+        <h1 style="font-size:28px">Wildlife records</h1>
+        <p>Search, filter and review submitted observations.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search species, notes or contributor">
+
+      <select id="habitatFilter">
+        <option value="">All habitats</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="verified">Verified</option>
+        <option value="rejected">Rejected</option>
+      </select>
+
+      <input id="dateFilter" type="date" aria-label="Filter by date">
+    </div>
+
+    <div class="layout">
+
+      <section class="panel">
+        <h2>Observation records</h2>
+        <p class="panel-intro">Select a record to review its details and verification status.</p>
+
+        <div id="records" class="records">
+          <div class="empty">Loading sightings from MongoDB...</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Pending verification</h2>
+        <p class="panel-intro">Reports that still require a planner decision.</p>
+
+        <div id="pendingRecords" class="records">
+          <div class="empty">Loading pending reports...</div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  EcoLedger · Observe with care. Record with purpose. Protect together.
+</footer>
+
+<script>
+const API_URL = 'http://localhost:5000/api/sightings';
+
+let allSightings = [];
+let map = null;
+let markerLayer = null;
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function formatDate(value) {
+  if (!value) return 'Date not specified';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return 'Date not specified';
+
+  return date.toLocaleString();
+}
+
+function localDate(value) {
+  if (!value) return '';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return '';
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+function getCoordinates(sighting) {
+  const lat = Number(sighting.location?.latitude);
+  const lng = Number(sighting.location?.longitude);
+
+  if (
+    sighting.location?.latitude == null ||
+    sighting.location?.longitude == null ||
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lng) ||
+    lat < -90 || lat > 90 ||
+    lng < -180 || lng > 180
+  ) {
+    return null;
+  }
+
+  return { lat, lng };
+}
+
+function initMap() {
+  if (!window.L) {
+    document.getElementById('map').textContent =
+      'Map unavailable. Sightings are still available in the records list.';
+    return;
+  }
+
+  map = L.map('map').setView([20.5937, 78.9629], 5);
+
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      maxZoom:19,
+      attribution:'© OpenStreetMap contributors'
+    }
+  ).addTo(map);
+
+  markerLayer = L.layerGroup().addTo(map);
+}
+
+async function loadSightings() {
+  const token = localStorage.getItem('ecoledger_token');
+
+  if (!token) {
+    window.location.replace('login.html');
+    return;
+  }
+
+  const response = await fetch(API_URL, {
+    method:'GET',
+    headers:{
+      'Authorization': `Bearer ${token}`,
+      'Content-Type':'application/json'
+    }
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error(
+      'Your session is invalid or you do not have permission to view sightings. Please sign in again.'
+    );
+  }
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || 'Could not load wildlife sightings.');
+  }
+
+  const sightings = Array.isArray(data)
+    ? data
+    : data.sightings;
+
+  if (!Array.isArray(sightings)) {
+    throw new Error('Unexpected response from the sightings API.');
+  }
+
+  allSightings = sightings;
+
+  allSightings.sort((a, b) =>
+    new Date(b.createdAt || b.sightingDate || 0) -
+    new Date(a.createdAt || a.sightingDate || 0)
+  );
+
+  render();
+}
+
+async function updateSighting(id, action, button, messageElement) {
+  if (!id) {
+    messageElement.textContent = 'Sighting ID is missing.';
+    return;
+  }
+
+  const token = localStorage.getItem('ecoledger_token');
+
+  if (!token) {
+    window.location.replace('login.html');
+    return;
+  }
+
+  const actions = button.parentElement.querySelectorAll('button');
+  actions.forEach(btn => btn.disabled = true);
+
+  messageElement.textContent = action === 'verify'
+    ? 'Verifying sighting...'
+    : 'Rejecting sighting...';
+
+  try {
+    const response = await fetch(
+      `${API_URL}/${encodeURIComponent(id)}/${action}`,
+      {
+        method:'PUT',
+        headers:{
+          'Authorization': `Bearer ${token}`,
+          'Content-Type':'application/json'
+        }
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.message || `Could not ${action} this sighting.`);
+    }
+
+    await loadSightings();
+
+  } catch (error) {
+    console.error(`${action} error:`, error);
+    messageElement.textContent = error.message;
+    actions.forEach(btn => btn.disabled = false);
+  }
+}
+
+function getFilteredSightings() {
+  const query = document.getElementById('search').value
+    .trim()
+    .toLowerCase();
+
+  const habitat = document.getElementById('habitatFilter').value;
+  const status = document.getElementById('statusFilter').value;
+  const date = document.getElementById('dateFilter').value;
+
+  return allSightings.filter(sighting => {
+    const searchable = [
+      sighting.species,
+      sighting.description,
+      sighting.habitat,
+      sighting.contributor?.name
+    ].join(' ').toLowerCase();
+
+    const currentStatus = sighting.verificationStatus || 'pending';
+
+    return (
+      (!query || searchable.includes(query)) &&
+      (!habitat || sighting.habitat === habitat) &&
+      (!status || currentStatus === status) &&
+      (!date || localDate(sighting.sightingDate) === date)
+    );
+  });
+}
+
+function renderInsights() {
+  const speciesCounts = {};
+  const habitatCounts = {};
+
+  allSightings.forEach(sighting => {
+    const species = (sighting.species || 'Unspecified').trim();
+    const habitat = (sighting.habitat || 'Unspecified').trim();
+
+    speciesCounts[species] = (speciesCounts[species] || 0) + 1;
+    habitatCounts[habitat] = (habitatCounts[habitat] || 0) + 1;
+  });
+
+  const topSpecies = Object.entries(speciesCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const topHabitats = Object.entries(habitatCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const speciesBox = document.getElementById('speciesInsights');
+  const habitatBox = document.getElementById('habitatInsights');
+
+  speciesBox.replaceChildren();
+  habitatBox.replaceChildren();
+
+  if (!topSpecies.length) {
+    speciesBox.innerHTML = '<div class="empty">No species records available yet.</div>';
+  } else {
+    topSpecies.forEach(([name, count]) => {
+      const item = document.createElement('div');
+      item.className = 'insight-item';
+      item.innerHTML = `<span>${esc(name)}</span><strong>${count}</strong>`;
+      speciesBox.appendChild(item);
+    });
+  }
+
+  if (!topHabitats.length) {
+    habitatBox.innerHTML = '<div class="empty">No habitat records available yet.</div>';
+  } else {
+    topHabitats.forEach(([name, count]) => {
+      const item = document.createElement('div');
+      item.className = 'insight-item';
+      item.innerHTML = `<span>${esc(name)}</span><strong>${count}</strong>`;
+      habitatBox.appendChild(item);
+    });
+  }
+}
+
+/* NEW: reusable visual bar chart renderer */
+function renderBarChart(containerId, entries, barClass = '') {
+  const container = document.getElementById(containerId);
+  container.replaceChildren();
+
+  if (!entries.length) {
+    container.innerHTML = '<div class="analytics-empty">No data available yet.</div>';
+    return;
+  }
+
+  const maximum = Math.max(...entries.map(entry => entry.count), 1);
+
+  entries.forEach(entry => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    const labels = document.createElement('div');
+    labels.className = 'bar-labels';
+
+    const name = document.createElement('span');
+    name.textContent = entry.label;
+
+    const count = document.createElement('strong');
+    count.textContent = entry.count;
+
+    labels.append(name, count);
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = `bar-fill ${barClass}`;
+    fill.style.width = `${(entry.count / maximum) * 100}%`;
+
+    track.appendChild(fill);
+    row.append(labels, track);
+    container.appendChild(row);
+  });
+}
+
+/* NEW: species, habitat and verification analytics */
+function renderAnalytics() {
+  const speciesCounts = {};
+  const habitatCounts = {};
+
+  const statusCounts = {
+    verified:0,
+    pending:0,
+    rejected:0
+  };
+
+  allSightings.forEach(sighting => {
+    const species = (sighting.species || 'Unspecified').trim();
+    const habitat = (sighting.habitat || 'Unspecified').trim();
+    const status = sighting.verificationStatus || 'pending';
+
+    speciesCounts[species] = (speciesCounts[species] || 0) + 1;
+    habitatCounts[habitat] = (habitatCounts[habitat] || 0) + 1;
+
+    if (Object.hasOwn(statusCounts, status)) {
+      statusCounts[status]++;
+    } else {
+      statusCounts.pending++;
+    }
+  });
+
+  const topSpecies = Object.entries(speciesCounts)
+    .map(([label,count]) => ({label,count}))
+    .sort((a,b) => b.count - a.count)
+    .slice(0,7);
+
+  const habitats = Object.entries(habitatCounts)
+    .map(([label,count]) => ({label,count}))
+    .sort((a,b) => b.count - a.count);
+
+  renderBarChart('speciesChart', topSpecies);
+  renderBarChart('habitatChart', habitats, 'habitat');
+
+  renderBarChart('verificationChart', [
+    {label:'Verified',count:statusCounts.verified},
+    {label:'Pending',count:statusCounts.pending},
+    {label:'Rejected',count:statusCounts.rejected}
+  ], 'verified');
+
+  const verificationBars = document.querySelectorAll(
+    '#verificationChart .bar-row'
+  );
+
+  verificationBars.forEach(row => {
+    const label = row.querySelector('.bar-labels span')?.textContent;
+    const fill = row.querySelector('.bar-fill');
+
+    if (!fill) return;
+
+    if (label === 'Pending') fill.className = 'bar-fill pending';
+    if (label === 'Rejected') fill.className = 'bar-fill rejected';
+  });
+
+  renderHotspots();
+  renderConservationInsights(speciesCounts, habitatCounts, statusCounts);
+}
+
+/* NEW: approximate GPS clustering for hotspot summaries */
+function renderHotspots() {
+  const clusters = new Map();
+
+  allSightings.forEach(sighting => {
+    const coordinates = getCoordinates(sighting);
+
+    if (!coordinates) return;
+
+    // Group coordinates to approximately two decimal places.
+    // This is a summary cluster, not an exact location.
+    const lat = coordinates.lat.toFixed(2);
+    const lng = coordinates.lng.toFixed(2);
+    const key = `${lat}, ${lng}`;
+
+    if (!clusters.has(key)) {
+      clusters.set(key, {
+        label:key,
+        count:0,
+        species:new Set()
+      });
+    }
+
+    const cluster = clusters.get(key);
+    cluster.count++;
+
+    if (sighting.species) {
+      cluster.species.add(sighting.species);
+    }
+  });
+
+  const topClusters = [...clusters.values()]
+    .sort((a,b) => b.count - a.count)
+    .slice(0,5);
+
+  const box = document.getElementById('hotspotList');
+  box.replaceChildren();
+
+  if (!topClusters.length) {
+    box.innerHTML = `
+      <div class="analytics-empty">
+        No GPS-tagged observations are available yet.
+        Contributors need to submit sightings with location coordinates
+        to generate hotspot summaries.
+      </div>
+    `;
+    return;
+  }
+
+  topClusters.forEach((cluster,index) => {
+    const item = document.createElement('div');
+    item.className = 'hotspot-item';
+
+    const details = document.createElement('div');
+
+    const title = document.createElement('strong');
+    title.textContent = `Observation cluster ${index + 1}`;
+
+    const description = document.createElement('small');
+    description.textContent =
+      `${cluster.species.size} distinct species reported`;
+
+    const count = document.createElement('span');
+    count.className = 'hotspot-count';
+    count.textContent = `${cluster.count} reports`;
+
+    details.append(title, description);
+    item.append(details, count);
+    box.appendChild(item);
+  });
+}
+
+/* NEW: simple evidence-based conservation insights */
+function renderConservationInsights(speciesCounts, habitatCounts, statusCounts) {
+  const box = document.getElementById('conservationInsights');
+  box.replaceChildren();
+
+  const total = allSightings.length;
+
+  const speciesEntries = Object.entries(speciesCounts)
+    .sort((a,b) => b[1] - a[1]);
+
+  const habitatEntries = Object.entries(habitatCounts)
+    .sort((a,b) => b[1] - a[1]);
+
+  const mappedCount = allSightings.filter(
+    sighting => getCoordinates(sighting)
+  ).length;
+
+  const insights = [];
+
+  if (total === 0) {
+    insights.push({
+      icon:'🌱',
+      title:'Start building your regional ledger',
+      message:'No wildlife reports have been submitted yet. Invite contributors to record their observations.'
+    });
+  } else {
+    if (speciesEntries.length) {
+      const [species,count] = speciesEntries[0];
+
+      insights.push({
+        icon:'🐾',
+        title:'Most reported species',
+        message:`${species} has the highest number of submitted records (${count}). This makes it the most frequently reported species in the current ledger.`
+      });
+    }
+
+    if (habitatEntries.length) {
+      const [habitat,count] = habitatEntries[0];
+
+      insights.push({
+        icon:'🌳',
+        title:'Most represented habitat',
+        message:`${habitat} has ${count} submitted observations. Compare this with other habitats when planning future field surveys.`
+      });
+    }
+
+    const reviewed = statusCounts.verified + statusCounts.rejected;
+
+    insights.push({
+      icon:'🔎',
+      title:'Verification progress',
+      message:statusCounts.pending > 0
+        ? `${statusCounts.pending} reports are still awaiting review. Prioritise these to keep the regional ledger up to date.`
+        : `There are no pending reports. ${reviewed} reports have received a verification decision.`
+    });
+
+    insights.push({
+      icon:'📍',
+      title:'GPS coverage',
+      message:`${mappedCount} of ${total} submitted records (${Math.round(mappedCount / total * 100)}%) include usable GPS coordinates. More mapped reports can improve spatial analysis.`
+    });
+  }
+
+  insights.forEach(insight => {
+    const card = document.createElement('div');
+    card.className = 'conservation-insight';
+
+    const icon = document.createElement('div');
+    icon.className = 'icon';
+    icon.textContent = insight.icon;
+
+    const title = document.createElement('strong');
+    title.textContent = insight.title;
+
+    const message = document.createElement('p');
+    message.textContent = insight.message;
+
+    card.append(icon,title,message);
+    box.appendChild(card);
+  });
+}
+
+function renderStats() {
+  const species = new Set(
+    allSightings
+      .map(x => (x.species || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+
+  const mapped = allSightings.filter(
+    x => getCoordinates(x) !== null
+  );
+
+  const pending = allSightings.filter(
+    x => (x.verificationStatus || 'pending') === 'pending'
+  ).length;
+
+  const verified = allSightings.filter(
+    x => x.verificationStatus === 'verified'
+  ).length;
+
+  const rejected = allSightings.filter(
+    x => x.verificationStatus === 'rejected'
+  ).length;
+
+  document.getElementById('total').textContent = allSightings.length;
+  document.getElementById('pending').textContent = pending;
+  document.getElementById('verified').textContent = verified;
+  document.getElementById('rejected').textContent = rejected;
+  document.getElementById('speciesCount').textContent = species.size;
+  document.getElementById('mapped').textContent = mapped.length;
+}
+
+function renderHabitatOptions() {
+  const select = document.getElementById('habitatFilter');
+  const chosen = select.value;
+
+  const habitats = [...new Set(
+    allSightings.map(x => x.habitat).filter(Boolean)
+  )].sort();
+
+  select.innerHTML =
+    '<option value="">All habitats</option>' +
+    habitats.map(value =>
+      `<option value="${esc(value)}">${esc(value)}</option>`
+    ).join('');
+
+  select.value = habitats.includes(chosen) ? chosen : '';
+}
+
+function renderMap(rows) {
+  if (!markerLayer || !map) return;
+
+  markerLayer.clearLayers();
+
+  rows.forEach(sighting => {
+    const coordinates = getCoordinates(sighting);
+
+    if (!coordinates) return;
+
+    const marker = L.marker([
+      coordinates.lat,
+      coordinates.lng
+    ]);
+
+    marker.bindPopup(`
+      <strong>${esc(sighting.species)}</strong><br>
+      Habitat: ${esc(sighting.habitat || 'Not specified')}<br>
+      Date: ${esc(formatDate(sighting.sightingDate))}<br>
+      Status: ${esc(sighting.verificationStatus || 'pending')}
+    `);
+
+    markerLayer.addLayer(marker);
+  });
+
+  const points = rows
+    .map(getCoordinates)
+    .filter(Boolean)
+    .map(x => [x.lat, x.lng]);
+
+  if (points.length === 1) {
+    map.setView(points[0], 10);
+  } else if (points.length > 1) {
+    map.fitBounds(points, { padding:[30,30] });
+  }
+}
+
+function createRecord(sighting) {
+  const article = document.createElement('article');
+  article.className = 'record';
+
+  const status = sighting.verificationStatus || 'pending';
+  const coordinates = getCoordinates(sighting);
+
+  const contributorName =
+    sighting.contributor?.name || 'Contributor';
+
+  article.innerHTML = `
+    <h3>${esc(sighting.species || 'Unidentified wildlife')}</h3>
+
+    <p><strong>Habitat:</strong> ${esc(sighting.habitat || 'Not specified')}</p>
+
+    <p><strong>Date:</strong> ${esc(formatDate(sighting.sightingDate))}</p>
+
+    <p><strong>Contributor:</strong> ${esc(contributorName)}</p>
+
+    <p><strong>Description:</strong> ${esc(sighting.description || 'No additional notes.')}</p>
+
+    ${
+      coordinates
+        ? `<p><strong>GPS:</strong> ${coordinates.lat.toFixed(5)}, ${coordinates.lng.toFixed(5)}</p>`
+        : '<p><strong>GPS:</strong> No coordinates submitted</p>'
+    }
+
+    ${
+      sighting.location?.address
+        ? `<p><strong>Address:</strong> ${esc(sighting.location.address)}</p>`
+        : ''
+    }
+
+    <span class="status ${esc(status)}">${esc(status)}</span>
+  `;
+
+  const imageValue = sighting.image || '';
+
+  if (
+    typeof imageValue === 'string' &&
+    (/^https?:\/\//i.test(imageValue) ||
+     /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(imageValue))
+  ) {
+    const image = document.createElement('img');
+    image.src = imageValue;
+    image.alt = 'Wildlife sighting photograph';
+    image.loading = 'lazy';
+    article.appendChild(image);
+  }
+
+  if (status === 'pending') {
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    const verifyButton = document.createElement('button');
+    verifyButton.className = 'action-btn verify-btn';
+    verifyButton.textContent = '✓ Verify';
+
+    const rejectButton = document.createElement('button');
+    rejectButton.className = 'action-btn reject-btn';
+    rejectButton.textContent = '✕ Reject';
+
+    const message = document.createElement('div');
+    message.className = 'action-message';
+    message.setAttribute('aria-live', 'polite');
+
+    verifyButton.addEventListener('click', () => {
+      updateSighting(sighting._id, 'verify', verifyButton, message);
+    });
+
+    rejectButton.addEventListener('click', () => {
+      updateSighting(sighting._id, 'reject', rejectButton, message);
+    });
+
+    actions.append(verifyButton, rejectButton);
+    article.append(actions, message);
+  }
+
+  return article;
+}
+
+function renderRecords(rows) {
+  const box = document.getElementById('records');
+  box.replaceChildren();
+
+  if (!rows.length) {
+    box.innerHTML = `
+      <div class="empty">
+        No sightings match your filters.
+        Try changing your search or filter settings.
+      </div>
+    `;
+    return;
+  }
+
+  rows.forEach(sighting => {
+    box.appendChild(createRecord(sighting));
+  });
+}
+
+function renderPendingRecords() {
+  const box = document.getElementById('pendingRecords');
+  box.replaceChildren();
+
+  const pending = allSightings.filter(
+    sighting => (sighting.verificationStatus || 'pending') === 'pending'
+  );
+
+  if (!pending.length) {
+    box.innerHTML = `
+      <div class="empty">
+        No pending reports. All submitted sightings have been reviewed.
+      </div>
+    `;
+    return;
+  }
+
+  pending.forEach(sighting => {
+    box.appendChild(createRecord(sighting));
+  });
+}
+
+function render() {
+  const rows = getFilteredSightings();
+
+  renderStats();
+  renderHabitatOptions();
+  renderInsights();
+  renderAnalytics();
+  renderMap(rows);
+  renderRecords(rows);
+  renderPendingRecords();
+}
+
+['search', 'habitatFilter', 'statusFilter', 'dateFilter'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+});
+
+document.getElementById('logout').addEventListener('click', () => {
+  localStorage.removeItem('ecoledger_token');
+  localStorage.removeItem('ecoledger_user_role');
+  localStorage.removeItem('ecoledger_user_email');
+  localStorage.removeItem('ecoledger_user');
+});
+
+initMap();
+
+loadSightings().catch(error => {
+  console.error('Wildlife database error:', error);
+
+  const message = document.getElementById('errorMessage');
+  message.hidden = false;
+  message.textContent = error.message;
+
+  document.getElementById('records').innerHTML = `
+    <div class="empty">
+      Could not load sightings from the server.
+      Check that your backend is running and try refreshing.
+    </div>
+  `;
+
+  document.getElementById('pendingRecords').innerHTML = `
+    <div class="empty">Pending reports could not be loaded.</div>
+  `;
+});
+
+window.addEventListener('pageshow', () => {
+  if (map) {
+    setTimeout(() => map.invalidateSize(), 100);
+  }
+});
+</script>
+
+</body>
+</html>
