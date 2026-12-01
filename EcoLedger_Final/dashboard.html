@@ -13,6 +13,18 @@
 </head>
 
 <body>
+<script>
+(function(){
+ const role=localStorage.getItem("ecoledger_user_role");
+ const token=localStorage.getItem("ecoledger_token");
+ if(!token){location.replace("login.html");return;}
+ if(role==="admin")location.replace("admin.html");
+ else if(role==="contributor")location.replace("index3.html");
+ else if(role==="planner")location.replace("explore.html");
+ else location.replace("login.html");
+})();
+</script>
+
 
     <!-- NAVIGATION -->
     <header class="navbar">

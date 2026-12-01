@@ -30,21 +30,6 @@ export default function PlannerDashboard() {
     fetchSightings();
   }, []);
 
-  // Verify a sighting through the backend
-  const handleVerify = async (id) => {
-    try {
-      await apiRequest(`/sightings/${id}/verify`, {
-        method: 'PUT'
-      });
-
-      alert('Sighting verified successfully!');
-
-      await fetchSightings();
-      setSelectedSighting(null);
-    } catch (err) {
-      alert(err.message || 'Verification failed.');
-    }
-  };
 
   return (
     <div style={{ fontFamily: 'Arial, sans-serif' }}>
@@ -76,7 +61,7 @@ export default function PlannerDashboard() {
           backgroundColor: '#f9f9f9'
         }}>
           <h3 style={{ marginTop: 0 }}>
-            Sighting Inspection Panel
+            Verified Sighting Details
           </h3>
 
           {selectedSighting ? (
@@ -115,23 +100,7 @@ export default function PlannerDashboard() {
                 </div>
               )}
 
-              {selectedSighting.verificationStatus === 'pending' && (
-                <button
-                  onClick={() => handleVerify(selectedSighting._id)}
-                  style={{
-                    backgroundColor: '#28a745',
-                    color: 'white',
-                    padding: '12px 15px',
-                    border: 'none',
-                    borderRadius: '4px',
-                    cursor: 'pointer',
-                    width: '100%',
-                    fontWeight: 'bold'
-                  }}
-                >
-                  Approve Entry & Award Points
-                </button>
-              )}
+
             </div>
           ) : (
             <p style={{ color: '#666', fontStyle: 'italic' }}>

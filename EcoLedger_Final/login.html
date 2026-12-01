@@ -502,7 +502,8 @@ body {
 
           <select id="userRole" name="role" class="role-select" required>
             <option value="contributor">Contributor — record wildlife sightings</option>
-            <option value="planner">End user / Planner — explore recorded data</option>
+            <option value="planner">End user / Planner — explore verified wildlife</option>
+            <option value="admin">Administrator — verify submissions</option>
           </select>
         </div>
 
@@ -600,7 +601,7 @@ form.addEventListener('submit', async event => {
 
   try {
     const response = await fetch(
-      'https://ecoledger2.onrender.com/api/auth/login',
+      'https://ecoledger2-1.onrender.com/api/auth/login',
       {
         method: 'POST',
         headers: {
@@ -648,16 +649,15 @@ form.addEventListener('submit', async event => {
 
     // Redirect according to account role
     window.location.href =
-      data.user.role === 'contributor'
-        ? 'index3.html'
-        : 'explore.html';
+      data.user.role === 'contributor' ? 'index3.html' :
+      data.user.role === 'admin' ? 'admin.html' : 'explore.html';
 
   } catch (error) {
     notice.className = 'notice show error';
 
     if (error instanceof TypeError) {
       notice.textContent =
-        'Cannot connect to the backend. Please make sure your server is running on port 5000.';
+        'Cannot connect to the backend. Please check your internet connection and the EcoLedger backend.';
     } else {
       notice.textContent = error.message;
     }

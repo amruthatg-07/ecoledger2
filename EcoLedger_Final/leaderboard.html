@@ -727,9 +727,10 @@
 <script>
 "use strict";
 
-const API_URL = "https://ecoledger2.onrender.com/api";
+const API_URL = "https://ecoledger2-1.onrender.com/api";
 
 const token = localStorage.getItem("ecoledger_token");
+if (!token || localStorage.getItem("ecoledger_user_role") !== "contributor") window.location.replace("login.html");
 
 let leaderboardData = [];
 let currentUserId = null;
@@ -760,7 +761,7 @@ async function loadLeaderboard() {
 
     try {
         const [leaderboardResponse, userResponse] = await Promise.all([
-            fetch(`${API_URL}/users/leaderboard`),
+            fetch(`${API_URL}/users/leaderboard`, { headers: { Authorization: `Bearer ${token}` } }),
             fetch(`${API_URL}/users/me`, {
                 headers: {
                     "Authorization": `Bearer ${token}`

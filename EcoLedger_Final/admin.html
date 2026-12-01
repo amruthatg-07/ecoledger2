@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoLedger | Admin Verification</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f2;color:#24352b}
+header{padding:18px 6%;background:#173d2a;color:white;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.intro{margin-bottom:25px}
+.eyebrow{color:#398454;font-weight:bold;font-size:13px;text-transform:uppercase}
+h1{margin:8px 0}
+.toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0}
+.count{font-weight:bold}
+.muted{color:#68776c;font-size:14px}
+.queue{display:grid;gap:20px}
+.card{background:white;border:1px solid #dce5dc;border-radius:12px;padding:22px}
+.card-head{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.card h2{margin:0 0 7px}
+.pill{background:#fff0cf;color:#805b12;padding:6px 12px;border-radius:20px;font-size:12px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:#59685d;font-size:13px}
+.evidence{display:flex;gap:15px;flex-wrap:wrap;margin:18px 0}
+figure{margin:0;max-width:260px}
+figure img{width:100%;max-height:220px;object-fit:contain;border-radius:8px}
+figure audio{max-width:260px}
+figcaption{font-size:12px;color:#68776c;margin-top:5px}
+.ai{background:#eef5ed;border-left:4px solid #528b5c;padding:15px;margin:15px 0;line-height:1.6}
+.ai.warning{border-left-color:#d38b29;background:#fff7e9}
+.ai small{color:#68776c}
+.reason{width:100%;min-height:80px;padding:12px;border:1px solid #ccd7cc;border-radius:7px;font:inherit;margin:12px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:7px;padding:11px 18px;color:white;font-weight:bold;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.approve{background:#287c45}
+.reject{background:#b63c35}
+.empty,.error{padding:25px;background:white;border-radius:10px}
+.error{color:#a12e2e;border:1px solid #e9caca}
+</style>
+</head>
+<body>
+
+<header>
+<strong>EcoLedger Admin</strong>
+<a href="#" id="logout">Logout</a>
+</header>
+
+<main>
+<section class="intro">
+<div class="eyebrow">Restricted administrator workspace</div>
+<h1>Wildlife verification queue</h1>
+<p>Review submitted evidence and AI suggestions. Approve or reject each pending sighting. This workspace is limited to verification tasks.</p>
+</section>
+
+<div class="toolbar">
+<span class="count" id="queue-count">Loading pending submissions…</span>
+<span class="muted">Only sightings awaiting your decision are shown.</span>
+</div>
+
+<div id="queue" class="queue">
+<div class="empty">Loading submissions…</div>
+</div>
+</main>
+
+<script>
+const API = 'https://ecoledger2-1.onrender.com/api';
+const token = localStorage.getItem('ecoledger_token');
+
+if (!token || localStorage.getItem('ecoledger_user_role') !== 'admin') {
+  location.replace('login.html');
+}
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+function media(s) {
+  let h = '';
+
+  if (s.image) {
+    h += `<figure>
+      <img src="${esc(s.image)}" alt="Submitted wildlife photo">
+      <figcaption>Photo evidence</figcaption>
+    </figure>`;
+  }
+
+  if (s.audio) {
+    h += `<figure>
+      <audio controls preload="none" src="${esc(s.audio)}"></audio>
+      <figcaption>Audio evidence</figcaption>
+    </figure>`;
+  }
+
+  if (s.drawing) {
+    h += `<figure>
+      <img src="${esc(s.drawing)}" alt="Contributor wildlife sketch">
+      <figcaption>Contributor sketch</figcaption>
+    </figure>`;
+  }
+
+  return h || '<p class="muted">No media attached; review the written observation carefully.</p>';
+}
+
+async function load() {
+  const q = document.getElementById('queue');
+  q.innerHTML = '<div class="empty">Loading…</div>';
+
+  try {
+    // Corrected backend request
+    const r = await fetch(`${API}/sightings/admin/queue`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    const d = await r.json();
+
+    if (!r.ok) {
+      throw Error(d.message || 'Could not load review queue');
+    }
+
+    const rows = d.sightings || [];
+
+    document.getElementById('queue-count').textContent =
+      `${rows.length} pending submission(s) awaiting review`;
+
+    if (!rows.length) {
+      q.innerHTML = '<div class="empty">Nothing to review in this queue.</div>';
+      return;
+    }
+
+    q.innerHTML = rows.map(s => {
+      const ai = s.aiIdentification || {};
+      const warning = ai.authenticityWarning;
+      const locked = s.verificationStatus !== 'pending';
+
+      return `
+      <article class="card" data-id="${esc(s._id)}">
+
+        <div class="card-head">
+          <div>
+            <h2>${esc(s.species || 'Unidentified wildlife')}</h2>
+            <div class="muted">
+              Submitted by ${esc(s.contributor?.name || 'Contributor')}
+            </div>
+          </div>
+          <span class="pill">${esc(s.verificationStatus || 'pending')}</span>
+        </div>
+
+        <div class="meta">
+          <span>📅 ${s.sightingDate ? new Date(s.sightingDate).toLocaleString() : 'Date unavailable'}</span>
+          <span>🌳 ${esc(s.habitat || 'Habitat not supplied')}</span>
+          <span>📍 ${
+            s.location?.latitude != null && s.location?.longitude != null
+            ? `${esc(s.location.latitude)}, ${esc(s.location.longitude)}`
+            : 'GPS not supplied'
+          }</span>
+        </div>
+
+        <p>${esc(s.description || 'No written notes supplied.')}</p>
+
+        <div class="evidence">${media(s)}</div>
+
+        <div class="ai ${warning ? 'warning' : ''}">
+          <strong>AI identification: ${esc(ai.status || 'not available')}</strong>
+          <br>
+          Suggestion: ${esc(ai.commonName || 'No reliable species suggestion')}
+          ${ai.scientificName ? `(${esc(ai.scientificName)})` : ''}
+          <br>
+          Confidence: ${esc(ai.confidence || 'unknown')}
+          <br>
+          ${esc(ai.explanation || 'No AI explanation available.')}
+          ${warning ? `<br><strong>Authenticity caution:</strong> ${esc(warning)}` : ''}
+          <br>
+          <small>AI output is advisory only. It does not verify the sighting or prove media authenticity.</small>
+        </div>
+
+        ${s.rejectionReason ? `
+          <p><strong>Previous rejection reason:</strong> ${esc(s.rejectionReason)}</p>
+        ` : ''}
+
+        ${locked ? '' : `
+          <textarea class="reason" maxlength="1000"
+            placeholder="Required if rejecting: explain what is missing or incorrect (minimum 5 characters)"></textarea>
+
+          <div class="actions">
+            <button class="btn approve" data-action="verify">Approve sighting</button>
+            <button class="btn reject" data-action="reject">Reject sighting</button>
+          </div>
+        `}
+
+      </article>`;
+    }).join('');
+
+  } catch (e) {
+    q.innerHTML = `
+      <div class="error">
+        ${esc(e.message)}
+        <br>
+        <small>Check the backend connection and your Admin account.</small>
+      </div>`;
+
+    document.getElementById('queue-count').textContent =
+      'Unable to load queue';
+  }
+}
+
+document.getElementById('queue').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-action]');
+  if (!b) return;
+
+  const card = b.closest('[data-id]');
+  const id = card.dataset.id;
+  const action = b.dataset.action;
+  const reason = card.querySelector('.reason')?.value.trim() || '';
+
+  if (action === 'reject' && reason.length < 5) {
+    alert('Please enter a rejection reason of at least 5 characters.');
+    return;
+  }
+
+  card.querySelectorAll('button').forEach(x => x.disabled = true);
+
+  try {
+    const r = await fetch(`${API}/sightings/${id}/${action}`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(
+        action === 'reject' ? { reason } : {}
+      )
+    });
+
+    const d = await r.json();
+
+    if (!r.ok) {
+      throw Error(d.message || 'Review action failed');
+    }
+
+    await load();
+
+  } catch (err) {
+    alert(err.message);
+    card.querySelectorAll('button').forEach(x => x.disabled = false);
+  }
+});
+
+document.getElementById('logout').addEventListener('click', e => {
+  e.preventDefault();
+
+  [
+    'ecoledger_token',
+    'ecoledger_user',
+    'ecoledger_user_email',
+    'ecoledger_user_role'
+  ].forEach(k => localStorage.removeItem(k));
+
+  location.href = 'login.html';
+});
+
+if (token && localStorage.getItem('ecoledger_user_role') === 'admin') {
+  load();
+}
+</script>
+
+</body>
+</html>

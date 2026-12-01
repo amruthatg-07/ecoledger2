@@ -1,22 +1,19 @@
-ECOLEDGER FRONTEND PACKAGE
+ECOLEDGER FRONTEND
 
-Files: login.html, signup.html, index3.html (original contributor field journal design), explore.html (end-user wildlife database), planner.html, dashboard.html, leaderboard.html, login.css, dashboard.css, signup.js.
+The production frontend is this static HTML application. `index.html` is the real backend-connected login page. The repository root Vite build copies this folder into `dist/EcoLedger_Final/` for Netlify hosting.
 
-Run using a local web server (recommended): from this folder run `python -m http.server 8000`, then open http://localhost:8000/login.html. Do not open via file:// if you need GPS; browser geolocation generally requires HTTPS or localhost.
+ROLE SEPARATION
+- Contributor: `index3.html` — submits sightings, sees personal status/rejection feedback, points and leaderboard.
+- End user / Planner: `explore.html` — sees only administrator-approved sightings, media and map. `planner.html` contains regional field planning tools. Neither page includes a leaderboard or moderation controls.
+- Admin: `admin.html` — sees the verification queue only, reviews evidence and AI suggestions, and approves or rejects with a mandatory reason.
 
-GPS: Contributor page has a Capture my GPS location button. The browser asks for permission. On success, latitude/longitude are attached to the sighting; clicking the map also selects coordinates manually. If permission is denied/unavailable/timeouts, the status text explains what to do.
+BACKEND
+The frontend calls `https://ecoledger2-1.onrender.com/api`. For local development, update the API constant in the HTML pages to your local backend URL or use a development proxy. Use HTTPS (or localhost) for microphone and GPS permissions.
 
-Shared data: Contributor submissions are stored in IndexedDB database WildlifeLedgerDB, object store sightings. The explore.html end-user page reads that same database on the same browser and origin and renders statistics, filters, records, and map pins.
+AI
+When `GEMINI_API_KEY` is configured on the backend, new submissions are checked with Gemini using attached photo/audio/sketch evidence and notes. The suggestion and confidence are stored for Admin review. AI never approves or rejects a sighting. If the key is absent or AI is unavailable, the sighting is still submitted as pending and the Admin is told that AI was unavailable. Authenticity warnings are advisory and are not proof that media is genuine or synthetic.
 
-IMPORTANT LIMITS: This is a frontend-only demo. IndexedDB is local to the browser/device and does not sync across users/devices. Login/signup currently store a demo role/session in localStorage and do NOT authenticate securely. A production deployment needs a backend API/database and real authentication/authorization. Browser camera/microphone/GPS permissions require HTTPS or localhost.
-
-
-UPDATED ROLE FLOW
-------------------
-Open index.html (or login.html) first. The sign-in page has a Create an account link to signup.html.
-Choose Contributor to open index3.html, which is the original wildlife field journal with GPS/map capture.
-Contributors submit sightings; the shared records browser is not shown on the contributor page.
-Choose End user / Planner to open explore.html, where the recorded sightings database, filters and map are shown.
-This remains a browser-local demo using IndexedDB and localStorage, not secure production authentication or cross-device sync.
-
-PLANNER DATA DISPLAY: The planner now displays records carrying a contributorEmail field, which is written by the current contributor submission form. Older demo/test rows without that field are ignored, not deleted.
+IMPORTANT
+- Admin accounts cannot be created through public signup. Promote a trusted account to role `admin` directly in MongoDB; see `backend/ADMIN_SETUP.md`.
+- End users only receive verified sightings from the API. Admin queue endpoints and moderation actions enforce the Admin role server-side.
+- Regional field plans and checklist remain browser-local in localStorage.

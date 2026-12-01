@@ -856,7 +856,7 @@ footer {
             <div class="instruction-card">
                 <div class="instruction-number">5</div>
                 <h3>Wait for verification</h3>
-                <p>A planner reviews the submitted observation. Once approved, its status changes to verified.</p>
+                <p>An administrator reviews your submitted evidence. Only approved sightings appear in the public wildlife explorer.</p>
             </div>
 
             <div class="instruction-card">
@@ -874,6 +874,11 @@ footer {
         </div>
     </section>
 
+    <section class="dashboard-section" id="my-submissions" style="margin:24px 0">
+        <div class="dashboard-heading"><div><h2>My submitted sightings</h2><p>Track review status and read any rejection feedback.</p></div></div>
+        <div id="my-submissions-list"><p class="leaderboard-message">Loading your submissions…</p></div>
+    </section>
+
     <div class="layout" id="record-sighting">
 
         <section class="card">
@@ -886,9 +891,9 @@ footer {
             <form id="sighting-form">
 
                 <div class="field">
-                    <label for="species">Animal species *</label>
-                    <select id="species" required>
-                        <option value="">Choose an animal</option>
+                    <label for="species">Animal species (optional — AI can suggest an identification)</label>
+                    <select id="species">
+                        <option value="">Leave blank for AI identification</option>
 
                         <optgroup label="Mammals">
                             <option>Spotted Deer</option>
@@ -911,6 +916,7 @@ footer {
 
                         <option>Other / Unknown</option>
                     </select>
+                    <p class="helper">Leave this blank to request an AI species suggestion from your photo, audio, sketch or notes. An administrator always makes the final decision.</p>
                 </div>
 
                 <div class="two-fields">
@@ -1040,7 +1046,7 @@ footer {
 
 const $ = id => document.getElementById(id);
 
-const API_URL = "https://ecoledger2.onrender.com/api";
+const API_URL = "https://ecoledger2-1.onrender.com/api";
 
 const form = $("sighting-form");
 const canvas = $("sketchpad");
@@ -1246,8 +1252,32 @@ async function loadTopContributors() {
     }
 }
 
+async function loadMySubmissions() {
+    const target = $("my-submissions-list");
+    if (!target) return;
+    const token = localStorage.getItem("ecoledger_token");
+    try {
+        const response = await fetch(`${API_URL}/sightings/mine`, { headers: { Authorization: `Bearer ${token}` } });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Could not load your submissions.");
+        const rows = data.sightings || [];
+        if (!rows.length) { target.innerHTML = '<p class="leaderboard-message">You have not submitted any sightings yet.</p>'; return; }
+        target.innerHTML = rows.map(item => {
+            const status = String(item.verificationStatus || "pending").toUpperCase();
+            const reason = item.rejectionReason ? `<p style="color:#a83f35;margin:8px 0"><strong>Reason:</strong> ${escapeHtml(item.rejectionReason)}</p>` : "";
+            const ai = item.aiIdentification || {};
+            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} · ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}<p style="font-size:12px;color:#68776b">AI: ${escapeHtml(ai.commonName || ai.status || "No suggestion")} · Confidence: ${escapeHtml(ai.confidence || "unknown")}</p></article>`;
+        }).join("");
+    } catch (error) { target.innerHTML = `<p class="leaderboard-message">${escapeHtml(error.message)}</p>`; }
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+
 loadContributorDashboard();
 loadTopContributors();
+loadMySubmissions();
 
 /* --------------------------------
    SIGN OUT
@@ -1774,15 +1804,22 @@ form.addEventListener("submit", async event => {
 
         setDefaultDate();
 
+        const aiResult = result.sighting?.aiIdentification;
+        const aiNote = aiResult?.commonName
+            ? ` AI suggestion: ${aiResult.commonName} (${aiResult.confidence || "unknown"} confidence).`
+            : (aiResult?.status === "not_configured"
+                ? " AI suggestions are unavailable until the Gemini API key is configured."
+                : "");
         statusMessage.textContent =
-            "Your observation and attached media have been submitted successfully!";
+            "Your observation and attached media have been submitted for administrator review!" + aiNote;
 
         notify("Wildlife sighting saved to EcoLedger!");
 
         // Refresh personal statistics and leaderboard.
         await Promise.all([
             loadContributorDashboard(),
-            loadTopContributors()
+            loadTopContributors(),
+            loadMySubmissions()
         ]);
 
     } catch (error) {

@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183c2b">
+
+    <title>EcoLedger | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+<script>
+(function(){
+ const role=localStorage.getItem("ecoledger_user_role");
+ const token=localStorage.getItem("ecoledger_token");
+ if(!token){location.replace("login.html");return;}
+ if(role==="admin")location.replace("admin.html");
+ else if(role==="contributor")location.replace("index3.html");
+ else if(role==="planner")location.replace("explore.html");
+ else location.replace("login.html");
+})();
+</script>
+
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="dashboard.html" class="brand">
+            <span>🌿</span> EcoLedger
+        </a>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+<a href="explore.html">Wildlife Database</a>
+            <a href="#explore">Explore</a>
+        </nav>
+
+        <a href="login.html" class="logout">Log Out</a>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">YOUR CONSERVATION JOURNEY</p>
+
+                <h1>
+                    Every sighting<br>
+                    tells a story.
+                </h1>
+
+                <p class="hero-description">
+                    Discover, document and help protect the
+                    incredible wildlife that shares our planet.
+                    Your observations can make a difference.
+                </p>
+
+<a href="explore.html" class="primary-button">
+                    Explore Wildlife Database →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+
+                <p class="section-label">WELCOME TO ECOLEDGER</p>
+
+                <h2>Make your observations count.</h2>
+
+                <p class="welcome-description">
+                    Become part of a growing community of
+                    nature enthusiasts and wildlife observers.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features" id="explore">
+
+            <article class="feature-card">
+
+                <div class="feature-icon">📍</div>
+
+                <h3>Record Sightings</h3>
+
+                <p>
+                    Document wildlife encounters with photographs,
+                    notes and location information.
+                </p>
+
+<a href="explore.html">Start documenting →</a>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">📝</div>
+
+                <h3>My Observations</h3>
+
+                <p>
+                    Keep track of your wildlife observations
+                    and revisit your recorded encounters.
+                </p>
+
+<a href="explore.html">View the sighting app →</a>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">🌱</div>
+
+                <h3>Protect Nature</h3>
+
+                <p>
+                    Learn about biodiversity and understand
+                    why documenting wildlife matters.
+                </p>
+
+                <a href="#mission">Our mission →</a>
+
+            </article>
+
+        </section>
+
+        <!-- MISSION SECTION -->
+        <section class="mission" id="mission">
+
+            <p class="section-label">OUR MISSION</p>
+
+            <h2>
+                Small observations.<br>
+                Lasting impact.
+            </h2>
+
+            <p>
+                EcoLedger brings people closer to nature by
+                making wildlife documentation accessible.
+                Together, we can build a better understanding
+                of biodiversity and support conservation.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <a href="dashboard.html" class="footer-brand">
+            🌿 EcoLedger
+        </a>
+
+        <p>Observe responsibly. Preserve passionately.</p>
+
+        <p class="copyright">
+            © 2026 EcoLedger. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

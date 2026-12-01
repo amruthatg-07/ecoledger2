@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://ecoledger2-1.onrender.com/api";
 
 // Login
 export async function loginUser(email, password) {
@@ -20,6 +20,7 @@ export async function loginUser(email, password) {
     // Save the real backend token and user
     localStorage.setItem("ecoledger_token", data.token);
     localStorage.setItem("ecoledger_user", JSON.stringify(data.user));
+    localStorage.setItem("ecoledger_user_role", data.user.role);
 
     return data;
 }

@@ -1,129 +1,69 @@
-# EcoLedger – Crowdsourced Wildlife Ledgers for Regional Planning
+# EcoLedger — Wildlife Observation and Verification Platform
 
-EcoLedger is a wildlife observation and regional conservation-planning platform. It enables contributors to record wildlife sightings and helps planners review observations, understand regional wildlife patterns, and organise field expeditions.
+EcoLedger lets contributors submit wildlife observations and evidence, gives administrators an evidence-review-only workspace, and lets end users explore approved sightings and plan regional field work.
 
-## Features
+## Role permissions
 
-### Contributor
-- Register and log in as a contributor
-- Submit wildlife sightings with species, date, habitat, description, and GPS location
-- View personal contribution statistics
-- Track pending, verified, and rejected sightings
-- Earn 10 points for each verified sighting
-- View the contributor leaderboard
+- **Contributor:** create sightings; attach photo/audio/sketch; receive an AI species suggestion when configured; track pending/verified/rejected submissions and rejection reasons; view points and leaderboard.
+- **Admin:** access only the review queue; inspect submitted evidence and AI advisory output; approve or reject pending sightings. Rejection requires a reason. Admin approval awards 10 contributor points.
+- **End user / Planner:** browse verified sightings only, including available media and mapped coordinates; use regional field planning tools. No leaderboard and no moderation actions.
 
-### Planner
-- View submitted wildlife sightings
-- Explore sightings on an interactive map
-- Search and filter observations
-- Verify or reject pending reports
-- View species and habitat distributions
-- Explore regional observation hotspots and conservation insights
-- Create and manage field expedition plans
+The backend enforces these roles. Hiding a button in the frontend is not the security boundary.
 
-## Technology Stack
+## Repository structure
 
-- **Frontend:** HTML, CSS, JavaScript, React, Vite
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas
-- **Authentication:** JSON Web Tokens (JWT)
-- **Maps:** Leaflet and OpenStreetMap
+- `backend/` — Express API, MongoDB models, Cloudinary uploads, Gemini species identification.
+- `EcoLedger_Final/` — role-based production HTML frontend.
+- `public/EcoLedger_Final/` — build-time copy used by Vite/Netlify so the static frontend is present in `dist/`.
+- `src/` — retained React prototype source; the production entry redirects to the role-based HTML application.
 
-## Project Structure
-
-```text
-ecoledger2/
-├── backend/
-│   ├── config/
-│   ├── models/
-│   ├── routes/
-│   └── server.js
-├── EcoLedger_Final/
-│   ├── login.html
-│   ├── signup.html
-│   ├── index3.html
-│   ├── explore.html
-│   ├── planner.html
-│   └── leaderboard.html
-├── src/
-│   ├── components/
-│   ├── api.js
-│   ├── App.jsx
-│   └── main.jsx
-├── package.json
-└── .gitignore
-```
-
-## Run Locally
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/amruthatg-07/ecoledger2.git
-cd ecoledger2
-```
-
-### 2. Set up the backend
+## Backend setup
 
 ```bash
 cd backend
 npm install
+cp .env.example .env
+# Fill in MongoDB, JWT, Cloudinary and Gemini settings
+npm start
 ```
 
-Create a `.env` file inside the `backend` directory. Add the environment variables required by the backend configuration, including your MongoDB Atlas connection string, JWT secret, and planner signup code.
+Required: `MONGODB_URI`, `JWT_SECRET`. Media uploads need the three Cloudinary values. AI species suggestions require `GEMINI_API_KEY`; `GEMINI_MODEL` defaults to `gemini-3.8-flash`. AI being unavailable does not block a sighting submission. Configure `PLANNER_SIGNUP_CODE` for end-user/planner signup.
 
-Never commit your `.env` file or share its secrets publicly.
+## Create the first Admin
 
-Start the backend:
+Public registration deliberately does not allow the `admin` role. Register a normal account, then promote that trusted account in MongoDB Atlas using the exact email address:
 
-```bash
-node server.js
+```javascript
+db.users.updateOne(
+  { email: "trusted-admin@example.com" },
+  { $set: { role: "admin" } }
+)
 ```
 
-The backend uses port `5000` by default unless configured otherwise.
+Sign out and sign back in after the role change so the account receives a fresh JWT. Do not make an admin account publicly self-registerable.
 
-### 3. Run the React/Vite frontend
+## Frontend / Netlify
 
-Open a separate terminal in the project root:
+The root Vite build is configured by `netlify.toml`:
 
 ```bash
 npm install
-npm run dev
+npm run build
 ```
 
-Open the local URL printed by Vite in your terminal.
+Publish directory: `dist`. The root page forwards to `EcoLedger_Final/index.html`, and the static role pages are copied from `public/EcoLedger_Final/` into the build output. The frontend currently points to `https://ecoledger2-1.onrender.com/api`.
 
-### 4. Open the HTML application
+## Workflow
 
-Open `EcoLedger_Final/login.html` using a local development server, such as VS Code Live Server.
+1. Contributor submits a sighting. It is always stored as `pending`.
+2. If Gemini is configured, the backend creates an advisory identification/confidence and an optional authenticity caution from the supplied evidence and notes.
+3. Admin reviews the evidence and AI advisory, then approves or rejects. AI does not make the final decision.
+4. Approved sightings become visible to End users / Planners. Rejected sightings remain private to the contributor and Admin; the contributor sees the rejection reason.
 
-Make sure the backend is running while using features that require the API.
+## Limitations and responsible use
 
-## Database
+AI identification can be wrong and media authenticity analysis is not a forensic guarantee. Warnings must be treated as review prompts, not proof. GPS is optional and can be inaccurate or manipulated; avoid publicly exposing precise locations of threatened wildlife. Regional field plans/checklists remain local to the browser and are not synced between devices.
 
-EcoLedger uses MongoDB Atlas to store user accounts and wildlife sighting records.
+## Verification performed on this package
 
-The backend provides API routes for authentication, sightings, and user-related operations.
-
-## Deployment
-
-The application requires frontend and backend deployment:
-
-- **Frontend:** Host the HTML application as a static website.
-- **Backend:** Deploy the Express server to a Node.js hosting service.
-- **Database:** Use MongoDB Atlas.
-- Configure production environment variables securely.
-- Update frontend API URLs to point to the deployed backend instead of `localhost`.
-- Configure the backend CORS policy for the deployed frontend domain.
-
-Deployment URLs will be added here once hosting is complete.
-
-## Important Notes
-
-- A sighting earns points when a planner verifies it.
-- Field expedition plans currently use browser local storage and are not automatically shared between users.
-- Photo, audio, and sketch features currently provide local preview/recording functionality; they are not yet uploaded and stored through the sightings API.
-
-## Project Goal
-
-EcoLedger aims to support community-driven wildlife documentation and help regional planners use reported observations to inform conservation activities and field survey planning.
+JavaScript syntax checks and static HTML inline-script parsing were run during packaging. This does not substitute for testing against your live MongoDB, Cloudinary account, Gemini API key, or Netlify/Render deployments.
