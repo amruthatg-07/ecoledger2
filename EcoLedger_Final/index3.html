@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -713,13 +713,12 @@ footer {
 <header class="topbar">
     <div class="topbar-inner">
         <a class="brand" href="index3.html">
-            <span class="brand-mark">🌿</span>
+            <span class="brand-mark">ðŸŒ¿</span>
             <span>EcoLedger</span>
         </a>
 
         <nav class="nav-links" aria-label="Contributor navigation">
             <a href="#dashboard" class="current">My Dashboard</a>
-            <a href="#top-contributors">Top 10</a>
             <a href="#record-sighting">Record a Sighting</a>
             <a href="leaderboard.html">Leaderboard</a>
             <a href="#" id="contributor-signout">Sign out</a>
@@ -739,13 +738,13 @@ footer {
             observation matters.
         </p>
         <div class="intro-note">
-            OBSERVE WITH CARE · RECORD WITH PURPOSE · PROTECT TOGETHER
+            OBSERVE WITH CARE Â· RECORD WITH PURPOSE Â· PROTECT TOGETHER
         </div>
     </section>
 
     <section class="welcome-section" id="dashboard">
         <div class="eyebrow">Contributor dashboard</div>
-        <h2>Welcome back, <span id="contributor-name">Wildlife Contributor</span>! 🐘</h2>
+        <h2>Welcome back, <span id="contributor-name">Wildlife Contributor</span>! ðŸ˜</h2>
         <p>
             This is your EcoLedger dashboard. Track your wildlife
             contributions, check your points, see how you rank among
@@ -764,33 +763,33 @@ footer {
 
         <div class="dashboard-stats">
             <div class="stat-card">
-                <div class="stat-icon">🏆</div>
+                <div class="stat-icon">ðŸ†</div>
                 <p>Total Points</p>
-                <h3 id="totalPoints">—</h3>
+                <h3 id="totalPoints">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">🐘</div>
+                <div class="stat-icon">ðŸ˜</div>
                 <p>Total Sightings</p>
-                <h3 id="totalSightings">—</h3>
+                <h3 id="totalSightings">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">✅</div>
+                <div class="stat-icon">âœ…</div>
                 <p>Verified Sightings</p>
-                <h3 id="verifiedSightings">—</h3>
+                <h3 id="verifiedSightings">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">⏳</div>
+                <div class="stat-icon">â³</div>
                 <p>Pending Sightings</p>
-                <h3 id="pendingSightings">—</h3>
+                <h3 id="pendingSightings">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">🥇</div>
+                <div class="stat-icon">ðŸ¥‡</div>
                 <p>Leaderboard Rank</p>
-                <h3 id="leaderboardRank">—</h3>
+                <h3 id="leaderboardRank">â€”</h3>
             </div>
         </div>
 
@@ -800,27 +799,7 @@ footer {
         </div>
     </section>
 
-    <section class="leaderboard-section" id="top-contributors">
-        <div class="leaderboard-title">
-            <div>
-                <div class="eyebrow">EcoLedger community</div>
-                <h2>🏆 Top 10 Contributors</h2>
-                <p>Celebrating the people helping document our wildlife.</p>
-            </div>
-
-            <a class="leaderboard-link" href="leaderboard.html">
-                Full Leaderboard →
-            </a>
-        </div>
-
-        <div id="top10-container">
-            <p class="leaderboard-message">Loading contributor rankings...</p>
-        </div>
-
-        <p id="my-rank-note" class="my-rank-note" aria-live="polite"></p>
-    </section>
-
-    <section class="instructions-section">
+<section class="instructions-section">
         <div class="eyebrow">Your field guide</div>
         <h2>How to contribute to EcoLedger</h2>
         <p class="instructions-intro">
@@ -867,7 +846,7 @@ footer {
         </div>
 
         <div class="points-note">
-            🏆 <strong>Point system:</strong> You currently earn
+            ðŸ† <strong>Point system:</strong> You currently earn
             <strong>10 points for every verified sighting.</strong>
             Pending and rejected sightings do not earn points.
             Check your dashboard to track your progress.
@@ -876,7 +855,7 @@ footer {
 
     <section class="dashboard-section" id="my-submissions" style="margin:24px 0">
         <div class="dashboard-heading"><div><h2>My submitted sightings</h2><p>Track review status and read any rejection feedback.</p></div></div>
-        <div id="my-submissions-list"><p class="leaderboard-message">Loading your submissions…</p></div>
+        <div id="my-submissions-list"><p class="leaderboard-message">Loading your submissionsâ€¦</p></div>
     </section>
 
     <div class="layout" id="record-sighting">
@@ -891,9 +870,9 @@ footer {
             <form id="sighting-form">
 
                 <div class="field">
-                    <label for="species">Animal species (optional — AI can suggest an identification)</label>
+                    <label for="species">Animal species (optional)</label>
                     <select id="species">
-                        <option value="">Leave blank for AI identification</option>
+                        <option value="">Select species (optional)</option>
 
                         <optgroup label="Mammals">
                             <option>Spotted Deer</option>
@@ -916,7 +895,6 @@ footer {
 
                         <option>Other / Unknown</option>
                     </select>
-                    <p class="helper">Leave this blank to request an AI species suggestion from your photo, audio, sketch or notes. An administrator always makes the final decision.</p>
                 </div>
 
                 <div class="two-fields">
@@ -974,7 +952,7 @@ footer {
                 <div class="field">
                     <label>Record an animal sound or call</label>
                     <div class="upload-box">
-                        <button type="button" class="secondary" id="record-audio-btn">🎙 Start recording</button>
+                        <button type="button" class="secondary" id="record-audio-btn">ðŸŽ™ Start recording</button>
 
                         <p class="helper" id="audio-status" style="color:var(--sand)">
                             Microphone permission is required. Maximum recording time: 30 seconds.
@@ -988,7 +966,7 @@ footer {
 
                 <div class="field">
                     <label>Observation location</label>
-                    <button type="button" class="secondary" id="gps-btn">⌖ Capture my GPS location</button>
+                    <button type="button" class="secondary" id="gps-btn">âŒ– Capture my GPS location</button>
                     <p class="helper" id="gps-display">
                         GPS is optional. Capture your location if you want to include coordinates with your sighting.
                     </p>
@@ -1019,11 +997,11 @@ footer {
             <div class="side-light">
                 <h3>Good field notes</h3>
                 <p>
-                    • Approximate group size<br>
-                    • What the animal was doing<br>
-                    • Habitat and weather<br>
-                    • Time and duration<br>
-                    • Distinctive markings or features
+                    â€¢ Approximate group size<br>
+                    â€¢ What the animal was doing<br>
+                    â€¢ Habitat and weather<br>
+                    â€¢ Time and duration<br>
+                    â€¢ Distinctive markings or features
                 </p>
             </div>
         </aside>
@@ -1032,7 +1010,7 @@ footer {
 </main>
 
 <footer>
-    EcoLedger · Observe with care. Record with purpose. Protect together.
+    EcoLedger Â· Observe with care. Record with purpose. Protect together.
 </footer>
 
 <div id="toast" class="toast hidden" role="status"></div>
@@ -1130,7 +1108,7 @@ async function loadContributorDashboard() {
         $("totalSightings").textContent = user.totalSightings ?? 0;
         $("verifiedSightings").textContent = user.verifiedSightings ?? 0;
         $("pendingSightings").textContent = user.pendingSightings ?? 0;
-        $("leaderboardRank").textContent = user.rank ? `#${user.rank}` : "—";
+        $("leaderboardRank").textContent = user.rank ? `#${user.rank}` : "â€”";
 
         status.textContent = "Your contribution statistics are up to date.";
 
@@ -1138,117 +1116,6 @@ async function loadContributorDashboard() {
         console.error("Dashboard loading error:", error);
         status.textContent = "Unable to load dashboard. Please refresh the page.";
         status.classList.add("dashboard-error");
-    }
-}
-
-/* --------------------------------
-   TOP 10 CONTRIBUTORS
--------------------------------- */
-
-async function loadTopContributors() {
-    const container = $("top10-container");
-    const rankNote = $("my-rank-note");
-    const token = localStorage.getItem("ecoledger_token");
-
-    container.innerHTML = '<p class="leaderboard-message">Loading contributor rankings...</p>';
-
-    try {
-        const response = await fetch(`${API_URL}/users/leaderboard`);
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Unable to load leaderboard.");
-        }
-
-        const contributors = data.leaderboard || [];
-
-        if (!contributors.length) {
-            container.innerHTML = '<p class="leaderboard-message">No contributors have earned points yet. Be the first to contribute!</p>';
-            return;
-        }
-
-        if (!currentContributorId && token) {
-            try {
-                const meResponse = await fetch(`${API_URL}/users/me`, {
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
-                });
-
-                if (meResponse.ok) {
-                    const meData = await meResponse.json();
-                    currentContributorId = meData.user?._id || null;
-                }
-            } catch (error) {
-                console.error("Could not identify current contributor:", error);
-            }
-        }
-
-        const topTen = contributors.slice(0, 10);
-
-        const rows = topTen.map((contributor, index) => {
-            const isCurrentUser =
-                currentContributorId &&
-                String(contributor._id) === String(currentContributorId);
-
-            const rank = index + 1;
-
-            let rankDisplay = `#${rank}`;
-
-            if (rank === 1) rankDisplay = "🥇 #1";
-            if (rank === 2) rankDisplay = "🥈 #2";
-            if (rank === 3) rankDisplay = "🥉 #3";
-
-            return `
-                <tr class="${isCurrentUser ? "current-user" : ""}">
-                    <td class="rank-cell">${rankDisplay}</td>
-                    <td>
-                        ${escapeHTML(contributor.name)}
-                        ${isCurrentUser ? '<span class="you-tag">YOU</span>' : ""}
-                    </td>
-                    <td class="points-cell">${Number(contributor.points) || 0} pts</td>
-                </tr>
-            `;
-        }).join("");
-
-        container.innerHTML = `
-            <table class="leaderboard-table">
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Contributor</th>
-                        <th>Points</th>
-                    </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-            </table>
-        `;
-
-        if (currentContributorId) {
-            const myIndex = contributors.findIndex(
-                contributor => String(contributor._id) === String(currentContributorId)
-            );
-
-            if (myIndex !== -1) {
-                const myRank = myIndex + 1;
-
-                rankNote.textContent = myRank <= 10
-                    ? `🌿 You're currently ranked #${myRank}. Keep contributing!`
-                    : `Your current rank is #${myRank}. You're not in the top 10 yet — keep going!`;
-            } else {
-                rankNote.textContent = "Your account is not currently listed in the contributor rankings.";
-            }
-        }
-
-    } catch (error) {
-        console.error("Leaderboard loading error:", error);
-
-        container.innerHTML = `
-            <p class="leaderboard-message">
-                Unable to load the top 10 contributors.
-                Please refresh the page and try again.
-            </p>
-        `;
     }
 }
 
@@ -1266,7 +1133,7 @@ async function loadMySubmissions() {
             const status = String(item.verificationStatus || "pending").toUpperCase();
             const reason = item.rejectionReason ? `<p style="color:#a83f35;margin:8px 0"><strong>Reason:</strong> ${escapeHtml(item.rejectionReason)}</p>` : "";
             const ai = item.aiIdentification || {};
-            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} · ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}<p style="font-size:12px;color:#68776b">AI: ${escapeHtml(ai.commonName || ai.status || "No suggestion")} · Confidence: ${escapeHtml(ai.confidence || "unknown")}</p></article>`;
+            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">Â· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} Â· ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}<p style="font-size:12px;color:#68776b">AI: ${escapeHtml(ai.commonName || ai.status || "No suggestion")} Â· Confidence: ${escapeHtml(ai.confidence || "unknown")}</p></article>`;
         }).join("");
     } catch (error) { target.innerHTML = `<p class="leaderboard-message">${escapeHtml(error.message)}</p>`; }
 }
@@ -1276,7 +1143,7 @@ function escapeHtml(value) {
 }
 
 loadContributorDashboard();
-loadTopContributors();
+
 loadMySubmissions();
 
 /* --------------------------------
@@ -1315,7 +1182,7 @@ function notify(message) {
 function updateNetworkStatus() {
     const badge = $("network-badge");
 
-    badge.textContent = navigator.onLine ? "● Online" : "● Offline";
+    badge.textContent = navigator.onLine ? "â— Online" : "â— Offline";
     badge.style.background = navigator.onLine ? "rgba(49,88,68,.6)" : "#8b642b";
 }
 
@@ -1529,7 +1396,7 @@ $("record-audio-btn").addEventListener("click", async () => {
         mediaRecorder.onstop = () => {
             recording = false;
             button.disabled = false;
-            button.textContent = "🎙 Start recording";
+            button.textContent = "ðŸŽ™ Start recording";
 
             if (autoStopTimer) {
                 clearTimeout(autoStopTimer);
@@ -1561,7 +1428,7 @@ $("record-audio-btn").addEventListener("click", async () => {
             console.error("MediaRecorder error:", event.error);
             recording = false;
             button.disabled = false;
-            button.textContent = "🎙 Start recording";
+            button.textContent = "ðŸŽ™ Start recording";
             stopAudioTracks();
             $("audio-status").textContent = "Error recording audio.";
         };
@@ -1570,7 +1437,7 @@ $("record-audio-btn").addEventListener("click", async () => {
         recording = true;
 
         button.disabled = false;
-        button.textContent = "⏹ Stop recording";
+        button.textContent = "â¹ Stop recording";
         $("audio-status").textContent = "Recording... (Max 30 seconds)";
 
         autoStopTimer = setTimeout(() => {
@@ -1582,7 +1449,7 @@ $("record-audio-btn").addEventListener("click", async () => {
     } catch (error) {
         console.error("Audio recording error:", error);
         button.disabled = false;
-        button.textContent = "🎙 Start recording";
+        button.textContent = "ðŸŽ™ Start recording";
         stopAudioTracks();
 
         $("audio-status").textContent =
@@ -1804,21 +1671,13 @@ form.addEventListener("submit", async event => {
 
         setDefaultDate();
 
-        const aiResult = result.sighting?.aiIdentification;
-        const aiNote = aiResult?.commonName
-            ? ` AI suggestion: ${aiResult.commonName} (${aiResult.confidence || "unknown"} confidence).`
-            : (aiResult?.status === "not_configured"
-                ? " AI suggestions are unavailable until the Gemini API key is configured."
-                : "");
-        statusMessage.textContent =
-            "Your observation and attached media have been submitted for administrator review!" + aiNote;
+        statusMessage.textContent = "Your observation and attached media have been submitted for administrator review!";
 
         notify("Wildlife sighting saved to EcoLedger!");
 
         // Refresh personal statistics and leaderboard.
         await Promise.all([
             loadContributorDashboard(),
-            loadTopContributors(),
             loadMySubmissions()
         ]);
 
@@ -1836,3 +1695,5 @@ form.addEventListener("submit", async event => {
 
 </body>
 </html>
+
+
