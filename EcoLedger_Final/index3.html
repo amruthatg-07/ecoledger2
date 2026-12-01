@@ -713,7 +713,7 @@ footer {
 <header class="topbar">
     <div class="topbar-inner">
         <a class="brand" href="index3.html">
-            <span class="brand-mark">ðŸŒ¿</span>
+            <span class="brand-mark">🌿</span>
             <span>EcoLedger</span>
         </a>
 
@@ -738,13 +738,13 @@ footer {
             observation matters.
         </p>
         <div class="intro-note">
-            OBSERVE WITH CARE Â· RECORD WITH PURPOSE Â· PROTECT TOGETHER
+            OBSERVE WITH CARE · RECORD WITH PURPOSE · PROTECT TOGETHER
         </div>
     </section>
 
     <section class="welcome-section" id="dashboard">
         <div class="eyebrow">Contributor dashboard</div>
-        <h2>Welcome back, <span id="contributor-name">Wildlife Contributor</span>! ðŸ˜</h2>
+        <h2>Welcome back, <span id="contributor-name">Wildlife Contributor</span>! 👋</h2>
         <p>
             This is your EcoLedger dashboard. Track your wildlife
             contributions, check your points, see how you rank among
@@ -763,31 +763,31 @@ footer {
 
         <div class="dashboard-stats">
             <div class="stat-card">
-                <div class="stat-icon">ðŸ†</div>
+                <div class="stat-icon">🏆</div>
                 <p>Total Points</p>
                 <h3 id="totalPoints">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">ðŸ˜</div>
+                <div class="stat-icon">🐘</div>
                 <p>Total Sightings</p>
                 <h3 id="totalSightings">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">âœ…</div>
+                <div class="stat-icon">✅</div>
                 <p>Verified Sightings</p>
                 <h3 id="verifiedSightings">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">â³</div>
+                <div class="stat-icon">🥇</div>
                 <p>Pending Sightings</p>
                 <h3 id="pendingSightings">â€”</h3>
             </div>
 
             <div class="stat-card">
-                <div class="stat-icon">ðŸ¥‡</div>
+                <div class="stat-icon">🥇</div>
                 <p>Leaderboard Rank</p>
                 <h3 id="leaderboardRank">â€”</h3>
             </div>
@@ -846,7 +846,7 @@ footer {
         </div>
 
         <div class="points-note">
-            ðŸ† <strong>Point system:</strong> You currently earn
+            🏆 <strong>Point system:</strong> You currently earn
             <strong>10 points for every verified sighting.</strong>
             Pending and rejected sightings do not earn points.
             Check your dashboard to track your progress.
@@ -952,7 +952,7 @@ footer {
                 <div class="field">
                     <label>Record an animal sound or call</label>
                     <div class="upload-box">
-                        <button type="button" class="secondary" id="record-audio-btn">ðŸŽ™ Start recording</button>
+                        <button type="button" class="secondary" id="record-audio-btn">🎙️ Start recording</button>
 
                         <p class="helper" id="audio-status" style="color:var(--sand)">
                             Microphone permission is required. Maximum recording time: 30 seconds.
@@ -966,7 +966,7 @@ footer {
 
                 <div class="field">
                     <label>Observation location</label>
-                    <button type="button" class="secondary" id="gps-btn">âŒ– Capture my GPS location</button>
+                    <button type="button" class="secondary" id="gps-btn">📍 Capture my GPS location</button>
                     <p class="helper" id="gps-display">
                         GPS is optional. Capture your location if you want to include coordinates with your sighting.
                     </p>
@@ -997,11 +997,11 @@ footer {
             <div class="side-light">
                 <h3>Good field notes</h3>
                 <p>
-                    â€¢ Approximate group size<br>
-                    â€¢ What the animal was doing<br>
-                    â€¢ Habitat and weather<br>
-                    â€¢ Time and duration<br>
-                    â€¢ Distinctive markings or features
+                    • Approximate group size<br>
+                    • What the animal was doing<br>
+                    • Habitat and weather<br>
+                    • Time and duration<br>
+                    • Distinctive markings or features
                 </p>
             </div>
         </aside>
@@ -1010,7 +1010,7 @@ footer {
 </main>
 
 <footer>
-    EcoLedger Â· Observe with care. Record with purpose. Protect together.
+    EcoLedger · Observe with care. Record with purpose. Protect together.
 </footer>
 
 <div id="toast" class="toast hidden" role="status"></div>
@@ -1132,8 +1132,7 @@ async function loadMySubmissions() {
         target.innerHTML = rows.map(item => {
             const status = String(item.verificationStatus || "pending").toUpperCase();
             const reason = item.rejectionReason ? `<p style="color:#a83f35;margin:8px 0"><strong>Reason:</strong> ${escapeHtml(item.rejectionReason)}</p>` : "";
-            const ai = item.aiIdentification || {};
-            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">Â· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} Â· ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}<p style="font-size:12px;color:#68776b">AI: ${escapeHtml(ai.commonName || ai.status || "No suggestion")} Â· Confidence: ${escapeHtml(ai.confidence || "unknown")}</p></article>`;
+            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} · ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}</article>`;
         }).join("");
     } catch (error) { target.innerHTML = `<p class="leaderboard-message">${escapeHtml(error.message)}</p>`; }
 }
@@ -1182,7 +1181,7 @@ function notify(message) {
 function updateNetworkStatus() {
     const badge = $("network-badge");
 
-    badge.textContent = navigator.onLine ? "â— Online" : "â— Offline";
+    badge.textContent = navigator.onLine ? "● Online" : "● Offline";
     badge.style.background = navigator.onLine ? "rgba(49,88,68,.6)" : "#8b642b";
 }
 
@@ -1396,7 +1395,7 @@ $("record-audio-btn").addEventListener("click", async () => {
         mediaRecorder.onstop = () => {
             recording = false;
             button.disabled = false;
-            button.textContent = "ðŸŽ™ Start recording";
+            button.textContent = "🎙️ Start recording";
 
             if (autoStopTimer) {
                 clearTimeout(autoStopTimer);
@@ -1428,7 +1427,7 @@ $("record-audio-btn").addEventListener("click", async () => {
             console.error("MediaRecorder error:", event.error);
             recording = false;
             button.disabled = false;
-            button.textContent = "ðŸŽ™ Start recording";
+            button.textContent = "🎙️ Start recording";
             stopAudioTracks();
             $("audio-status").textContent = "Error recording audio.";
         };
@@ -1449,7 +1448,7 @@ $("record-audio-btn").addEventListener("click", async () => {
     } catch (error) {
         console.error("Audio recording error:", error);
         button.disabled = false;
-        button.textContent = "ðŸŽ™ Start recording";
+        button.textContent = "🎙️ Start recording";
         stopAudioTracks();
 
         $("audio-status").textContent =
@@ -1695,5 +1694,9 @@ form.addEventListener("submit", async event => {
 
 </body>
 </html>
+
+
+
+
 
 

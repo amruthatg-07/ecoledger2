@@ -738,7 +738,7 @@ footer {
             observation matters.
         </p>
         <div class="intro-note">
-            OBSERVE WITH CARE Â· RECORD WITH PURPOSE Â· PROTECT TOGETHER
+            OBSERVE WITH CARE · RECORD WITH PURPOSE · PROTECT TOGETHER
         </div>
     </section>
 
@@ -846,7 +846,7 @@ footer {
         </div>
 
         <div class="points-note">
-            ðŸ† <strong>Point system:</strong> You currently earn
+            🏆 <strong>Point system:</strong> You currently earn
             <strong>10 points for every verified sighting.</strong>
             Pending and rejected sightings do not earn points.
             Check your dashboard to track your progress.
@@ -997,11 +997,11 @@ footer {
             <div class="side-light">
                 <h3>Good field notes</h3>
                 <p>
-                    â€¢ Approximate group size<br>
-                    â€¢ What the animal was doing<br>
-                    â€¢ Habitat and weather<br>
-                    â€¢ Time and duration<br>
-                    â€¢ Distinctive markings or features
+                    • Approximate group size<br>
+                    • What the animal was doing<br>
+                    • Habitat and weather<br>
+                    • Time and duration<br>
+                    • Distinctive markings or features
                 </p>
             </div>
         </aside>
@@ -1010,7 +1010,7 @@ footer {
 </main>
 
 <footer>
-    EcoLedger Â· Observe with care. Record with purpose. Protect together.
+    EcoLedger · Observe with care. Record with purpose. Protect together.
 </footer>
 
 <div id="toast" class="toast hidden" role="status"></div>
@@ -1132,7 +1132,7 @@ async function loadMySubmissions() {
         target.innerHTML = rows.map(item => {
             const status = String(item.verificationStatus || "pending").toUpperCase();
             const reason = item.rejectionReason ? `<p style="color:#a83f35;margin:8px 0"><strong>Reason:</strong> ${escapeHtml(item.rejectionReason)}</p>` : "";
-            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">Â· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} Â· ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}<p style="font-size:12px;color:#68776b">AI: ${escapeHtml(ai.commonName || ai.status || "No suggestion")} Â· Confidence: ${escapeHtml(ai.confidence || "unknown")}</p></article>`;
+            return `<article style="background:#fff;border:1px solid #dce4d8;border-radius:12px;padding:14px;margin:10px 0;color:#203b2c"><strong>${escapeHtml(item.species || "Unidentified wildlife")}</strong> <span style="font-size:11px;font-weight:700">· ${escapeHtml(status)}</span><p style="margin:5px 0;font-size:12px;color:#68776b">${item.sightingDate ? new Date(item.sightingDate).toLocaleString() : "Date unavailable"} · ${escapeHtml(item.habitat || "Habitat not specified")}</p>${reason}</article>`;
         }).join("");
     } catch (error) { target.innerHTML = `<p class="leaderboard-message">${escapeHtml(error.message)}</p>`; }
 }
@@ -1181,7 +1181,7 @@ function notify(message) {
 function updateNetworkStatus() {
     const badge = $("network-badge");
 
-    badge.textContent = navigator.onLine ? "â— Online" : "â— Offline";
+    badge.textContent = navigator.onLine ? "● Online" : "● Offline";
     badge.style.background = navigator.onLine ? "rgba(49,88,68,.6)" : "#8b642b";
 }
 
@@ -1694,6 +1694,8 @@ form.addEventListener("submit", async event => {
 
 </body>
 </html>
+
+
 
 
 
